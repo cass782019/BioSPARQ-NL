@@ -228,12 +228,20 @@ class HuggingFaceBackend:
 
 
 def create_backend(config):
-    """Factory: cria o backend apropriado baseado na config."""
+    """Factory: cria o backend apropriado baseado na config.
+
+    Contrato D1 (F003, resolucao Sessao /reversa-doubt 2026-05-12, opcao a):
+    backend desconhecido levanta ValueError em vez de cair silenciosamente em
+    LMStudioBackend. Default (None ou 'lm_studio') continua mapeado para
+    LMStudioBackend. Para Codex/Gemini CLI use src2.pipeline.llm_backends.create_backend.
+    """
     backend_type = config.get("backend") or os.getenv("BACKEND", "lm_studio")
+    if backend_type == "lm_studio":
+        return LMStudioBackend(config)
     if backend_type == "claude_cli":
         return ClaudeCLIBackend(config)
     if backend_type == "anthropic":
         return AnthropicBackend(config)
     if backend_type == "huggingface":
         return HuggingFaceBackend(config)
-    return LMStudioBackend(config)
+    raise ValueError(f"Unknown backend: {backend_type}")

@@ -22,15 +22,21 @@ class BioSPARQLPipeline:
         """Pipeline NL -> SPARQL consolidado (Feature 003).
 
         Args:
-            config: dict de configuracao do pipeline (endpoint, llm_model, etc.)
+            config: dict de configuracao do pipeline (endpoint, llm_model, etc.).
             backend_factory: callable compativel com create_backend(config) -> backend.
                 Default: src.pipeline.llm_backends.create_backend (LM Studio, Anthropic,
-                HuggingFace). Para usar Claude/Codex/Gemini CLI, passe
-                `from src2.pipeline.llm_backends import create_backend` (RN-02 F003).
+                HuggingFace).
 
-        Fallback automatico (Q-DOUBT-01 F003 opcao b): se o backend_factory padrao
-        nao conhece o backend (ValueError), tenta lazy import de src2.pipeline.llm_backends
-        e delega. Se src2 tambem nao conhece, propaga o ValueError original.
+        Para usar Claude/Codex/Gemini CLI, injete o factory de src2 explicitamente:
+
+            from src2.pipeline.llm_backends import create_backend as src2_create_backend
+            pipeline = BioSPARQLPipeline(config, backend_factory=src2_create_backend)
+
+        Contrato D1 (RN-02, resolucao Sessao /reversa-doubt 2026-05-12, opcao a):
+        quando config['backend'] e um backend desconhecido pelo factory passado,
+        ValueError("Unknown backend: ...") e levantado intencionalmente, sem fallback
+        automatico para src2. A escolha preserva P10 (revisoes coexistem) e evita
+        dependencia circular src->src2 no nivel de modulo.
         """
         # Permite sobrescrever via env var (util para trocar sem editar codigo)
         default_model = os.getenv("LLM_MODEL", "auto")
@@ -53,21 +59,16 @@ class BioSPARQLPipeline:
             f"timeout={self.config['llm_timeout']}s"
         )
 
-        # LLM backend: usa backend_factory ou default de src; fallback lazy para src2
-        # se backend desconhecido (CLI backends ficam em src2.pipeline.llm_backends).
+        # LLM backend via Dependency Injection: usa backend_factory ou default de src.
+        # Sem fallback automatico para src2 (contrato D1, opcao a): se config['backend']
+        # for um CLI backend (claude_cli/codex_cli/gemini_cli) e o factory default for
+        # usado, o ValueError de src.pipeline.llm_backends.create_backend e propagado
+        # intencionalmente. Para CLI, passar backend_factory=src2.pipeline.llm_backends.create_backend.
         factory = backend_factory or create_backend
-        try:
-            self.backend = factory(self.config)
-        except ValueError as e:
-            logger.info(
-                "Backend '%s' desconhecido pelo factory default; tentando fallback para src2",
-                self.config.get("backend"),
-            )
-            try:
-                from src2.pipeline.llm_backends import create_backend as src2_create_backend
-                self.backend = src2_create_backend(self.config)
-            except (ImportError, ValueError):
-                raise e
+        logger.info(
+            f"BioSPARQLPipeline using backend_factory={factory.__module__}.{factory.__name__}"
+        )
+        self.backend = factory(self.config)
 
         # Entity linker (graceful fallback se scispaCy falhar)
         try:
