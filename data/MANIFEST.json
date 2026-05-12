@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-05-12T19:26:43.772921+00:00",
+  "downloads": {
+    "doid": {
+      "url": "https://raw.githubusercontent.com/DiseaseOntology/HumanDiseaseOntology/main/src/ontology/doid.owl",
+      "dest": "data/ontologies/doid.owl",
+      "sha256": "d23d1a034075abd3d9c23f19ee79d3f7dfce29244b1e38078d35c0a952f35485",
+      "snapshot_date": "2026-05-12",
+      "size_bytes": 28174812
+    },
+    "hp": {
+      "url": "http://purl.obolibrary.org/obo/hp.owl",
+      "dest": "data/ontologies/hp.owl",
+      "sha256": "a14600022d7469647f6643be5077600abe956d9d7e16235c1243afa18d01a94a",
+      "snapshot_date": "2026-05-12",
+      "size_bytes": 76165285
+    },
+    "hpoa": {
+      "url": "http://purl.obolibrary.org/obo/hp/hpoa/phenotype.hpoa",
+      "dest": "data/annotations/phenotype.hpoa",
+      "sha256": "5d7aedee5f6218e9952fceba5f883df2cc4a0c1938e55d8d2616c15c517964fb",
+      "snapshot_date": "2026-05-12",
+      "size_bytes": 35261380
+    }
+  }
+}

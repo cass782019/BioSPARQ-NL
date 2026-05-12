@@ -3,7 +3,7 @@
     "id": "Q01",
     "question_pt": "Quais são os fenótipos associados à síndrome de Marfan?",
     "question_en": "What phenotypes are associated with Marfan syndrome?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id \"OMIM:154700\" ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id \"OMIM:154700\" ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
     "type": "factoid",
     "difficulty": "easy",
     "expected_min_results": 5,
@@ -11,7 +11,9 @@
       "Arachnodactyly",
       "Scoliosis"
     ],
-    "sparql_patterns": ["GRAPH_JOIN"],
+    "sparql_patterns": [
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
@@ -22,7 +24,10 @@
     "type": "count",
     "difficulty": "easy",
     "expected_min_results": 1,
-    "sparql_patterns": ["COUNT", "PROPERTY_PATH"],
+    "sparql_patterns": [
+      "COUNT",
+      "PROPERTY_PATH"
+    ],
     "annotator": "A"
   },
   {
@@ -33,7 +38,9 @@
     "type": "factoid",
     "difficulty": "easy",
     "expected_min_results": 1,
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
@@ -47,7 +54,9 @@
     "expected_contains": [
       "disease"
     ],
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
@@ -58,7 +67,9 @@
     "type": "list",
     "difficulty": "easy",
     "expected_min_results": 1,
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
@@ -69,7 +80,9 @@
     "type": "list",
     "difficulty": "easy",
     "expected_min_results": 2,
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
@@ -80,7 +93,9 @@
     "type": "factoid",
     "difficulty": "easy",
     "expected_min_results": 1,
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
@@ -91,7 +106,9 @@
     "type": "count",
     "difficulty": "easy",
     "expected_min_results": 1,
-    "sparql_patterns": ["COUNT"],
+    "sparql_patterns": [
+      "COUNT"
+    ],
     "annotator": "A"
   },
   {
@@ -102,62 +119,76 @@
     "type": "factoid",
     "difficulty": "easy",
     "expected_min_results": 1,
-    "sparql_patterns": ["FILTER"],
+    "sparql_patterns": [
+      "FILTER"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q10",
     "question_pt": "Quais doenças estão anotadas com o fenótipo 'Seizure'?",
     "question_en": "Which diseases are annotated with the phenotype Seizure?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype obo:HP_0001250 ;\n             rdfs:label ?disease_name .\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype obo:HP_0001250 ;\n             rdfs:label ?disease_name .\n  }\n} LIMIT 20",
     "type": "list",
     "difficulty": "easy",
     "expected_min_results": 5,
-    "sparql_patterns": ["FILTER", "LIMIT"],
+    "sparql_patterns": [
+      "FILTER",
+      "LIMIT"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q11",
     "question_pt": "Quais doenças estão associadas ao fenótipo 'aracnodactilia'?",
     "question_en": "Which diseases are associated with the phenotype arachnodactyly?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype obo:HP_0001166 ;\n             rdfs:label ?disease_name .\n  }\n}",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype obo:HP_0001166 ;\n             rdfs:label ?disease_name .\n  }\n}",
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 2,
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q12",
     "question_pt": "Quais fenótipos são compartilhados entre síndrome de Marfan e síndrome de Ehlers-Danlos?",
     "question_en": "Which phenotypes are shared between Marfan syndrome and Ehlers-Danlos syndrome?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?marfan hpoa:source_id \"OMIM:154700\" ;\n            hpoa:has_phenotype ?pheno .\n    ?eds hpoa:source_id \"OMIM:130000\" ;\n         hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?marfan hpoa:source_id \"OMIM:154700\" ;\n            hpoa:has_phenotype ?pheno .\n    ?eds hpoa:source_id \"OMIM:130000\" ;\n         hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 1,
-    "sparql_patterns": ["GRAPH_JOIN", "SHARED_VARIABLE"],
+    "sparql_patterns": [
+      "GRAPH_JOIN",
+      "SHARED_VARIABLE"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q13",
     "question_pt": "Quais doenças OMIM estão associadas ao fenótipo 'Intellectual disability'?",
     "question_en": "Which OMIM diseases are associated with the phenotype Intellectual disability?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?disease_name ?source_id WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype obo:HP_0001249 ;\n             rdfs:label ?disease_name ;\n             hpoa:source_id ?source_id .\n    FILTER(STRSTARTS(?source_id, \"OMIM:\"))\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?disease_name ?source_id WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype obo:HP_0001249 ;\n             rdfs:label ?disease_name ;\n             hpoa:source_id ?source_id .\n    FILTER(STRSTARTS(?source_id, \"OMIM:\"))\n  }\n} LIMIT 20",
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 5,
-    "sparql_patterns": ["FILTER"],
+    "sparql_patterns": [
+      "FILTER"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q14",
     "question_pt": "Quais fenótipos estão associados à doença com xref OMIM:154700 no DOID?",
     "question_en": "What phenotypes are associated with the disease having xref OMIM:154700 in DOID?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?doid_label ?phenotype_label WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class oboInOwl:hasDbXref \"MIM:154700\" ;\n                rdfs:label ?doid_label .\n  }\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id \"OMIM:154700\" ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?doid_label ?phenotype_label WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class oboInOwl:hasDbXref \"MIM:154700\" ;\n                rdfs:label ?doid_label .\n  }\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id \"OMIM:154700\" ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 3,
-    "sparql_patterns": ["CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
@@ -168,7 +199,9 @@
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 2,
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
@@ -179,29 +212,36 @@
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 2,
-    "sparql_patterns": ["FILTER"],
+    "sparql_patterns": [
+      "FILTER"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q17",
     "question_pt": "Quais são os fenótipos da fibrose cística via source_id OMIM?",
     "question_en": "What are the phenotypes of cystic fibrosis via OMIM source_id?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id \"OMIM:219700\" ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id \"OMIM:219700\" ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 5,
-    "sparql_patterns": ["GRAPH_JOIN"],
+    "sparql_patterns": [
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q18",
     "question_pt": "Quais doenças no HPOA têm nome contendo 'syndrome'?",
     "question_en": "Which diseases in HPOA have a name containing 'syndrome'?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease rdfs:label ?disease_name .\n    FILTER(CONTAINS(LCASE(?disease_name), \"syndrome\"))\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease rdfs:label ?disease_name .\n    FILTER(CONTAINS(LCASE(?disease_name), \"syndrome\"))\n  }\n} LIMIT 20",
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 5,
-    "sparql_patterns": ["FILTER", "STRING_FUNCTION"],
+    "sparql_patterns": [
+      "FILTER",
+      "STRING_FUNCTION"
+    ],
     "annotator": "A"
   },
   {
@@ -212,7 +252,9 @@
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 2,
-    "sparql_patterns": ["BASIC_GRAPH_PATTERN"],
+    "sparql_patterns": [
+      "BASIC_GRAPH_PATTERN"
+    ],
     "annotator": "A"
   },
   {
@@ -223,40 +265,60 @@
     "type": "aggregation",
     "difficulty": "medium",
     "expected_min_results": 1,
-    "sparql_patterns": ["GROUP_BY", "ORDER_BY", "COUNT"],
+    "sparql_patterns": [
+      "GROUP_BY",
+      "ORDER_BY",
+      "COUNT"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q21",
     "question_pt": "Quais doenças genéticas do DOID possuem mais de 10 fenótipos anotados no HPO?",
     "question_en": "Which genetic diseases in DOID have more than 10 annotated phenotypes in HPO?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?disease_name (COUNT(DISTINCT ?pheno) AS ?num_phenotypes) WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class rdfs:subClassOf+ obo:DOID_630 .\n    ?doid_class oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno ;\n             rdfs:label ?disease_name .\n  }\n} GROUP BY ?disease ?disease_name\nHAVING (COUNT(DISTINCT ?pheno) > 10)\nORDER BY DESC(?num_phenotypes)\nLIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?disease_name (COUNT(DISTINCT ?pheno) AS ?num_phenotypes) WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class rdfs:subClassOf+ obo:DOID_630 .\n    ?doid_class oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno ;\n             rdfs:label ?disease_name .\n  }\n} GROUP BY ?disease ?disease_name\nHAVING (COUNT(DISTINCT ?pheno) > 10)\nORDER BY DESC(?num_phenotypes)\nLIMIT 20",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["PROPERTY_PATH", "BIND", "REPLACE", "HAVING", "GROUP_BY", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "PROPERTY_PATH",
+      "BIND",
+      "REPLACE",
+      "HAVING",
+      "GROUP_BY",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q22",
     "question_pt": "Quais são os 10 fenótipos mais frequentes no HPOA?",
     "question_en": "What are the top 10 most frequent phenotypes in HPOA?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?phenotype_label (COUNT(DISTINCT ?disease) AS ?frequency) WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n} GROUP BY ?pheno ?phenotype_label\nORDER BY DESC(?frequency)\nLIMIT 10",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?phenotype_label (COUNT(DISTINCT ?disease) AS ?frequency) WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n} GROUP BY ?pheno ?phenotype_label\nORDER BY DESC(?frequency)\nLIMIT 10",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 10,
-    "sparql_patterns": ["GROUP_BY", "ORDER_BY", "COUNT", "GRAPH_JOIN"],
+    "sparql_patterns": [
+      "GROUP_BY",
+      "ORDER_BY",
+      "COUNT",
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q23",
     "question_pt": "Quais doenças compartilham 3 ou mais fenótipos com a síndrome de Marfan?",
     "question_en": "Which diseases share 3 or more phenotypes with Marfan syndrome?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?other_name (COUNT(DISTINCT ?pheno) AS ?shared) WHERE {\n  GRAPH <urn:hpoa> {\n    ?marfan hpoa:source_id \"OMIM:154700\" ;\n            hpoa:has_phenotype ?pheno .\n    ?other hpoa:has_phenotype ?pheno ;\n           rdfs:label ?other_name .\n    FILTER(?other != ?marfan)\n  }\n} GROUP BY ?other ?other_name\nHAVING (COUNT(DISTINCT ?pheno) >= 3)\nORDER BY DESC(?shared)\nLIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?other_name (COUNT(DISTINCT ?pheno) AS ?shared) WHERE {\n  GRAPH <urn:hpoa> {\n    ?marfan hpoa:source_id \"OMIM:154700\" ;\n            hpoa:has_phenotype ?pheno .\n    ?other hpoa:has_phenotype ?pheno ;\n           rdfs:label ?other_name .\n    FILTER(?other != ?marfan)\n  }\n} GROUP BY ?other ?other_name\nHAVING (COUNT(DISTINCT ?pheno) >= 3)\nORDER BY DESC(?shared)\nLIMIT 20",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["GROUP_BY", "HAVING", "FILTER"],
+    "sparql_patterns": [
+      "GROUP_BY",
+      "HAVING",
+      "FILTER"
+    ],
     "annotator": "A"
   },
   {
@@ -267,40 +329,53 @@
     "type": "hierarchy",
     "difficulty": "hard",
     "expected_min_results": 3,
-    "sparql_patterns": ["PROPERTY_PATH"],
+    "sparql_patterns": [
+      "PROPERTY_PATH"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q25",
     "question_pt": "Quais fenótipos são exclusivos da síndrome de Marfan (não aparecem em Ehlers-Danlos)?",
     "question_en": "Which phenotypes are exclusive to Marfan syndrome (not in Ehlers-Danlos)?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?marfan hpoa:source_id \"OMIM:154700\" ;\n            hpoa:has_phenotype ?pheno .\n    MINUS {\n      ?eds hpoa:source_id \"OMIM:130000\" ;\n           hpoa:has_phenotype ?pheno .\n    }\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?phenotype_label WHERE {\n  GRAPH <urn:hpoa> {\n    ?marfan hpoa:source_id \"OMIM:154700\" ;\n            hpoa:has_phenotype ?pheno .\n    MINUS {\n      ?eds hpoa:source_id \"OMIM:130000\" ;\n           hpoa:has_phenotype ?pheno .\n    }\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n}",
     "type": "set_operation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["MINUS", "GRAPH_JOIN"],
+    "sparql_patterns": [
+      "MINUS",
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q26",
     "question_pt": "Quais doenças do DOID não possuem nenhum fenótipo anotado no HPOA?",
     "question_en": "Which DOID diseases have no annotated phenotypes in HPOA?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?doid_label WHERE {\n  GRAPH <urn:doid> {\n    ?disease rdfs:subClassOf obo:DOID_4 ;\n             rdfs:label ?doid_label ;\n             oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"OMIM:\"))\n  }\n  OPTIONAL {\n    GRAPH <urn:hpoa> {\n      ?hpoa_disease hpoa:source_id ?xref .\n    }\n  }\n  FILTER(!BOUND(?hpoa_disease))\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?doid_label WHERE {\n  GRAPH <urn:doid> {\n    ?disease rdfs:subClassOf obo:DOID_4 ;\n             rdfs:label ?doid_label ;\n             oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"OMIM:\"))\n  }\n  OPTIONAL {\n    GRAPH <urn:hpoa> {\n      ?hpoa_disease hpoa:source_id ?xref .\n    }\n  }\n  FILTER(!BOUND(?hpoa_disease))\n} LIMIT 20",
     "type": "set_operation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["OPTIONAL", "FILTER_NOT_BOUND", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "OPTIONAL",
+      "FILTER_NOT_BOUND",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q27",
     "question_pt": "Quais fenótipos com label contendo 'cardiac' estão associados a quais doenças?",
     "question_en": "Which phenotypes with label containing 'cardiac' are associated with which diseases?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?phenotype_label ?disease_name WHERE {\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n    FILTER(CONTAINS(LCASE(?phenotype_label), \"cardiac\"))\n  }\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno ;\n             rdfs:label ?disease_name .\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?phenotype_label ?disease_name WHERE {\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n    FILTER(CONTAINS(LCASE(?phenotype_label), \"cardiac\"))\n  }\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno ;\n             rdfs:label ?disease_name .\n  }\n} LIMIT 20",
     "type": "complex_join",
     "difficulty": "hard",
     "expected_min_results": 2,
-    "sparql_patterns": ["FILTER", "STRING_FUNCTION", "GRAPH_JOIN"],
+    "sparql_patterns": [
+      "FILTER",
+      "STRING_FUNCTION",
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
@@ -314,29 +389,41 @@
     "expected_contains": [
       "disease"
     ],
-    "sparql_patterns": ["PROPERTY_PATH", "SHARED_VARIABLE"],
+    "sparql_patterns": [
+      "PROPERTY_PATH",
+      "SHARED_VARIABLE"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q29",
     "question_pt": "Qual é a distribuição de fenótipos por categoria raiz do HPO?",
     "question_en": "What is the distribution of phenotypes by HPO root category?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?category_label (COUNT(DISTINCT ?pheno) AS ?count) WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ ?category .\n    ?category rdfs:subClassOf obo:HP_0000118 .\n    ?category rdfs:label ?category_label .\n  }\n} GROUP BY ?category ?category_label\nORDER BY DESC(?count)",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?category_label (COUNT(DISTINCT ?pheno) AS ?count) WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ ?category .\n    ?category rdfs:subClassOf obo:HP_0000118 .\n    ?category rdfs:label ?category_label .\n  }\n} GROUP BY ?category ?category_label\nORDER BY DESC(?count)",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 3,
-    "sparql_patterns": ["GROUP_BY", "ORDER_BY", "COUNT", "PROPERTY_PATH", "GRAPH_JOIN"],
+    "sparql_patterns": [
+      "GROUP_BY",
+      "ORDER_BY",
+      "COUNT",
+      "PROPERTY_PATH",
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q30",
     "question_pt": "Quais doenças raras (ORPHA) são subclasse de 'doença metabólica' no DOID?",
     "question_en": "Which rare diseases (ORPHA) are subclasses of metabolic disease in DOID?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?doid_label ?orpha_id WHERE {\n  GRAPH <urn:doid> {\n    ?disease rdfs:subClassOf+ obo:DOID_0014667 ;\n             rdfs:label ?doid_label ;\n             oboInOwl:hasDbXref ?orpha_id .\n    FILTER(CONTAINS(STR(?orpha_id), \"orpha.net\"))\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?doid_label ?orpha_id WHERE {\n  GRAPH <urn:doid> {\n    ?disease rdfs:subClassOf+ obo:DOID_0014667 ;\n             rdfs:label ?doid_label ;\n             oboInOwl:hasDbXref ?orpha_id .\n    FILTER(CONTAINS(STR(?orpha_id), \"orpha.net\"))\n  }\n} LIMIT 20",
     "type": "complex_join",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["PROPERTY_PATH", "FILTER"],
+    "sparql_patterns": [
+      "PROPERTY_PATH",
+      "FILTER"
+    ],
     "annotator": "A"
   },
   {
@@ -347,7 +434,9 @@
     "type": "list",
     "difficulty": "easy",
     "expected_min_results": 5,
-    "sparql_patterns": ["FILTER_NOT_EXISTS"],
+    "sparql_patterns": [
+      "FILTER_NOT_EXISTS"
+    ],
     "annotator": "A"
   },
   {
@@ -358,29 +447,41 @@
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 3,
-    "sparql_patterns": ["OPTIONAL"],
+    "sparql_patterns": [
+      "OPTIONAL"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q33",
     "question_pt": "Quais doenças OMIM no HPOA possuem anotações de fenótipo, mas cujo xref MIM correspondente não existe no DOID?",
     "question_en": "Which OMIM diseases in HPOA have phenotype annotations but whose corresponding MIM xref does not exist in DOID?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?source_id ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?source_id ;\n             rdfs:label ?disease_name .\n    FILTER(STRSTARTS(?source_id, \"OMIM:\"))\n  }\n  BIND(REPLACE(?source_id, \"^OMIM:\", \"MIM:\") AS ?mim_id)\n  OPTIONAL {\n    GRAPH <urn:doid> {\n      ?doid_class oboInOwl:hasDbXref ?mim_id .\n    }\n  }\n  FILTER(!BOUND(?doid_class))\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?source_id ?disease_name WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?source_id ;\n             rdfs:label ?disease_name .\n    FILTER(STRSTARTS(?source_id, \"OMIM:\"))\n  }\n  BIND(REPLACE(?source_id, \"^OMIM:\", \"MIM:\") AS ?mim_id)\n  OPTIONAL {\n    GRAPH <urn:doid> {\n      ?doid_class oboInOwl:hasDbXref ?mim_id .\n    }\n  }\n  FILTER(!BOUND(?doid_class))\n} LIMIT 20",
     "type": "set_operation",
     "difficulty": "medium",
     "expected_min_results": 1,
-    "sparql_patterns": ["OPTIONAL", "FILTER_NOT_BOUND", "BIND", "REPLACE", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "OPTIONAL",
+      "FILTER_NOT_BOUND",
+      "BIND",
+      "REPLACE",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q34",
     "question_pt": "Quais fenótipos do HPO são subclasse de 'Abnormality of the eye' mas não têm nenhuma doença anotada no HPOA?",
     "question_en": "Which HPO phenotypes are subclasses of 'Abnormality of the eye' but have no annotated disease in HPOA?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?pheno_label WHERE {\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000478 ;\n           rdfs:label ?pheno_label .\n  }\n  FILTER NOT EXISTS {\n    GRAPH <urn:hpoa> {\n      ?disease hpoa:has_phenotype ?pheno .\n    }\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?pheno_label WHERE {\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000478 ;\n           rdfs:label ?pheno_label .\n  }\n  FILTER NOT EXISTS {\n    GRAPH <urn:hpoa> {\n      ?disease hpoa:has_phenotype ?pheno .\n    }\n  }\n} LIMIT 20",
     "type": "set_operation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["FILTER_NOT_EXISTS", "PROPERTY_PATH", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "FILTER_NOT_EXISTS",
+      "PROPERTY_PATH",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
@@ -394,7 +495,10 @@
     "expected_contains": [
       "asthma"
     ],
-    "sparql_patterns": ["UNION", "BIND"],
+    "sparql_patterns": [
+      "UNION",
+      "BIND"
+    ],
     "annotator": "A"
   },
   {
@@ -405,7 +509,11 @@
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 2,
-    "sparql_patterns": ["UNION", "FILTER", "STRING_FUNCTION"],
+    "sparql_patterns": [
+      "UNION",
+      "FILTER",
+      "STRING_FUNCTION"
+    ],
     "annotator": "A"
   },
   {
@@ -416,62 +524,94 @@
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 1,
-    "sparql_patterns": ["UNION", "BIND"],
+    "sparql_patterns": [
+      "UNION",
+      "BIND"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q38",
     "question_pt": "Quais doenças possuem fenótipos anotados no HPOA que são subclasse de 'Abnormality of the nervous system' OU 'Abnormality of the cardiovascular system' no HPO?",
     "question_en": "Which diseases have phenotypes annotated in HPOA that are subclasses of 'Abnormality of the nervous system' OR 'Abnormality of the cardiovascular system' in HPO?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?disease_name ?category WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno ;\n             rdfs:label ?disease_name .\n  }\n  {\n    GRAPH <urn:hpo> {\n      ?pheno rdfs:subClassOf+ obo:HP_0000707 .\n    }\n    BIND(\"nervous system\" AS ?category)\n  }\n  UNION\n  {\n    GRAPH <urn:hpo> {\n      ?pheno rdfs:subClassOf+ obo:HP_0001626 .\n    }\n    BIND(\"cardiovascular\" AS ?category)\n  }\n} LIMIT 30",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?disease_name ?category WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno ;\n             rdfs:label ?disease_name .\n  }\n  {\n    GRAPH <urn:hpo> {\n      ?pheno rdfs:subClassOf+ obo:HP_0000707 .\n    }\n    BIND(\"nervous system\" AS ?category)\n  }\n  UNION\n  {\n    GRAPH <urn:hpo> {\n      ?pheno rdfs:subClassOf+ obo:HP_0001626 .\n    }\n    BIND(\"cardiovascular\" AS ?category)\n  }\n} LIMIT 30",
     "type": "list",
     "difficulty": "hard",
     "expected_min_results": 5,
-    "sparql_patterns": ["UNION", "PROPERTY_PATH", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "UNION",
+      "PROPERTY_PATH",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q39",
     "question_pt": "Quais doenças no HPOA possuem mais fenótipos que a média de fenótipos por doença?",
     "question_en": "Which diseases in HPOA have more phenotypes than the average number of phenotypes per disease?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?disease_name ?cnt WHERE {\n  {\n    SELECT ?disease ?disease_name (COUNT(DISTINCT ?pheno) AS ?cnt) WHERE {\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:has_phenotype ?pheno ;\n                 rdfs:label ?disease_name .\n      }\n    } GROUP BY ?disease ?disease_name\n  }\n  {\n    SELECT (AVG(?c) AS ?avg_cnt) WHERE {\n      {\n        SELECT ?d (COUNT(DISTINCT ?p) AS ?c) WHERE {\n          GRAPH <urn:hpoa> {\n            ?d hpoa:has_phenotype ?p .\n          }\n        } GROUP BY ?d\n      }\n    }\n  }\n  FILTER(?cnt > ?avg_cnt)\n} ORDER BY DESC(?cnt)\nLIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?disease_name ?cnt WHERE {\n  {\n    SELECT ?disease ?disease_name (COUNT(DISTINCT ?pheno) AS ?cnt) WHERE {\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:has_phenotype ?pheno ;\n                 rdfs:label ?disease_name .\n      }\n    } GROUP BY ?disease ?disease_name\n  }\n  {\n    SELECT (AVG(?c) AS ?avg_cnt) WHERE {\n      {\n        SELECT ?d (COUNT(DISTINCT ?p) AS ?c) WHERE {\n          GRAPH <urn:hpoa> {\n            ?d hpoa:has_phenotype ?p .\n          }\n        } GROUP BY ?d\n      }\n    }\n  }\n  FILTER(?cnt > ?avg_cnt)\n} ORDER BY DESC(?cnt)\nLIMIT 20",
     "type": "aggregation",
     "difficulty": "medium",
     "expected_min_results": 1,
-    "sparql_patterns": ["SUBQUERY", "GROUP_BY", "FILTER", "AVG"],
+    "sparql_patterns": [
+      "SUBQUERY",
+      "GROUP_BY",
+      "FILTER",
+      "AVG"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q40",
     "question_pt": "Qual é o fenótipo mais frequente entre as doenças que são subclasse de 'doença autoimune' no DOID?",
     "question_en": "What is the most frequent phenotype among diseases that are subclasses of autoimmune disease in DOID?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?phenotype_label (COUNT(DISTINCT ?disease) AS ?freq) WHERE {\n  {\n    SELECT DISTINCT ?omim_id WHERE {\n      GRAPH <urn:doid> {\n        ?doid_class rdfs:subClassOf+ obo:DOID_417 ;\n                    oboInOwl:hasDbXref ?xref .\n        FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n      }\n      BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n    }\n  }\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n} GROUP BY ?pheno ?phenotype_label\nORDER BY DESC(?freq)\nLIMIT 10",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?phenotype_label (COUNT(DISTINCT ?disease) AS ?freq) WHERE {\n  {\n    SELECT DISTINCT ?omim_id WHERE {\n      GRAPH <urn:doid> {\n        ?doid_class rdfs:subClassOf+ obo:DOID_417 ;\n                    oboInOwl:hasDbXref ?xref .\n        FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n      }\n      BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n    }\n  }\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:label ?phenotype_label .\n  }\n} GROUP BY ?pheno ?phenotype_label\nORDER BY DESC(?freq)\nLIMIT 10",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["SUBQUERY", "BIND", "REPLACE", "GROUP_BY", "ORDER_BY", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "SUBQUERY",
+      "BIND",
+      "REPLACE",
+      "GROUP_BY",
+      "ORDER_BY",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q41",
     "question_pt": "Para cada categoria raiz do HPO, qual é a doença com mais fenótipos anotados nessa categoria?",
     "question_en": "For each HPO root category, which disease has the most annotated phenotypes in that category?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?category_label ?disease_name ?cnt WHERE {\n  {\n    SELECT ?category ?disease_name (COUNT(DISTINCT ?pheno) AS ?cnt) WHERE {\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:has_phenotype ?pheno ;\n                 rdfs:label ?disease_name .\n      }\n      GRAPH <urn:hpo> {\n        ?pheno rdfs:subClassOf+ ?category .\n        ?category rdfs:subClassOf obo:HP_0000118 .\n      }\n    } GROUP BY ?category ?disease ?disease_name\n  }\n  {\n    SELECT ?category (MAX(?cnt2) AS ?max_cnt) WHERE {\n      {\n        SELECT ?category ?disease2 (COUNT(DISTINCT ?pheno2) AS ?cnt2) WHERE {\n          GRAPH <urn:hpoa> {\n            ?disease2 hpoa:has_phenotype ?pheno2 .\n          }\n          GRAPH <urn:hpo> {\n            ?pheno2 rdfs:subClassOf+ ?category .\n            ?category rdfs:subClassOf obo:HP_0000118 .\n          }\n        } GROUP BY ?category ?disease2\n      }\n    } GROUP BY ?category\n  }\n  FILTER(?cnt = ?max_cnt)\n  GRAPH <urn:hpo> {\n    ?category rdfs:label ?category_label .\n  }\n} ORDER BY DESC(?cnt)",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?category_label ?disease_name ?cnt WHERE {\n  {\n    SELECT ?category ?disease_name (COUNT(DISTINCT ?pheno) AS ?cnt) WHERE {\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:has_phenotype ?pheno ;\n                 rdfs:label ?disease_name .\n      }\n      GRAPH <urn:hpo> {\n        ?pheno rdfs:subClassOf+ ?category .\n        ?category rdfs:subClassOf obo:HP_0000118 .\n      }\n    } GROUP BY ?category ?disease ?disease_name\n  }\n  {\n    SELECT ?category (MAX(?cnt2) AS ?max_cnt) WHERE {\n      {\n        SELECT ?category ?disease2 (COUNT(DISTINCT ?pheno2) AS ?cnt2) WHERE {\n          GRAPH <urn:hpoa> {\n            ?disease2 hpoa:has_phenotype ?pheno2 .\n          }\n          GRAPH <urn:hpo> {\n            ?pheno2 rdfs:subClassOf+ ?category .\n            ?category rdfs:subClassOf obo:HP_0000118 .\n          }\n        } GROUP BY ?category ?disease2\n      }\n    } GROUP BY ?category\n  }\n  FILTER(?cnt = ?max_cnt)\n  GRAPH <urn:hpo> {\n    ?category rdfs:label ?category_label .\n  }\n} ORDER BY DESC(?cnt)",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 3,
-    "sparql_patterns": ["SUBQUERY", "GROUP_BY", "MAX", "FILTER", "PROPERTY_PATH", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "SUBQUERY",
+      "GROUP_BY",
+      "MAX",
+      "FILTER",
+      "PROPERTY_PATH",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q42",
     "question_pt": "Quais fenótipos aparecem em mais de 50 doenças no HPOA e são subclasse de 'Abnormality of the nervous system'?",
     "question_en": "Which phenotypes appear in more than 50 diseases in HPOA and are subclasses of 'Abnormality of the nervous system'?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?phenotype_label ?disease_count WHERE {\n  {\n    SELECT ?pheno (COUNT(DISTINCT ?disease) AS ?disease_count) WHERE {\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:has_phenotype ?pheno .\n      }\n    } GROUP BY ?pheno\n    HAVING (COUNT(DISTINCT ?disease) > 50)\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000707 ;\n           rdfs:label ?phenotype_label .\n  }\n} ORDER BY DESC(?disease_count)",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?phenotype_label ?disease_count WHERE {\n  {\n    SELECT ?pheno (COUNT(DISTINCT ?disease) AS ?disease_count) WHERE {\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:has_phenotype ?pheno .\n      }\n    } GROUP BY ?pheno\n    HAVING (COUNT(DISTINCT ?disease) > 50)\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000707 ;\n           rdfs:label ?phenotype_label .\n  }\n} ORDER BY DESC(?disease_count)",
     "type": "aggregation",
     "difficulty": "medium",
     "expected_min_results": 1,
-    "sparql_patterns": ["SUBQUERY", "HAVING", "GROUP_BY", "PROPERTY_PATH", "GRAPH_JOIN"],
+    "sparql_patterns": [
+      "SUBQUERY",
+      "HAVING",
+      "GROUP_BY",
+      "PROPERTY_PATH",
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
@@ -482,7 +622,9 @@
     "type": "list",
     "difficulty": "easy",
     "expected_min_results": 10,
-    "sparql_patterns": ["PROPERTY_PATH_PLUS"],
+    "sparql_patterns": [
+      "PROPERTY_PATH_PLUS"
+    ],
     "annotator": "A"
   },
   {
@@ -493,7 +635,11 @@
     "type": "list",
     "difficulty": "medium",
     "expected_min_results": 2,
-    "sparql_patterns": ["PROPERTY_PATH_ALTERNATIVE", "FILTER", "STRING_FUNCTION"],
+    "sparql_patterns": [
+      "PROPERTY_PATH_ALTERNATIVE",
+      "FILTER",
+      "STRING_FUNCTION"
+    ],
     "annotator": "A"
   },
   {
@@ -507,7 +653,9 @@
     "expected_contains": [
       "disease"
     ],
-    "sparql_patterns": ["PROPERTY_PATH_ZERO_OR_MORE"],
+    "sparql_patterns": [
+      "PROPERTY_PATH_ZERO_OR_MORE"
+    ],
     "annotator": "A"
   },
   {
@@ -518,73 +666,115 @@
     "type": "list",
     "difficulty": "hard",
     "expected_min_results": 5,
-    "sparql_patterns": ["PROPERTY_PATH_SEQUENCE", "PROPERTY_PATH_PLUS"],
+    "sparql_patterns": [
+      "PROPERTY_PATH_SEQUENCE",
+      "PROPERTY_PATH_PLUS"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q47",
     "question_pt": "Quais doenças no DOID são subclasse de 'doença genética', possuem fenótipos anotados no HPOA, e esses fenótipos incluem 'Seizure' no HPO?",
     "question_en": "Which diseases in DOID are subclasses of genetic disease, have phenotype annotations in HPOA, and those phenotypes include Seizure in HPO?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?doid_label WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class rdfs:subClassOf+ obo:DOID_630 ;\n                rdfs:label ?doid_label ;\n                oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype obo:HP_0001250 .\n  }\n  GRAPH <urn:hpo> {\n    obo:HP_0001250 rdfs:label ?pheno_label .\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?doid_label WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class rdfs:subClassOf+ obo:DOID_630 ;\n                rdfs:label ?doid_label ;\n                oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype obo:HP_0001250 .\n  }\n  GRAPH <urn:hpo> {\n    obo:HP_0001250 rdfs:label ?pheno_label .\n  }\n} LIMIT 20",
     "type": "list",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["TRIPLE_CROSS_GRAPH_JOIN", "BIND", "REPLACE", "PROPERTY_PATH"],
+    "sparql_patterns": [
+      "TRIPLE_CROSS_GRAPH_JOIN",
+      "BIND",
+      "REPLACE",
+      "PROPERTY_PATH"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q48",
     "question_pt": "Para cada doença no DOID com xref MIM, quantos fenótipos anotados no HPOA são subclasse de 'Abnormality of the nervous system' no HPO?",
     "question_en": "For each DOID disease with MIM xref, how many HPOA-annotated phenotypes are subclasses of 'Abnormality of the nervous system' in HPO?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?doid_label (COUNT(DISTINCT ?pheno) AS ?neuro_phenotypes) WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class rdfs:label ?doid_label ;\n                oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000707 .\n  }\n} GROUP BY ?doid_class ?doid_label\nORDER BY DESC(?neuro_phenotypes)\nLIMIT 15",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?doid_label (COUNT(DISTINCT ?pheno) AS ?neuro_phenotypes) WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class rdfs:label ?doid_label ;\n                oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000707 .\n  }\n} GROUP BY ?doid_class ?doid_label\nORDER BY DESC(?neuro_phenotypes)\nLIMIT 15",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["TRIPLE_CROSS_GRAPH_JOIN", "BIND", "REPLACE", "GROUP_BY", "ORDER_BY", "PROPERTY_PATH"],
+    "sparql_patterns": [
+      "TRIPLE_CROSS_GRAPH_JOIN",
+      "BIND",
+      "REPLACE",
+      "GROUP_BY",
+      "ORDER_BY",
+      "PROPERTY_PATH"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q49",
     "question_pt": "Quais doenças no DOID possuem definição contendo 'autosomal recessive', têm anotações no HPOA, e os fenótipos anotados incluem termos filhos de 'Abnormality of the skeletal system' no HPO?",
     "question_en": "Which DOID diseases have definitions containing 'autosomal recessive', have HPOA annotations, and the annotated phenotypes include children of 'Abnormality of the skeletal system' in HPO?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT DISTINCT ?doid_label ?pheno_label WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class obo:IAO_0000115 ?def ;\n                rdfs:label ?doid_label ;\n                oboInOwl:hasDbXref ?xref .\n    FILTER(CONTAINS(LCASE(?def), \"autosomal recessive\"))\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000924 ;\n           rdfs:label ?pheno_label .\n  }\n} LIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT DISTINCT ?doid_label ?pheno_label WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class obo:IAO_0000115 ?def ;\n                rdfs:label ?doid_label ;\n                oboInOwl:hasDbXref ?xref .\n    FILTER(CONTAINS(LCASE(?def), \"autosomal recessive\"))\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000924 ;\n           rdfs:label ?pheno_label .\n  }\n} LIMIT 20",
     "type": "list",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["TRIPLE_CROSS_GRAPH_JOIN", "BIND", "REPLACE", "FILTER", "STRING_FUNCTION", "PROPERTY_PATH"],
+    "sparql_patterns": [
+      "TRIPLE_CROSS_GRAPH_JOIN",
+      "BIND",
+      "REPLACE",
+      "FILTER",
+      "STRING_FUNCTION",
+      "PROPERTY_PATH"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q50",
     "question_pt": "Quais categorias raiz do HPO possuem mais de 100 fenótipos distintos anotados no HPOA?",
     "question_en": "Which HPO root categories have more than 100 distinct phenotypes annotated in HPOA?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?category_label (COUNT(DISTINCT ?pheno) AS ?pheno_count) WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ ?category .\n    ?category rdfs:subClassOf obo:HP_0000118 ;\n              rdfs:label ?category_label .\n  }\n} GROUP BY ?category ?category_label\nHAVING (COUNT(DISTINCT ?pheno) > 100)\nORDER BY DESC(?pheno_count)",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?category_label (COUNT(DISTINCT ?pheno) AS ?pheno_count) WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ ?category .\n    ?category rdfs:subClassOf obo:HP_0000118 ;\n              rdfs:label ?category_label .\n  }\n} GROUP BY ?category ?category_label\nHAVING (COUNT(DISTINCT ?pheno) > 100)\nORDER BY DESC(?pheno_count)",
     "type": "aggregation",
     "difficulty": "medium",
     "expected_min_results": 3,
-    "sparql_patterns": ["GROUP_BY", "HAVING", "COUNT", "PROPERTY_PATH", "GRAPH_JOIN"],
+    "sparql_patterns": [
+      "GROUP_BY",
+      "HAVING",
+      "COUNT",
+      "PROPERTY_PATH",
+      "GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q51",
     "question_pt": "Quais doenças genéticas no DOID possuem mais de 20 fenótipos anotados no HPOA, e desses fenótipos, mais de 5 são subclasse de 'Abnormality of the nervous system'?",
     "question_en": "Which genetic diseases in DOID have more than 20 annotated phenotypes in HPOA, and of those phenotypes, more than 5 are subclasses of 'Abnormality of the nervous system'?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?doid_label ?total_pheno ?neuro_pheno WHERE {\n  {\n    SELECT ?omim_id ?doid_label (COUNT(DISTINCT ?pheno) AS ?total_pheno) WHERE {\n      GRAPH <urn:doid> {\n        ?doid_class rdfs:subClassOf+ obo:DOID_630 ;\n                    rdfs:label ?doid_label ;\n                    oboInOwl:hasDbXref ?xref .\n        FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n      }\n      BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:source_id ?omim_id ;\n                 hpoa:has_phenotype ?pheno .\n      }\n    } GROUP BY ?omim_id ?doid_label\n    HAVING (COUNT(DISTINCT ?pheno) > 20)\n  }\n  {\n    SELECT ?omim_id2 (COUNT(DISTINCT ?neuro) AS ?neuro_pheno) WHERE {\n      GRAPH <urn:doid> {\n        ?dc oboInOwl:hasDbXref ?xr .\n        FILTER(STRSTARTS(STR(?xr), \"MIM:\"))\n      }\n      BIND(REPLACE(STR(?xr), \"^MIM:\", \"OMIM:\") AS ?omim_id2)\n      GRAPH <urn:hpoa> {\n        ?d2 hpoa:source_id ?omim_id2 ;\n            hpoa:has_phenotype ?neuro .\n      }\n      GRAPH <urn:hpo> {\n        ?neuro rdfs:subClassOf+ obo:HP_0000707 .\n      }\n    } GROUP BY ?omim_id2\n    HAVING (COUNT(DISTINCT ?neuro) > 5)\n  }\n  FILTER(?omim_id = ?omim_id2)\n} ORDER BY DESC(?total_pheno)\nLIMIT 10",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?doid_label ?total_pheno ?neuro_pheno WHERE {\n  {\n    SELECT ?omim_id ?doid_label (COUNT(DISTINCT ?pheno) AS ?total_pheno) WHERE {\n      GRAPH <urn:doid> {\n        ?doid_class rdfs:subClassOf+ obo:DOID_630 ;\n                    rdfs:label ?doid_label ;\n                    oboInOwl:hasDbXref ?xref .\n        FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n      }\n      BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:source_id ?omim_id ;\n                 hpoa:has_phenotype ?pheno .\n      }\n    } GROUP BY ?omim_id ?doid_label\n    HAVING (COUNT(DISTINCT ?pheno) > 20)\n  }\n  {\n    SELECT ?omim_id2 (COUNT(DISTINCT ?neuro) AS ?neuro_pheno) WHERE {\n      GRAPH <urn:doid> {\n        ?dc oboInOwl:hasDbXref ?xr .\n        FILTER(STRSTARTS(STR(?xr), \"MIM:\"))\n      }\n      BIND(REPLACE(STR(?xr), \"^MIM:\", \"OMIM:\") AS ?omim_id2)\n      GRAPH <urn:hpoa> {\n        ?d2 hpoa:source_id ?omim_id2 ;\n            hpoa:has_phenotype ?neuro .\n      }\n      GRAPH <urn:hpo> {\n        ?neuro rdfs:subClassOf+ obo:HP_0000707 .\n      }\n    } GROUP BY ?omim_id2\n    HAVING (COUNT(DISTINCT ?neuro) > 5)\n  }\n  FILTER(?omim_id = ?omim_id2)\n} ORDER BY DESC(?total_pheno)\nLIMIT 10",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["SUBQUERY", "GROUP_BY", "HAVING", "BIND", "REPLACE", "PROPERTY_PATH", "CROSS_GRAPH_JOIN"],
+    "sparql_patterns": [
+      "SUBQUERY",
+      "GROUP_BY",
+      "HAVING",
+      "BIND",
+      "REPLACE",
+      "PROPERTY_PATH",
+      "CROSS_GRAPH_JOIN"
+    ],
     "annotator": "A"
   },
   {
     "id": "Q52",
     "question_pt": "Quais pares de doenças no HPOA compartilham mais de 10 fenótipos, e qual é o número de fenótipos compartilhados?",
     "question_en": "Which disease pairs in HPOA share more than 10 phenotypes, and how many shared phenotypes do they have?",
-    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?disease1_name ?disease2_name (COUNT(DISTINCT ?pheno) AS ?shared_phenotypes) WHERE {\n  GRAPH <urn:hpoa> {\n    ?d1 hpoa:has_phenotype ?pheno ;\n        rdfs:label ?disease1_name ;\n        hpoa:source_id ?sid1 .\n    ?d2 hpoa:has_phenotype ?pheno ;\n        rdfs:label ?disease2_name ;\n        hpoa:source_id ?sid2 .\n    FILTER(STR(?sid1) < STR(?sid2))\n  }\n} GROUP BY ?d1 ?d2 ?disease1_name ?disease2_name\nHAVING (COUNT(DISTINCT ?pheno) > 10)\nORDER BY DESC(?shared_phenotypes)\nLIMIT 20",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>\nSELECT ?disease1_name ?disease2_name (COUNT(DISTINCT ?pheno) AS ?shared_phenotypes) WHERE {\n  GRAPH <urn:hpoa> {\n    ?d1 hpoa:has_phenotype ?pheno ;\n        rdfs:label ?disease1_name ;\n        hpoa:source_id ?sid1 .\n    ?d2 hpoa:has_phenotype ?pheno ;\n        rdfs:label ?disease2_name ;\n        hpoa:source_id ?sid2 .\n    FILTER(STR(?sid1) < STR(?sid2))\n  }\n} GROUP BY ?d1 ?d2 ?disease1_name ?disease2_name\nHAVING (COUNT(DISTINCT ?pheno) > 10)\nORDER BY DESC(?shared_phenotypes)\nLIMIT 20",
     "type": "aggregation",
     "difficulty": "hard",
     "expected_min_results": 1,
-    "sparql_patterns": ["GROUP_BY", "HAVING", "COUNT", "FILTER", "SELF_JOIN"],
+    "sparql_patterns": [
+      "GROUP_BY",
+      "HAVING",
+      "COUNT",
+      "FILTER",
+      "SELF_JOIN"
+    ],
     "annotator": "A"
   }
 ]

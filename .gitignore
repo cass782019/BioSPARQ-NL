@@ -25,3 +25,6 @@ output/*.aux
 output/*.log
 output/log_*.txt
 docsfhir/
+
+# Backups manuais de data/ (Feature 002 cutover)
+.backup-data-*/

@@ -140,7 +140,7 @@ REGRAS:
    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
    PREFIX obo: <http://purl.obolibrary.org/obo/>
    PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-   PREFIX hpoa: <http://example.org/hpoa/>
+   PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 3. Para cruzar doencas DOID com anotacoes HPOA, use:
    GRAPH <urn:doid> {{ ?d oboInOwl:hasDbXref ?xref }}
    GRAPH <urn:hpoa> {{ ?disease hpoa:source_id ?xref }}
@@ -164,7 +164,7 @@ REGRAS:
         "owl": "http://www.w3.org/2002/07/owl#",
         "obo": "http://purl.obolibrary.org/obo/",
         "oboInOwl": "http://www.geneontology.org/formats/oboInOwl#",
-        "hpoa": "http://example.org/hpoa/",
+        "hpoa": "https://github.com/cass78/biosparql-nl/ns/hpoa#",
         "skos": "http://www.w3.org/2004/02/skos/core#",
         "dc": "http://purl.org/dc/elements/1.1/",
     }

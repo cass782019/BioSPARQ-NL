@@ -9,7 +9,7 @@ from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS
 
 logger = logging.getLogger(__name__)
 
-HPOA = Namespace("http://example.org/hpoa/")
+HPOA = Namespace("https://github.com/cass78/biosparql-nl/ns/hpoa#")
 
 
 def convert_hpoa_to_rdf(input_tsv: str, output_ttl: str) -> int:

@@ -26,7 +26,7 @@ except Exception as e:
 # 1b. Query Marfan (cross-graph HPOA<>HPO)
 sparql.setQuery("""
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
     ?disease hpoa:source_id "OMIM:154700" ;
@@ -79,7 +79,7 @@ except Exception as e:
 # 1e. Cross-graph JOIN via xref (DOID<>HPOA)
 sparql.setQuery("""
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?doid_label ?disease_name WHERE {
   GRAPH <urn:doid> {

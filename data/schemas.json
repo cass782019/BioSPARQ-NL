@@ -2,54 +2,109 @@
   "urn:doid": {
     "classes": [
       {
-        "uri": "http://www.w3.org/2002/07/owl#Class",
-        "label": "",
-        "count": 15732
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Class"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "15787"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#Axiom",
-        "label": "",
-        "count": 14507
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Axiom"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14568"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#Restriction",
-        "label": "",
-        "count": 10462
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Restriction"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10525"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#AnnotationProperty",
-        "label": "",
-        "count": 57
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#AnnotationProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "57"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#AllDisjointClasses",
-        "label": "",
-        "count": 18
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#AllDisjointClasses"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "18"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#ObjectProperty",
-        "label": "",
-        "count": 2
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#ObjectProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#Ontology",
-        "label": "",
-        "count": 1
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Ontology"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        }
       }
     ],
     "predicates": [
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasDbXref",
-        "count": 53773,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasDbXref"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "53936"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
-        "count": 26409,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "26548"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
         ],
@@ -59,55 +114,97 @@
         ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym",
-        "count": 21970,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "22003"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#label",
-        "count": 14655,
-        "domains": [],
-        "ranges": []
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#label"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14703"
+        }
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasOBONamespace",
-        "count": 14591,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasOBONamespace"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14639"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#id",
-        "count": 14590,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#id"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14638"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#annotatedSource",
-        "count": 14507,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#annotatedSource"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14568"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#annotatedTarget",
-        "count": 14507,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#annotatedTarget"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14568"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#annotatedProperty",
-        "count": 14507,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#annotatedProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14568"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
         ],
@@ -116,8 +213,15 @@
         ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#inSubset",
-        "count": 10737,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#inSubset"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10914"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
         ],
@@ -126,38 +230,68 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#onProperty",
-        "count": 10462,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#onProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10525"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#someValuesFrom",
-        "count": 10454,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#someValuesFrom"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10517"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/IAO_0000115",
-        "count": 10449,
-        "domains": [],
-        "ranges": []
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/IAO_0000115"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10501"
+        }
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/type",
-        "count": 10260,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/type"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10309"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasSynonymType",
-        "count": 4056,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasSynonymType"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4060"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
         ],
@@ -166,71 +300,124 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
-        "count": 2629,
-        "domains": [],
-        "ranges": []
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#first"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2643"
+        }
       },
       {
-        "uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
-        "count": 2629,
-        "domains": [],
-        "ranges": []
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2643"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#deprecated",
-        "count": 2511,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#deprecated"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2511"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasAlternativeId",
-        "count": 1736,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasAlternativeId"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1737"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2004/02/skos/core#exactMatch",
-        "count": 1289,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2004/02/skos/core#exactMatch"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1362"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#comment",
-        "count": 1288,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#comment"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1284"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology",
           "http://www.w3.org/2002/07/owl#AnnotationProperty",
           "http://www.w3.org/2002/07/owl#Axiom",
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#intersectionOf",
-        "count": 1006,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#intersectionOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1012"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#creation_date",
-        "count": 766,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#creation_date"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "766"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#equivalentClass",
-        "count": 725,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#equivalentClass"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "729"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
         ],
@@ -239,72 +426,127 @@
         ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasRelatedSynonym",
-        "count": 499,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasRelatedSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "500"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#unionOf",
-        "count": 136,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#unionOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "137"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2004/02/skos/core#broadMatch",
-        "count": 84,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2004/02/skos/core#broadMatch"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "89"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasNarrowSynonym",
-        "count": 82,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasNarrowSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "84"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2004/02/skos/core#narrowMatch",
-        "count": 35,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasBroadSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "38"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasBroadSynonym",
-        "count": 32,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2004/02/skos/core#narrowMatch"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "38"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2004/02/skos/core#closeMatch",
-        "count": 29,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2004/02/skos/core#closeMatch"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "32"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2004/02/skos/core#relatedMatch",
-        "count": 29,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2004/02/skos/core#relatedMatch"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "31"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/IAO_0100001",
-        "count": 28,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/IAO_0100001"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "28"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
         ],
@@ -313,8 +555,15 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#subPropertyOf",
-        "count": 20,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#subPropertyOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "20"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#AnnotationProperty"
         ],
@@ -323,32 +572,57 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#members",
-        "count": 18,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#members"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "18"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#AllDisjointClasses"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#created_by",
-        "count": 14,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#created_by"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#SynonymTypeProperty",
-        "count": 8,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#SynonymTypeProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "13"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#disjointWith",
-        "count": 8,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#disjointWith"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "8"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
         ],
@@ -357,40 +631,71 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#onClass",
-        "count": 8,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#onClass"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "8"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#qualifiedCardinality",
-        "count": 5,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#qualifiedCardinality"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "5"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/OBI_9991118",
-        "count": 4,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/OBI_9991118"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#minQualifiedCardinality",
-        "count": 3,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#minQualifiedCardinality"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "3"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#consider",
-        "count": 2,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#consider"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
         ],
@@ -399,104 +704,183 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#isDefinedBy"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#AnnotationProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/description",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/description"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/language",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/language"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/title",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/title"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/terms/license",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/terms/license"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#date",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#date"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#default-namespace",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#default-namespace"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#saved-by",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#saved-by"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#imports",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#imports"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#versionIRI",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#versionIRI"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#versionInfo",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#versionInfo"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/IAO_0000700",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/IAO_0000700"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
         ],
@@ -509,87 +893,178 @@
   "urn:hpo": {
     "classes": [
       {
-        "uri": "http://www.w3.org/2002/07/owl#Axiom",
-        "label": "",
-        "count": 61410
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Axiom"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "61410"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#Class",
-        "label": "",
-        "count": 47014
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Class"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "47014"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#Restriction",
-        "label": "",
-        "count": 43479
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Restriction"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "43479"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#ObjectProperty",
-        "label": "",
-        "count": 235
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#ObjectProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "235"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#AnnotationProperty",
-        "label": "",
-        "count": 126
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#AnnotationProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "126"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#TransitiveProperty",
-        "label": "",
-        "count": 30
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#TransitiveProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "30"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#SymmetricProperty",
-        "label": "",
-        "count": 7
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#SymmetricProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "7"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#AllDisjointClasses",
-        "label": "",
-        "count": 2
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#AllDisjointClasses"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#IrreflexiveProperty",
-        "label": "",
-        "count": 2
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#IrreflexiveProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#AsymmetricProperty",
-        "label": "",
-        "count": 1
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#AsymmetricProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#FunctionalProperty",
-        "label": "",
-        "count": 1
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#FunctionalProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#InverseFunctionalProperty",
-        "label": "",
-        "count": 1
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#InverseFunctionalProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        }
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#Ontology",
-        "label": "",
-        "count": 1
+        "class": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#Ontology"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        }
       }
     ],
     "predicates": [
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasDbXref",
-        "count": 111204,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasDbXref"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "111204"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#TransitiveProperty",
           "http://www.w3.org/2002/07/owl#FunctionalProperty",
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#onProperty",
-        "count": 69182,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#onProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "69182"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
         ],
@@ -604,8 +1079,15 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#annotatedSource",
-        "count": 61411,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#annotatedSource"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "61411"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
         ],
@@ -616,24 +1098,43 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#annotatedProperty",
-        "count": 61410,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#annotatedProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "61410"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#annotatedTarget",
-        "count": 61410,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#annotatedTarget"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "61410"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
-        "count": 55989,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "55989"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#Restriction"
@@ -644,8 +1145,15 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#someValuesFrom",
-        "count": 43432,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#someValuesFrom"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "43432"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
         ],
@@ -654,29 +1162,52 @@
         ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym",
-        "count": 43287,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "43287"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
-        "count": 38093,
-        "domains": [],
-        "ranges": []
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#first"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "38093"
+        }
       },
       {
-        "uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
-        "count": 38027,
-        "domains": [],
-        "ranges": []
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "38027"
+        }
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#label",
-        "count": 32795,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#label"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "32795"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#AnnotationProperty",
           "http://www.w3.org/2002/07/owl#Class",
@@ -688,12 +1219,18 @@
           "http://www.w3.org/2002/07/owl#IrreflexiveProperty",
           "http://www.w3.org/2002/07/owl#AsymmetricProperty",
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/IAO_0000115",
-        "count": 28300,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/IAO_0000115"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "28300"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty",
@@ -703,43 +1240,67 @@
           "http://www.w3.org/2002/07/owl#InverseFunctionalProperty",
           "http://www.w3.org/2002/07/owl#IrreflexiveProperty",
           "http://www.w3.org/2002/07/owl#AsymmetricProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#id",
-        "count": 21605,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#id"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "21605"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#TransitiveProperty",
           "http://www.w3.org/2002/07/owl#FunctionalProperty",
           "http://www.w3.org/2002/07/owl#SymmetricProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#intersectionOf",
-        "count": 14796,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#intersectionOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "14796"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasRelatedSynonym",
-        "count": 13695,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasRelatedSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "13695"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#TransitiveProperty",
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasSynonymType",
-        "count": 13539,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasSynonymType"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "13539"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
         ],
@@ -748,18 +1309,31 @@
         ]
       },
       {
-        "uri": "http://purl.org/dc/terms/date",
-        "count": 13478,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/terms/date"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "13478"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#AnnotationProperty",
           "http://www.w3.org/2002/07/owl#ObjectProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#equivalentClass",
-        "count": 12883,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#equivalentClass"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "12883"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
         ],
@@ -769,19 +1343,32 @@
         ]
       },
       {
-        "uri": "http://purl.org/dc/terms/creator",
-        "count": 11219,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/terms/creator"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "11219"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#AnnotationProperty",
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#inSubset",
-        "count": 10726,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#inSubset"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10726"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty",
@@ -793,16 +1380,29 @@
         ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasAlternativeId",
-        "count": 5885,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasAlternativeId"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "5885"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#comment",
-        "count": 5613,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#comment"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "5613"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#Ontology",
@@ -812,72 +1412,120 @@
           "http://www.w3.org/2002/07/owl#FunctionalProperty",
           "http://www.w3.org/2002/07/owl#SymmetricProperty",
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/terms/contributor",
-        "count": 4997,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/terms/contributor"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4997"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#Axiom"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasNarrowSynonym",
-        "count": 2302,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasNarrowSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2302"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/IAO_0000233",
-        "count": 1699,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/IAO_0000233"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1699"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#hasBroadSynonym",
-        "count": 1362,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#hasBroadSynonym"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1362"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#creation_date",
-        "count": 1242,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#creation_date"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1242"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#ObjectProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#deprecated",
-        "count": 556,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#deprecated"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "556"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/IAO_0100001",
-        "count": 461,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/IAO_0100001"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "461"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#subPropertyOf",
-        "count": 400,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#subPropertyOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "400"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#AnnotationProperty",
@@ -897,8 +1545,15 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#disjointWith",
-        "count": 285,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#disjointWith"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "285"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class",
           "http://www.w3.org/2002/07/owl#Restriction"
@@ -909,25 +1564,43 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#unionOf",
-        "count": 133,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#unionOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "133"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#consider",
-        "count": 82,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#consider"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "82"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#inverseOf",
-        "count": 74,
-        "domains": [],
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#inverseOf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "74"
+        },
         "ranges": [
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#TransitiveProperty",
@@ -936,26 +1609,45 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#propertyChainAxiom",
-        "count": 69,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#propertyChainAxiom"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "69"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#SymmetricProperty",
           "http://www.w3.org/2002/07/owl#TransitiveProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/date",
-        "count": 63,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/date"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "63"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Class"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#onClass",
-        "count": 45,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#onClass"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "45"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
         ],
@@ -964,16 +1656,29 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#qualifiedCardinality",
-        "count": 40,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#qualifiedCardinality"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "40"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#domain",
-        "count": 31,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#domain"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "31"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#IrreflexiveProperty",
@@ -985,8 +1690,15 @@
         ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#range",
-        "count": 21,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#range"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "21"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#ObjectProperty"
         ],
@@ -996,50 +1708,87 @@
         ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#shorthand",
-        "count": 10,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#shorthand"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "10"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#ObjectProperty",
           "http://www.w3.org/2002/07/owl#TransitiveProperty",
           "http://www.w3.org/2002/07/owl#FunctionalProperty"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#minQualifiedCardinality",
-        "count": 5,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#minQualifiedCardinality"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "5"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/creator",
-        "count": 4,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/creator"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#members",
-        "count": 2,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#members"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#AllDisjointClasses"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#hasSelf",
-        "count": 2,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#hasSelf"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Restriction"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#SynonymTypeProperty",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#SynonymTypeProperty"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Axiom"
         ],
@@ -1048,72 +1797,127 @@
         ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/description",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/description"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/rights",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/rights"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/subject",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/subject"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/elements/1.1/title",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/elements/1.1/title"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.org/dc/terms/license",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.org/dc/terms/license"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#default-namespace",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#default-namespace"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.geneontology.org/formats/oboInOwl#logical-definition-view-relation",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.geneontology.org/formats/oboInOwl#logical-definition-view-relation"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://www.w3.org/2002/07/owl#versionIRI",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2002/07/owl#versionIRI"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
-        ],
-        "ranges": []
+        ]
       },
       {
-        "uri": "http://purl.obolibrary.org/obo/IAO_0000700",
-        "count": 1,
+        "pred": {
+          "type": "uri",
+          "value": "http://purl.obolibrary.org/obo/IAO_0000700"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
         "domains": [
           "http://www.w3.org/2002/07/owl#Ontology"
         ],
@@ -1126,35 +1930,59 @@
   "urn:hpoa": {
     "classes": [
       {
-        "uri": "http://example.org/hpoa/Disease",
-        "label": "",
-        "count": 12996
+        "class": {
+          "type": "uri",
+          "value": "https://github.com/cass78/biosparql-nl/ns/hpoa#Disease"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "12996"
+        }
       }
     ],
     "predicates": [
       {
-        "uri": "http://example.org/hpoa/has_phenotype",
-        "count": 281399,
+        "pred": {
+          "type": "uri",
+          "value": "https://github.com/cass78/biosparql-nl/ns/hpoa#has_phenotype"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "281399"
+        },
         "domains": [
-          "http://example.org/hpoa/Disease"
-        ],
-        "ranges": []
+          "https://github.com/cass78/biosparql-nl/ns/hpoa#Disease"
+        ]
       },
       {
-        "uri": "http://www.w3.org/2000/01/rdf-schema#label",
-        "count": 13050,
+        "pred": {
+          "type": "uri",
+          "value": "http://www.w3.org/2000/01/rdf-schema#label"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "13050"
+        },
         "domains": [
-          "http://example.org/hpoa/Disease"
-        ],
-        "ranges": []
+          "https://github.com/cass78/biosparql-nl/ns/hpoa#Disease"
+        ]
       },
       {
-        "uri": "http://example.org/hpoa/source_id",
-        "count": 12996,
+        "pred": {
+          "type": "uri",
+          "value": "https://github.com/cass78/biosparql-nl/ns/hpoa#source_id"
+        },
+        "count": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "12996"
+        },
         "domains": [
-          "http://example.org/hpoa/Disease"
-        ],
-        "ranges": []
+          "https://github.com/cass78/biosparql-nl/ns/hpoa#Disease"
+        ]
       }
     ]
   }

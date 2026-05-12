@@ -53,10 +53,19 @@ def extract_class_schema(endpoint_url: str, graph_uri: str) -> dict:
     """
     Extract classes and predicates from a single named graph.
 
+    Output format B (canonico desde Feature 002, AD-08 / Q-MASTER-09): cada item
+    do array preserva o wrapping do JSON SPARQL Results bruto.
+
     Returns:
         {
-            'classes': [{'uri': ..., 'label': ..., 'count': ...}, ...],
-            'predicates': [{'uri': ..., 'domains': [...], 'ranges': [...], 'count': ...}, ...]
+            'classes': [{'class': {'type': 'uri', 'value': ...},
+                         'count': {'type': 'literal', 'datatype': ..., 'value': ...},
+                         'label': {'type': 'literal', 'value': ...}?  # opcional, omitido se vazio
+                        }, ...],
+            'predicates': [{'pred': {'type': 'uri', 'value': ...},
+                            'count': {...},
+                            'domains': [...], 'ranges': [...]
+                           }, ...]
         }
     """
     sparql = SPARQLWrapper(endpoint_url)
@@ -82,13 +91,11 @@ def extract_class_schema(endpoint_url: str, graph_uri: str) -> dict:
 
     classes = []
     for row in results["results"]["bindings"]:
-        classes.append(
-            {
-                "uri": row["class"]["value"],
-                "label": row.get("classLabel", {}).get("value", ""),
-                "count": int(row["count"]["value"]),
-            }
-        )
+        item = {"class": row["class"], "count": row["count"]}
+        label_obj = row.get("classLabel")
+        if label_obj and label_obj.get("value"):
+            item["label"] = label_obj
+        classes.append(item)
 
     # --- Extract predicates ------------------------------------------------
     predicate_query = f"""
@@ -114,16 +121,16 @@ def extract_class_schema(endpoint_url: str, graph_uri: str) -> dict:
 
     predicates = []
     for row in results["results"]["bindings"]:
+        item = {"pred": row["predicate"], "count": row["count"]}
         domains_raw = row.get("domains", {}).get("value", "")
         ranges_raw = row.get("ranges", {}).get("value", "")
-        predicates.append(
-            {
-                "uri": row["predicate"]["value"],
-                "count": int(row["count"]["value"]),
-                "domains": [d for d in domains_raw.split(",") if d],
-                "ranges": [r for r in ranges_raw.split(",") if r],
-            }
-        )
+        domains = [d for d in domains_raw.split(",") if d]
+        ranges = [r for r in ranges_raw.split(",") if r]
+        if domains:
+            item["domains"] = domains
+        if ranges:
+            item["ranges"] = ranges
+        predicates.append(item)
 
     logger.info(
         "Graph <%s>: %d classes, %d predicates extracted.",

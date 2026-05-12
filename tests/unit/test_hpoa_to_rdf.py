@@ -24,7 +24,7 @@ def _count_source_ids(ttl_path, value):
     """Count triples whose object is Literal(value) for the source_id predicate."""
     g = Graph()
     g.parse(ttl_path, format="turtle")
-    source_id_pred = "http://example.org/hpoa/source_id"
+    source_id_pred = "https://github.com/cass78/biosparql-nl/ns/hpoa#source_id"
     return sum(
         1
         for _s, _p, o in g.triples((None, None, None))

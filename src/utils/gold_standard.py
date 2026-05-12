@@ -13,7 +13,7 @@ GOLD_STANDARD = [
         "question_pt": "Quais são os fenótipos associados à síndrome de Marfan?",
         "question_en": "What phenotypes are associated with Marfan syndrome?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
     ?disease hpoa:source_id "OMIM:154700" ;
@@ -153,7 +153,7 @@ SELECT ?xref WHERE {
         "question_pt": "Quais doenças estão anotadas com o fenótipo 'Seizure'?",
         "question_en": "Which diseases are annotated with the phenotype Seizure?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 SELECT DISTINCT ?disease_name WHERE {
   GRAPH <urn:hpoa> {
@@ -171,7 +171,7 @@ SELECT DISTINCT ?disease_name WHERE {
         "question_pt": "Quais doenças estão associadas ao fenótipo 'aracnodactilia'?",
         "question_en": "Which diseases are associated with the phenotype arachnodactyly?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 SELECT DISTINCT ?disease_name WHERE {
   GRAPH <urn:hpoa> {
@@ -188,7 +188,7 @@ SELECT DISTINCT ?disease_name WHERE {
         "question_pt": "Quais fenótipos são compartilhados entre síndrome de Marfan e síndrome de Ehlers-Danlos?",
         "question_en": "Which phenotypes are shared between Marfan syndrome and Ehlers-Danlos syndrome?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT DISTINCT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
     ?marfan hpoa:source_id "OMIM:154700" ;
@@ -209,7 +209,7 @@ SELECT DISTINCT ?phenotype_label WHERE {
         "question_pt": "Quais doenças OMIM estão associadas ao fenótipo 'Intellectual disability'?",
         "question_en": "Which OMIM diseases are associated with the phenotype Intellectual disability?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 SELECT DISTINCT ?disease_name ?source_id WHERE {
   GRAPH <urn:hpoa> {
@@ -229,7 +229,7 @@ SELECT DISTINCT ?disease_name ?source_id WHERE {
         "question_en": "What phenotypes are associated with the disease having xref OMIM:154700 in DOID?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?doid_label ?phenotype_label WHERE {
   GRAPH <urn:doid> {
     ?doid_class oboInOwl:hasDbXref "MIM:154700" ;
@@ -288,7 +288,7 @@ SELECT DISTINCT ?label WHERE {
         "question_pt": "Quais são os fenótipos da fibrose cística via source_id OMIM?",
         "question_en": "What are the phenotypes of cystic fibrosis via OMIM source_id?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
     ?disease hpoa:source_id "OMIM:219700" ;
@@ -307,7 +307,7 @@ SELECT ?phenotype_label WHERE {
         "question_pt": "Quais doenças no HPOA têm nome contendo 'syndrome'?",
         "question_en": "Which diseases in HPOA have a name containing 'syndrome'?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT DISTINCT ?disease_name WHERE {
   GRAPH <urn:hpoa> {
     ?disease rdfs:label ?disease_name .
@@ -360,7 +360,7 @@ LIMIT 10""",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?disease_name (COUNT(DISTINCT ?pheno) AS ?num_phenotypes) WHERE {
   GRAPH <urn:doid> {
     ?doid_class rdfs:subClassOf+ obo:DOID_630 .
@@ -386,7 +386,7 @@ LIMIT 20""",
         "question_pt": "Quais são os 10 fenótipos mais frequentes no HPOA?",
         "question_en": "What are the top 10 most frequent phenotypes in HPOA?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label (COUNT(DISTINCT ?disease) AS ?frequency) WHERE {
   GRAPH <urn:hpoa> {
     ?disease hpoa:has_phenotype ?pheno .
@@ -406,7 +406,7 @@ LIMIT 10""",
         "question_pt": "Quais doenças compartilham 3 ou mais fenótipos com a síndrome de Marfan?",
         "question_en": "Which diseases share 3 or more phenotypes with Marfan syndrome?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?other_name (COUNT(DISTINCT ?pheno) AS ?shared) WHERE {
   GRAPH <urn:hpoa> {
     ?marfan hpoa:source_id "OMIM:154700" ;
@@ -446,7 +446,7 @@ SELECT ?child ?child_label ?parent ?parent_label WHERE {
         "question_pt": "Quais fenótipos são exclusivos da síndrome de Marfan (não aparecem em Ehlers-Danlos)?",
         "question_en": "Which phenotypes are exclusive to Marfan syndrome (not in Ehlers-Danlos)?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT DISTINCT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
     ?marfan hpoa:source_id "OMIM:154700" ;
@@ -471,7 +471,7 @@ SELECT DISTINCT ?phenotype_label WHERE {
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?doid_label WHERE {
   GRAPH <urn:doid> {
     ?disease rdfs:subClassOf obo:DOID_4 ;
@@ -495,7 +495,7 @@ SELECT ?doid_label WHERE {
         "question_pt": "Quais fenótipos com label contendo 'cardiac' estão associados a quais doenças?",
         "question_en": "Which phenotypes with label containing 'cardiac' are associated with which diseases?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label ?disease_name WHERE {
   GRAPH <urn:hpo> {
     ?pheno rdfs:label ?phenotype_label .
@@ -534,7 +534,7 @@ SELECT DISTINCT ?ancestor_label WHERE {
         "question_en": "What is the distribution of phenotypes by HPO root category?",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?category_label (COUNT(DISTINCT ?pheno) AS ?count) WHERE {
   GRAPH <urn:hpoa> {
     ?disease hpoa:has_phenotype ?pheno .
@@ -557,7 +557,7 @@ ORDER BY DESC(?count)""",
         "sparql": """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-PREFIX hpoa: <http://example.org/hpoa/>
+PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT DISTINCT ?doid_label ?orpha_id WHERE {
   GRAPH <urn:doid> {
     ?disease rdfs:subClassOf+ obo:DOID_0014667 ;

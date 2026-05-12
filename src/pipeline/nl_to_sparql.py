@@ -109,21 +109,12 @@ class BioSPARQLPipeline:
         if not self.config.get("disable_schema"):
             schema_text = "## Schemas dos grafos disponiveis:\n\n"
             for name, schema in self.schemas.items():
-                # Support both formats: {uri:...} or {class:{value:...}}
+                # Feature 002 (AD-08, Q-MASTER-09): formato B exclusivo
+                # cada item tem 'class.value' (ou 'pred.value') + 'count.value'.
                 raw_classes = schema.get("classes", [])[:10]
-                classes = []
-                for c in raw_classes:
-                    if "uri" in c:
-                        classes.append(c["uri"].split("/")[-1])
-                    elif "class" in c:
-                        classes.append(c["class"]["value"].split("/")[-1])
+                classes = [c["class"]["value"].split("/")[-1] for c in raw_classes]
                 raw_preds = schema.get("predicates", [])[:15]
-                preds = []
-                for p in raw_preds:
-                    if "uri" in p:
-                        preds.append(p["uri"].split("/")[-1])
-                    elif "pred" in p:
-                        preds.append(p["pred"]["value"].split("/")[-1])
+                preds = [p["pred"]["value"].split("/")[-1] for p in raw_preds]
                 schema_text += f"### {name}\n"
                 schema_text += f"Classes principais: {', '.join(classes)}\n"
                 schema_text += f"Predicados: {', '.join(preds)}\n\n"
@@ -137,7 +128,7 @@ class BioSPARQLPipeline:
         system = f"""Especialista SPARQL em ontologias biomedicas. Gere UMA query SPARQL valida.
 
 GRAFOS: <urn:doid>=Disease Ontology | <urn:hpo>=HPO fenotipos | <urn:hpoa>=anotacoes doenca->fenotipo
-PREFIXOS: PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> PREFIX obo:<http://purl.obolibrary.org/obo/> PREFIX oboInOwl:<http://www.geneontology.org/formats/oboInOwl#> PREFIX hpoa:<http://example.org/hpoa/>
+PREFIXOS: PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> PREFIX obo:<http://purl.obolibrary.org/obo/> PREFIX oboInOwl:<http://www.geneontology.org/formats/oboInOwl#> PREFIX hpoa:<https://github.com/cass78/biosparql-nl/ns/hpoa#>
 IDIOMA: Labels em INGLES. Traduza termos PT->EN nos FILTER (febre->fever, dor->pain, hipertensao->hypertension).
 
 REGRAS:
@@ -167,7 +158,7 @@ REGRAS:
         "owl": "http://www.w3.org/2002/07/owl#",
         "obo": "http://purl.obolibrary.org/obo/",
         "oboInOwl": "http://www.geneontology.org/formats/oboInOwl#",
-        "hpoa": "http://example.org/hpoa/",
+        "hpoa": "https://github.com/cass78/biosparql-nl/ns/hpoa#",
         "skos": "http://www.w3.org/2004/02/skos/core#",
         "dc": "http://purl.org/dc/elements/1.1/",
     }
