@@ -146,7 +146,9 @@ def main():
 
     sys.stdout.reconfigure(encoding="utf-8")
 
-    from src2.pipeline.nl_to_sparql import BioSPARQLPipeline
+    # Feature 003: pipeline consolidado em src/; src2 fornece o create_backend para CLI
+    from src.pipeline.nl_to_sparql import BioSPARQLPipeline
+    from src2.pipeline.llm_backends import create_backend as src2_create_backend
 
     model_name = args.model
     safe_name = model_name.replace("/", "_")
@@ -167,7 +169,7 @@ def main():
     if args.max_budget_usd is not None:
         config["max_budget_usd"] = args.max_budget_usd
 
-    pipeline = BioSPARQLPipeline(config)
+    pipeline = BioSPARQLPipeline(config, backend_factory=src2_create_backend)
 
     with open("data/gold_standard/questions.json", encoding="utf-8") as f:
         questions = json.load(f)
@@ -199,7 +201,7 @@ def main():
         "disable_schema": True,
         "max_retries": 0,
     }
-    pipeline_c = BioSPARQLPipeline(config_c)
+    pipeline_c = BioSPARQLPipeline(config_c, backend_factory=src2_create_backend)
     results_c = evaluate(pipeline_c, questions, use_validation=False)
     metrics_c = compute_metrics(results_c)
 

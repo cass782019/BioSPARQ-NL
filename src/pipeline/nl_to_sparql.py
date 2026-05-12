@@ -18,7 +18,20 @@ logger = logging.getLogger(__name__)
 
 
 class BioSPARQLPipeline:
-    def __init__(self, config=None):
+    def __init__(self, config=None, backend_factory=None):
+        """Pipeline NL -> SPARQL consolidado (Feature 003).
+
+        Args:
+            config: dict de configuracao do pipeline (endpoint, llm_model, etc.)
+            backend_factory: callable compativel com create_backend(config) -> backend.
+                Default: src.pipeline.llm_backends.create_backend (LM Studio, Anthropic,
+                HuggingFace). Para usar Claude/Codex/Gemini CLI, passe
+                `from src2.pipeline.llm_backends import create_backend` (RN-02 F003).
+
+        Fallback automatico (Q-DOUBT-01 F003 opcao b): se o backend_factory padrao
+        nao conhece o backend (ValueError), tenta lazy import de src2.pipeline.llm_backends
+        e delega. Se src2 tambem nao conhece, propaga o ValueError original.
+        """
         # Permite sobrescrever via env var (util para trocar sem editar codigo)
         default_model = os.getenv("LLM_MODEL", "auto")
         try:
@@ -40,8 +53,21 @@ class BioSPARQLPipeline:
             f"timeout={self.config['llm_timeout']}s"
         )
 
-        # LLM backend (LM Studio ou Anthropic)
-        self.backend = create_backend(self.config)
+        # LLM backend: usa backend_factory ou default de src; fallback lazy para src2
+        # se backend desconhecido (CLI backends ficam em src2.pipeline.llm_backends).
+        factory = backend_factory or create_backend
+        try:
+            self.backend = factory(self.config)
+        except ValueError as e:
+            logger.info(
+                "Backend '%s' desconhecido pelo factory default; tentando fallback para src2",
+                self.config.get("backend"),
+            )
+            try:
+                from src2.pipeline.llm_backends import create_backend as src2_create_backend
+                self.backend = src2_create_backend(self.config)
+            except (ImportError, ValueError):
+                raise e
 
         # Entity linker (graceful fallback se scispaCy falhar)
         try:
