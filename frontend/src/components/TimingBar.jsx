@@ -46,7 +46,7 @@ const styles = {
 export default function TimingBar({ timing }) {
   if (!timing) return null
 
-  const values = SEGMENTS.map((s) => timing[s.key] ?? timing[s.key + '_time'] ?? 0)
+  const values = SEGMENTS.map((s) => timing[s.key + '_s'] ?? timing[s.key] ?? timing[s.key + '_time'] ?? 0)
   const total = values.reduce((a, b) => a + b, 0)
 
   if (total === 0) return null

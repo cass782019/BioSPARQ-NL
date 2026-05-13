@@ -71,7 +71,8 @@ export default function App() {
         text: data.answer || data.natural_answer || 'Sem resposta.',
       }
       setMessages((prev) => [...prev, botMsg])
-      setXai(data)
+      // API returns { answer, success, xai }; XaiPanel expects the xai sub-object directly
+      setXai(data.xai || data)
     } catch (err) {
       const errorMsg = {
         role: 'bot',

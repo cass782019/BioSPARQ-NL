@@ -2,13 +2,22 @@ import React from 'react'
 
 const MAX_ROWS = 15
 
-function shortenUri(val) {
-  if (typeof val !== 'string') return String(val ?? '')
-  if (val.startsWith('http://') || val.startsWith('https://')) {
-    const parts = val.replace(/#/g, '/').split('/')
-    return parts[parts.length - 1] || val
+function unwrapBinding(val) {
+  // SPARQL JSON Results: bindings vem como { value: "...", type: "literal"|"uri", ... }
+  if (val && typeof val === 'object' && 'value' in val) {
+    return val.value
   }
   return val
+}
+
+function shortenUri(val) {
+  const s = unwrapBinding(val)
+  if (typeof s !== 'string') return String(s ?? '')
+  if (s.startsWith('http://') || s.startsWith('https://')) {
+    const parts = s.replace(/#/g, '/').split('/')
+    return parts[parts.length - 1] || s
+  }
+  return s
 }
 
 const styles = {
@@ -69,7 +78,7 @@ export default function ResultsTable({ results }) {
           {rows.map((row, i) => (
             <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#f8f9fa' }}>
               {keys.map((k) => (
-                <td key={k} style={styles.td} title={String(row[k] ?? '')}>
+                <td key={k} style={styles.td} title={String(unwrapBinding(row[k]) ?? '')}>
                   {shortenUri(row[k])}
                 </td>
               ))}
