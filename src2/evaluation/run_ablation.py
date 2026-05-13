@@ -26,11 +26,10 @@ def run_ablation(model_name, base_config, questions):
 
         config = {**base_config, **overrides}
 
-        # Feature 003: pipeline consolidado em src/; src2 fornece o create_backend para CLI
+        # Feature 004: registry unificado em src/pipeline/llm_backends.py; factory default cobre os 6 backends
         from src.pipeline.nl_to_sparql import BioSPARQLPipeline
-        from src2.pipeline.llm_backends import create_backend as src2_create_backend
 
-        pipeline = BioSPARQLPipeline(config, backend_factory=src2_create_backend)
+        pipeline = BioSPARQLPipeline(config)
         results = evaluate(pipeline, questions, use_validation=(config.get("max_retries", 2) > 0))
         metrics = compute_metrics(results)
 

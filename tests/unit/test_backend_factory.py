@@ -94,13 +94,14 @@ def test_custom_factory_receives_config_as_only_positional_arg():
 def test_default_factory_raises_value_error_for_unknown_backend():
     """D1 (RN-02): backend desconhecido pelo factory default levanta ValueError.
 
-    Usa 'codex_cli' que existe APENAS em src2.pipeline.llm_backends (nao em src).
-    Confirma o contrato intencional resolvido como opcao a na Sessao /reversa-doubt
-    2026-05-12: sem fallback automatico para src2. Usuario deve passar
-    backend_factory=src2.pipeline.llm_backends.create_backend explicitamente.
+    Pos-F004 (Registry unificado, commit pendente): codex_cli e gemini_cli
+    sao backends CONHECIDOS pelo factory default. Usa-se aqui 'fake_backend_xyz'
+    como string genuinamente desconhecida para validar o contrato intencional
+    resolvido como opcao a na Sessao /reversa-doubt 2026-05-12: sem fallback
+    silencioso, ValueError explicito.
     """
     config = _minimal_config()
-    config["backend"] = "codex_cli"
+    config["backend"] = "fake_backend_xyz"
 
-    with pytest.raises(ValueError, match="codex_cli"):
+    with pytest.raises(ValueError, match="fake_backend_xyz"):
         BioSPARQLPipeline(config=config)

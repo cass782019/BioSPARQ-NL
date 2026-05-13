@@ -42,7 +42,7 @@ def main():
 
     mock_factory = MagicMock(name="src2_create_backend")
     mock_factory.return_value = mocked_backend
-    mock_factory.__module__ = "src2.pipeline.llm_backends"
+    mock_factory.__module__ = "src.pipeline.llm_backends"
     mock_factory.__name__ = "create_backend"
 
     isolated_entity_linker = MagicMock()

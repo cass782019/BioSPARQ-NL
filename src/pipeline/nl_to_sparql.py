@@ -19,24 +19,24 @@ logger = logging.getLogger(__name__)
 
 class BioSPARQLPipeline:
     def __init__(self, config=None, backend_factory=None):
-        """Pipeline NL -> SPARQL consolidado (Feature 003).
+        """Pipeline NL -> SPARQL consolidado (Feature 003 + Feature 004 - registry unificado).
 
         Args:
             config: dict de configuracao do pipeline (endpoint, llm_model, etc.).
             backend_factory: callable compativel com create_backend(config) -> backend.
-                Default: src.pipeline.llm_backends.create_backend (LM Studio, Anthropic,
-                HuggingFace).
+                Default: src.pipeline.llm_backends.create_backend, que pos-F004 cobre
+                os 6 backends do registry unificado (lm_studio, anthropic, claude_cli,
+                huggingface, codex_cli, gemini_cli).
 
-        Para usar Claude/Codex/Gemini CLI, injete o factory de src2 explicitamente:
-
-            from src2.pipeline.llm_backends import create_backend as src2_create_backend
-            pipeline = BioSPARQLPipeline(config, backend_factory=src2_create_backend)
+        Pos-F004, `backend_factory` deixa de ser necessario para acessar CLI backends
+        (Codex/Gemini agora estao em src/pipeline/llm_backends.py). O parametro fica
+        como ponto de injecao para testes (cf. tests/unit/test_backend_factory.py) ou
+        ponto de extensao para usuarios externos que queiram registrar backends customizados.
 
         Contrato D1 (RN-02, resolucao Sessao /reversa-doubt 2026-05-12, opcao a):
         quando config['backend'] e um backend desconhecido pelo factory passado,
-        ValueError("Unknown backend: ...") e levantado intencionalmente, sem fallback
-        automatico para src2. A escolha preserva P10 (revisoes coexistem) e evita
-        dependencia circular src->src2 no nivel de modulo.
+        ValueError("Unknown backend: ...") e levantado intencionalmente. Documentado
+        na docstring de `src.pipeline.llm_backends.create_backend`.
         """
         # Permite sobrescrever via env var (util para trocar sem editar codigo)
         default_model = os.getenv("LLM_MODEL", "auto")
@@ -60,10 +60,9 @@ class BioSPARQLPipeline:
         )
 
         # LLM backend via Dependency Injection: usa backend_factory ou default de src.
-        # Sem fallback automatico para src2 (contrato D1, opcao a): se config['backend']
-        # for um CLI backend (claude_cli/codex_cli/gemini_cli) e o factory default for
-        # usado, o ValueError de src.pipeline.llm_backends.create_backend e propagado
-        # intencionalmente. Para CLI, passar backend_factory=src2.pipeline.llm_backends.create_backend.
+        # Pos-F004 (registry unificado), o factory default cobre os 6 backends conhecidos
+        # (lm_studio, anthropic, claude_cli, huggingface, codex_cli, gemini_cli). Para
+        # backend desconhecido, ValueError e propagado intencionalmente (contrato D1).
         factory = backend_factory or create_backend
         logger.info(
             f"BioSPARQLPipeline using backend_factory={factory.__module__}.{factory.__name__}"
