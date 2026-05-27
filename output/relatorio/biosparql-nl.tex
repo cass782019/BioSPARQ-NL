@@ -14,11 +14,12 @@
 
 \sloppy
 \setlength{\parskip}{0pt}
-\setlength{\floatsep}{6pt}
-\setlength{\textfloatsep}{6pt}
-\setlength{\intextsep}{6pt}
-\setlength{\abovecaptionskip}{4pt}
-\setlength{\belowcaptionskip}{2pt}
+\setlength{\floatsep}{4pt}
+\setlength{\textfloatsep}{4pt}
+\setlength{\intextsep}{4pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\parindent}{1.25em}
 
 \title{BioSPARQL-NL: Pipeline de Tradu\c{c}\~{a}o de Linguagem Natural para SPARQL sobre Ontologias Biom\'{e}dicas com Valida\c{c}\~{a}o por Esquema Ontol\'{o}gico}
 
@@ -175,6 +176,23 @@ O m\'{o}dulo de \textbf{valida\c{c}\~{a}o} verifica: (a) se a consulta \'{e} sin
 
 Para promover a Intelig\^{e}ncia Artificial Explic\'{a}vel (XAI), o sistema disponibiliza uma interface web constru\'{i}da com \textbf{React} no frontend e \textbf{FastAPI} no backend. A interface exibe: a consulta SPARQL gerada, as entidades reconhecidas pelo NER, o status de valida\c{c}\~{a}o (com detalhes de erros quando aplic\'{a}vel), a tabela de resultados retornados pelo Fuseki e uma decomposi\c{c}\~{a}o temporal (\textit{timing breakdown}) de cada est\'{a}gio do pipeline, permitindo ao usu\'{a}rio compreender e auditar todo o processo de tradu\c{c}\~{a}o.
 
+\subsection{Exemplo Ilustrativo}
+\label{sec:exemplo}
+
+Para a pergunta \textit{``What phenotypes are associated with Marfan syndrome?''}, o pipeline reconhece a entidade \textit{Marfan syndrome}, recupera exemplos similares e gera a consulta:
+
+{\footnotesize
+\begin{verbatim}
+SELECT DISTINCT ?phenoLabel WHERE {
+  GRAPH <urn:hpoa> { ?ann hpoa:source_id "OMIM:154700" ;
+                          hpoa:has_phenotype ?pheno }
+  GRAPH <urn:hpo>  { ?pheno rdfs:label ?phenoLabel }
+} LIMIT 10
+\end{verbatim}
+}
+
+\noindent A consulta passa pela valida\c{c}\~{a}o de esquema, \'{e} executada no Fuseki e retorna fen\'{o}tipos como \textit{Arachnodactyly}, \textit{Ectopia lentis}, \textit{Aortic root aneurysm}, \textit{Scoliosis}, \textit{Tall stature} e \textit{Pectus excavatum}, integrando trans\-pa\-ren\-te\-men\-te os tr\^{e}s grafos (HPOA + HPO + DOID) para o usu\'{a}rio final.
+
 %% ============================================================
 \section{An\'{a}lise de Resultados e Conclus\~{a}o}
 \label{sec:resultados}
@@ -285,6 +303,31 @@ Qwen3-VL-8B            & 78,8\% & 77\% & 83\% & 76\% & 98,1\% \\
 
 Modelos sem \textit{instruction-following} atingem 0\%; o Qwen3-VL-8B (78,8\%) aproxima-se do Claude Sonnet em 3,9pp; o Llama3-Med42-8B (67,3\%) supera o Gemma 3 4B em 21,1pp pelo ajuste biom\'{e}dico.
 
+A Tabela~\ref{tab:validacao52} confirma o papel da valida\c{c}\~{a}o por esquema no cen\'{a}rio mais amplo de 52 quest\~{o}es: removendo o la\c{c}o de autocorre\c{c}\~{a}o, o Gemma 3 4B cai 21,2pp e o Claude Sonnet cai 36,5pp, evidenciando que o mecanismo \'{e} cr\'{i}tico inclusive para modelos comerciais de \textit{upper bound}.
+
+\begin{table}[H]
+\centering
+\caption{Impacto da valida\c{c}\~{a}o por esquema --- 52 quest\~{o}es.}
+\label{tab:validacao52}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Modelo} & \textbf{Com valid.} & \textbf{Sem valid.} & \textbf{$\Delta$} \\
+\midrule
+Gemma 3 4B      & 46,2\% & 25,0\% & $-$21,2pp \\
+Claude Sonnet   & 82,7\% & 46,2\% & $-$36,5pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Privacidade vs Precis\~{a}o}
+
+A diferen\c{c}a de 36,5pp entre Gemma 3 4B local (46,2\%) e Claude Sonnet em nuvem (82,7\%) define um \textit{trade-off} cr\'{i}tico para o dom\'{i}nio biom\'{e}dico. Em cen\'{a}rios com dados sens\'{i}veis de pacientes, em que requisitos de LGPD e equivalentes impedem o envio para servi\c{c}os externos, o modelo local oferece priva\-cidade integral ao custo de menor precis\~{a}o. A converg\^{e}ncia com modelos locais de pr\'{o}xima gera\c{c}\~{a}o (Qwen3-VL-8B a 78,8\%, gap de apenas 3,9pp) sugere que esse \textit{trade-off} vem se reduzindo rapidamente, tornando vi\'{a}vel privacidade e precis\~{a}o em hardware acess\'{i}vel ($\geq$8GB de VRAM).
+
+\subsection{Generaliza\c{c}\~{a}o: QALD-9+}
+\label{sec:qald}
+
+Para avaliar a transferibilidade do pipeline a outros dom\'{i}nios, executamos o Gemma 3 4B sobre 30 quest\~{o}es do benchmark p\'{u}blico QALD-9+ \cite{qaldnineplus} (DBpedia), sem adapta\c{c}\~{a}o de dom\'{i}nio. O sistema gerou SPARQL sintaticamente v\'{a}lido e execut\'{a}vel em 80\% das quest\~{o}es (24/30), mas atingiu F1 m\'{e}dio de apenas 0,106 e \textit{exact match} de 3,3\% (1/30). Isso indica que a arquitetura \textbf{transfere sintaticamente} mas n\~{a}o \textbf{sem\^{a}nticamente}: para acertar respostas \'{e} necess\'{a}rio fornecer \textit{few-shot} e esquema espec\'{i}ficos do dom\'{i}nio alvo.
 
 \subsection{Estudo de Abla\c{c}\~{a}o}
 \label{sec:ablacao}
@@ -313,30 +356,19 @@ Zero-shot             & 86,7\% & 66,7\% & +16,7pp    \\
 \subsection{Limita\c{c}\~{o}es}
 \label{sec:limitacoes}
 
-As principais limita\c{c}\~{o}es identificadas s\~{a}o:
-
-(1) \textbf{Hardware como gargalo}: apenas modelos $\leq$4B operam na GPU (8GB VRAM) sem degrada\c{c}\~{a}o. O Qwen 3.5 9B, com \textit{offload} parcial para CPU, foi 15$\times$ mais lento que o Gemma 3 4B (63,4s vs 4,3s) e avaliado apenas nas 30 quest\~{o}es prim\'{a}rias.
-(2) \textbf{Conven\c{c}\~{o}es idiossincr\'{a}ticas}: a incompatibilidade MIM:/OMIM: entre DOID e HPOA contribui para parte das 9 falhas irredut\'{i}veis (mesmo com Claude Sonnet).
-(3) \textbf{Falhas silenciosas}: 86\% das falhas locais s\~{a}o consultas sint\'{a}ticas v\'{a}lidas com zero resultados --- sem sinal de erro ao usu\'{a}rio.
-(4) \textbf{Variabilidade estoc\'{a}stica}: o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas (\texttt{temperature=0.1}).
-(5) \textbf{Generaliza\c{c}\~{a}o limitada}: sobre o QALD-9+ \cite{qaldnineplus} (DBpedia, 30q), o pipeline executou SPARQL em 80\% das quest\~{o}es, mas atingiu F1=0,106 sem adapta\c{c}\~{a}o de dom\'{i}nio.
+\textbf{Hardware}: apenas modelos $\leq$4B operam na GPU de 8GB sem degrada\c{c}\~{a}o; o Qwen 3.5 9B foi 15$\times$ mais lento (63,4s vs 4,3s) e avaliado s\'{o} nas 30 prim\'{a}rias. \textbf{Conven\c{c}\~{o}es idiossincr\'{a}ticas}: a incompatibilidade MIM:/OMIM: entre DOID e HPOA contribui para parte das 9 falhas irredut\'{i}veis observadas mesmo com Claude Sonnet. \textbf{Falhas silenciosas}: 86\% das falhas locais s\~{a}o consultas sint\'{a}ticas v\'{a}lidas com zero resultados, sem sinal de erro ao usu\'{a}rio. \textbf{Variabilidade estoc\'{a}stica}: o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas (\texttt{temperature=0.1}). A generaliza\c{c}\~{a}o limitada para outros dom\'{i}nios j\'{a} foi quantificada na Se\c{c}\~{a}o~\ref{sec:qald}.
 
 \subsection{Conclus\~{a}o}
 \label{sec:conclusao}
 
-Este trabalho apresentou o BioSPARQL-NL, o primeiro pipeline NL$\rightarrow$SPARQL para DOID, HPO e HPOA. A avalia\c{c}\~{a}o com sete modelos produziu cinco achados:
-
-(a) \textbf{Valida\c{c}\~{a}o \'{e} essencial}: sem valida\c{c}\~{a}o por esquema, Gemma 3 4B cai de 46,2\% para 25,0\% e Claude Sonnet de 82,7\% para 46,2\% --- o la\c{c}o de autocorre\c{c}\~{a}o \'{e} o componente mais cr\'{i}tico.
-(b) \textbf{Arquitetura supera tamanho}: Nemotron Nano 4B atingiu 80,0\% nas 30 quest\~{o}es prim\'{a}rias, superando Qwen 3.5 9B (50,0\%).
-(c) \textbf{Gap local--comercial reduzido}: Qwen3-VL-8B (78,8\%) fica a apenas 3,9pp do Claude Sonnet (82,7\%); modelos biom\'{e}dicos instruct (Llama3-Med42: 67,3\%) superam modelos gerais de igual porte, mas GPT-2 style sem \textit{instruction-following} atingem 0\%.
-(d) \textbf{Erros irredut\'{i}veis}: 9 quest\~{o}es (17,3\%) falharam mesmo com Claude Sonnet (MIM:/OMIM: e complexidade combinat\'{o}ria).
-(e) \textbf{Transferibilidade parcial}: no QALD-9+ \cite{qaldnineplus} (DBpedia, 30q), execu\c{c}\~{a}o em 80\% mas F1=0,106 --- adapta\c{c}\~{a}o de dom\'{i}nio \'{e} necess\'{a}ria para corre\c{c}\~{a}o sem\^{a}ntica.
-
-Trabalhos futuros: \textit{fine-tuning} biom\'{e}dico; valida\c{c}\~{a}o sem\^{a}ntica p\'{o}s-execu\c{c}\~{a}o; avalia\c{c}\~{a}o com usu\'{a}rios reais; expans\~{a}o para 100+ quest\~{o}es.
+Este trabalho apresentou o BioSPARQL-NL, o primeiro pipeline NL$\rightarrow$SPARQL para DOID, HPO e HPOA. A avalia\c{c}\~{a}o com sete modelos produziu cinco achados: (a)~\textbf{valida\c{c}\~{a}o \'{e} essencial} --- sem ela, Gemma 3 4B cai 46,2\%$\rightarrow$25,0\% e Claude Sonnet 82,7\%$\rightarrow$46,2\%; (b)~\textbf{arquitetura supera tamanho} --- Nemotron Nano 4B (80,0\%) > Qwen 3.5 9B (50,0\%) nas 30q prim\'{a}rias; (c)~\textbf{gap local--comercial reduzido} --- Qwen3-VL-8B (78,8\%) a 3,9pp do Claude Sonnet (82,7\%), e biom\'{e}dicos instruct (Llama3-Med42: 67,3\%) superam gerais de igual porte, enquanto GPT-2 style sem \textit{instruction-following} atingem 0\%; (d)~\textbf{erros irredut\'{i}veis} --- 9/52 quest\~{o}es (17,3\%) falham mesmo com Claude Sonnet; (e)~\textbf{transferibilidade parcial} --- QALD-9+ executa em 80\% mas F1=0,106 sem adapta\c{c}\~{a}o de dom\'{i}nio. Trabalhos futuros: \textit{fine-tuning} biom\'{e}dico, valida\c{c}\~{a}o sem\^{a}ntica p\'{o}s-execu\c{c}\~{a}o, avalia\c{c}\~{a}o com usu\'{a}rios reais e expans\~{a}o para 100+ quest\~{o}es.
 
 %% ============================================================
 
+{\scriptsize
+\renewcommand{\baselinestretch}{0.95}\selectfont
 \bibliographystyle{sbc}
 \bibliography{biosparql-nl}
+}
 
 \end{document}

@@ -1,0 +1,35 @@
+BioSPARQL-NL — Trabalho I (TECA III: PLN e Representação de Conhecimento)
+Autor: Cassiano Ricardo Neubauer Moralles
+Orientador: Prof. Sandro J. Rigo
+PPG Computação Aplicada — UNISINOS
+
+Conteúdo desta entrega:
+
+biosparql-nl.pdf
+    Relatório técnico no formato SBC (10 páginas).
+
+biosparql-nl-apresentacao.pptx
+    Apresentação em PowerPoint (27 slides) com os mesmos dados de
+    execução real reportados no artigo.
+
+glossario.md
+    Dicionário de termos e explicações usado no artigo, agrupado por
+    categoria (Web Semântica, ontologias biomédicas, LLMs, pipeline,
+    avaliação, modelos, etc.).
+
+roadmap-apresentacao.md
+    Roadmap da apresentação em 5 atos com tempos por slide,
+    linhas-âncora de fala e mensagens-chave — utilizável também como
+    roteiro para o vídeo de entrega.
+
+anexos/
+    evaluations/    — 12 arquivos JSON com resultados de avaliação por modelo
+                      (7 modelos no benchmark biomédico de 52 questões + benchmark
+                      QALD-9+ sobre DBpedia).
+    ablations/      — 2 arquivos JSON com o estudo de ablação (Gemma 3 4B
+                      e Nemotron Nano 4B, 30 questões cada, removendo um
+                      componente do pipeline por vez).
+    diagrama/       — Diagrama da arquitetura em PDF + fonte LaTeX (TikZ).
+    artigo_latex/   — Fontes LaTeX do relatório (biosparql-nl.tex, .bib,
+                      figura arquitetura.png e arquivos do template SBC).
+                      Para compilar: pdflatex → bibtex → pdflatex → pdflatex.
