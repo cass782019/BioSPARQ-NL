@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-05-27",
+  "doid_sha256": "d23d1a034075abd3d9c23f19ee79d3f7dfce29244b1e38078d35c0a952f35485",
+  "hp_sha256": "a14600022d7469647f6643be5077600abe956d9d7e16235c1243afa18d01a94a",
+  "eval_source": "output/eval_claude-sonnet-4-20250514.json#scenario_a_with_validation",
+  "classification_method": "auto-classified by Claude (Reversa /reversa-coding F005) baseado em auditoria preview do investigation.md secao 1",
+  "questions": [
+    {
+      "question_id": "Q16",
+      "question": "Which diseases in DOID have both OMIM and ORPHA cross-references?",
+      "difficulty": "medium",
+      "type": "list",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\n\nSELECT DISTINCT ?disease ?label WHERE {\n  GRAPH <urn:doid> {\n    ?disease oboInOwl:hasDbXref ?omim_xref ;\n             oboInOwl:hasDbXref ?orpha_xref ;\n             rdfs:label ?label .\n    FILTER(STRSTARTS(STR(?omim_xref), \"OMIM:\") || STRSTARTS(STR(?omim_xref), \"MIM:\"))\n    FILTER(CONTAINS(LCASE(STR(?orpha_xref)), \"orpha\") || CONTAINS(STR(?orpha_xref), \"ORPHANET:\"))\n  }\n} LIMIT 20",
+      "expected_min_results": 2,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "alinhamento_puro",
+      "t2_component": "A",
+      "notes": "ORPHA xref nao mapeada; bridge ORPHA resolve via owl:sameAs."
+    },
+    {
+      "question_id": "Q26",
+      "question": "Which DOID diseases have no annotated phenotypes in HPOA?",
+      "difficulty": "hard",
+      "type": "set_operation",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?doid_label WHERE {\n  GRAPH <urn:doid> {\n    ?disease rdfs:subClassOf obo:DOID_4 ;\n             rdfs:label ?doid_label ;\n             oboInOwl:hasDbXref ?mim .\n    FILTER(STRSTARTS(STR(?mim), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?mim), \"^MIM:\", \"OMIM:\") AS ?omim)\n  OPTIONAL {\n    GRAPH <urn:hpoa> {\n      ?hpoa_disease hpoa:source_id ?omim .\n    }\n  }\n  FILTER(!BOUND(?hpoa_disease))\n} LIMIT 20",
+      "expected_min_results": 1,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "ambiguidade_lexical",
+      "t2_component": "fora_escopo",
+      "notes": "LLM falha em gerar FILTER NOT EXISTS robusto; nao e issue de vocabulario nem closure."
+    },
+    {
+      "question_id": "Q30",
+      "question": "Which rare diseases (ORPHA) are subclasses of metabolic disease in DOID?",
+      "difficulty": "hard",
+      "type": "complex_join",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\n\nSELECT DISTINCT ?disease_label ?orpha_id WHERE {\n  GRAPH <urn:doid> {\n    ?metabolic_disease rdfs:label ?metabolic_label .\n    FILTER(CONTAINS(LCASE(?metabolic_label), \"metabolic disease\"))\n    \n    ?disease rdfs:subClassOf+ ?metabolic_disease ;\n             rdfs:label ?disease_label ;\n             oboInOwl:hasDbXref ?orpha_id .\n    FILTER(REGEX(STR(?orpha_id), \"orphanet|orpha|ORPHA\"))\n  }\n} LIMIT 20",
+      "expected_min_results": 1,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "alinhamento_puro",
+      "t2_component": "A+B",
+      "notes": "ORPHA + closure transitiva de metabolic_disease subclasses; bridge ORPHA + materializacao ELK."
+    },
+    {
+      "question_id": "Q41",
+      "question": "For each HPO root category, which disease has the most annotated phenotypes in that category?",
+      "difficulty": "hard",
+      "type": "aggregation",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?category_label ?disease_name ?cnt WHERE {\n  {\n    SELECT ?category ?disease_name (COUNT(DISTINCT ?pheno) AS ?cnt) WHERE {\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:has_phenotype ?pheno ;\n                 rdfs:label ?disease_name .\n      }\n      GRAPH <urn:hpo> {\n        ?pheno rdfs:subClassOf+ ?category .\n        ?category rdfs:subClassOf obo:HP_0000118 .\n      }\n    } GROUP BY ?category ?disease ?disease_name\n  }\n  {\n    SELECT ?category (MAX(?cnt2) AS ?max_cnt) WHERE {\n      {\n        SELECT ?category ?disease2 (COUNT(DISTINCT ?pheno2) AS ?cnt2) WHERE {\n          GRAPH <urn:hpoa> {\n            ?disease2 hpoa:has_phenotype ?pheno2 .\n          }\n          GRAPH <urn:hpo> {\n            ?pheno2 rdfs:subClassOf+ ?category .\n            ?category rdfs:subClassOf obo:HP_0000118 .\n          }\n        } GROUP BY ?category ?disease2\n      }\n   ",
+      "expected_min_results": 3,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "closure_incompleta",
+      "t2_component": "B",
+      "notes": "HPO root categories exigem closure rdfs:subClassOf transitiva nao materializada em Fuseki cru."
+    },
+    {
+      "question_id": "Q48",
+      "question": "For each DOID disease with MIM xref, how many HPOA-annotated phenotypes are subclasses of 'Abnormality of the nervous system' in HPO?",
+      "difficulty": "hard",
+      "type": "aggregation",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\n\nSELECT ?doid_label (COUNT(DISTINCT ?pheno) AS ?neuro_phenotypes) WHERE {\n  GRAPH <urn:doid> {\n    ?doid_class rdfs:label ?doid_label ;\n                oboInOwl:hasDbXref ?xref .\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:source_id ?omim_id ;\n             hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ obo:HP_0000707 .\n  }\n} GROUP BY ?doid_class ?doid_label\nORDER BY DESC(?neuro_phenotypes)",
+      "expected_min_results": 1,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "alinhamento_puro",
+      "t2_component": "A+B",
+      "notes": "MIM xref + closure HP subclasses; bridge MIM/OMIM + materializacao."
+    },
+    {
+      "question_id": "Q49",
+      "question": "Which DOID diseases have definitions containing 'autosomal recessive', have HPOA annotations, and the annotated phenotypes include children of 'Abnormality of the skeletal system' in HPO?",
+      "difficulty": "hard",
+      "type": "list",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\n\nSELECT DISTINCT ?disease_label ?phenotype_label WHERE {\n  GRAPH <urn:doid> {\n    ?disease obo:IAO_0000115 ?definition ;\n             rdfs:label ?disease_label ;\n             oboInOwl:hasDbXref ?xref .\n    FILTER(CONTAINS(LCASE(?definition), \"autosomal recessive\"))\n    FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n  }\n  \n  BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n  \n  GRAPH <urn:hpoa> {\n    ?hpoa_disease hpoa:source_id ?omim_id ;\n                  hpoa:has_phenotype ?phenotype .\n  }\n  \n  GRAPH <urn:hpo> {\n    ?phenotype rdfs:subClassOf+ obo:HP_0000924 ;\n               rdfs:label ?phenotype_label .\n  }\n}",
+      "expected_min_results": 1,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "ambiguidade_lexical",
+      "t2_component": "fora_escopo",
+      "notes": "Text matching em definitions (autosomal recessive); LLM-bound, nao addressavel por T2."
+    },
+    {
+      "question_id": "Q50",
+      "question": "Which HPO root categories have more than 100 distinct phenotypes annotated in HPOA?",
+      "difficulty": "medium",
+      "type": "aggregation",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?category_label (COUNT(DISTINCT ?pheno) AS ?pheno_count) WHERE {\n  GRAPH <urn:hpoa> {\n    ?disease hpoa:has_phenotype ?pheno .\n  }\n  GRAPH <urn:hpo> {\n    ?pheno rdfs:subClassOf+ ?category .\n    ?category rdfs:subClassOf obo:HP_0000118 ;\n              rdfs:label ?category_label .\n  }\n} GROUP BY ?category ?category_label\nHAVING (COUNT(DISTINCT ?pheno) > 100)\nORDER BY DESC(?pheno_count)",
+      "expected_min_results": 3,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "closure_incompleta",
+      "t2_component": "B",
+      "notes": "HPO root categories agregadas (>100 phenotypes); precisa closure materializada."
+    },
+    {
+      "question_id": "Q51",
+      "question": "Which genetic diseases in DOID have more than 20 annotated phenotypes in HPOA, and of those phenotypes, more than 5 are subclasses of 'Abnormality of the nervous system'?",
+      "difficulty": "hard",
+      "type": "aggregation",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?doid_label ?total_pheno ?neuro_pheno WHERE {\n  {\n    SELECT ?omim_id ?doid_label (COUNT(DISTINCT ?pheno) AS ?total_pheno) WHERE {\n      GRAPH <urn:doid> {\n        ?doid_class rdfs:subClassOf+ obo:DOID_630 ;\n                    rdfs:label ?doid_label ;\n                    oboInOwl:hasDbXref ?xref .\n        FILTER(STRSTARTS(STR(?xref), \"MIM:\"))\n      }\n      BIND(REPLACE(STR(?xref), \"^MIM:\", \"OMIM:\") AS ?omim_id)\n      GRAPH <urn:hpoa> {\n        ?disease hpoa:source_id ?omim_id ;\n                 hpoa:has_phenotype ?pheno .\n      }\n    } GROUP BY ?omim_id ?doid_label\n    HAVING (COUNT(DISTINCT ?pheno) > 20)\n  }\n  {\n    SELECT ?omim_id2 (COUNT(DISTINCT ?neuro) AS ?neuro_pheno) WHERE {\n      GRAPH <urn:doid> {\n        ?dc oboInOwl:hasDbXref ?xr .\n        FILTER(STRSTARTS(STR(?xr), ",
+      "expected_min_results": 1,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "alinhamento_puro",
+      "t2_component": "A+B",
+      "notes": "MIM xref + filter genetic diseases + counting phenotypes; bridge + closure ajudam."
+    },
+    {
+      "question_id": "Q52",
+      "question": "Which disease pairs in HPOA share more than 10 phenotypes, and how many shared phenotypes do they have?",
+      "difficulty": "hard",
+      "type": "aggregation",
+      "sparql_claude": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX hpoa: <http://example.org/hpoa/>\nSELECT ?disease1_name ?disease2_name (COUNT(DISTINCT ?pheno) AS ?shared_phenotypes) WHERE {\n  GRAPH <urn:hpoa> {\n    ?d1 hpoa:has_phenotype ?pheno ;\n        rdfs:label ?disease1_name ;\n        hpoa:source_id ?sid1 .\n    ?d2 hpoa:has_phenotype ?pheno ;\n        rdfs:label ?disease2_name ;\n        hpoa:source_id ?sid2 .\n    FILTER(STR(?sid1) < STR(?sid2))\n  }\n} GROUP BY ?d1 ?d2 ?disease1_name ?disease2_name\nHAVING (COUNT(DISTINCT ?pheno) > 10)\nORDER BY DESC(?shared_phenotypes)\nLIMIT 20",
+      "expected_min_results": 1,
+      "actual_results_count": 0,
+      "meets_expected": false,
+      "category": "erro_modelagem_gold",
+      "t2_component": "fora_escopo",
+      "notes": "Disease pairs sharing phenotypes - aggregation complexa LLM-bound; gold expected_min_results pode estar otimista."
+    }
+  ],
+  "summary": {
+    "total_irreducible": 9,
+    "by_category": {
+      "alinhamento_puro": 4,
+      "ambiguidade_lexical": 2,
+      "closure_incompleta": 2,
+      "erro_modelagem_gold": 1
+    },
+    "by_t2_component": {
+      "A": 1,
+      "fora_escopo": 3,
+      "A+B": 3,
+      "B": 2
+    },
+    "estimated_resolvable_by_a_alone": 0,
+    "estimated_resolvable_by_a_plus_b": 4,
+    "estimated_resolvable_by_b_alone": 2,
+    "fora_escopo": 3
+  },
+  "bridge_smoke_test": {
+    "test_date": "2026-05-27",
+    "description": "RF-19 smoke: bridge.ttl em Fuseki cru sem materializacao ELK",
+    "without_materialization_q01_marfan": 0,
+    "with_t1_bind_replace": 71,
+    "note_on_71_vs_20": "gate1 reporta 20 porque usa LIMIT 20; query smoke sem LIMIT retorna o count total de fenotipos Marfan (71). T1 R-XREF-6 (canario >=5) preservado em ambos os casos.",
+    "conclusion": "Resultado esperado conforme D-06 do roadmap F005. Fuseki cru NAO infere owl:sameAs. Demonstra empiricamente a necessidade de F006 (materializacao ELK como named graph urn:inferred). BIND REPLACE do T1 (R-XREF-3) preservado como rede de seguranca; queries com BIND continuam funcionando sem regressao."
+  }
+}

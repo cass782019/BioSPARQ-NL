@@ -244,6 +244,63 @@ npx vite dev
 
 ---
 
+## T2 — Validação Semântica Neurosimbólica (Trabalho II)
+
+> Specs: [`espec_v0.2.md`](../espec_v0.2.md), [`plano_t2_v0.1.md`](../plano_t2_v0.1.md), [ADR-0018](_reversa_sdd/adrs/0018-t2-namespace-and-bridge.md).
+> Roadmap: 5 features F005-F009 (`_reversa_forward/005-009-*`).
+
+T2 adiciona uma camada de validação semântica (DL reasoning) ortogonal à camada sintática do T1.
+Decisões arquiteturais:
+
+- **Código T2:** `src/t2/` sub-pasta paralela a `src/` e `src2/` (não repo separado; ADR-0018)
+- **Bridge:** `owl:sameAs` entre identificadores equivalentes (MIM/OMIM, ORPHA/ORDO)
+- **Reasoner:** ELK via ROBOT (`scripts/robot.sh`) para materialização; HermiT para consistency check (F007)
+
+### Estrutura T2
+
+```text
+src/t2/
+├── __init__.py
+├── interfaces.py            # IBridgingOntology + IMaterializer + ISemanticChecker + IFeedbackVerbalizer (Protocols)
+└── bridge.py                # F005: BridgeOntology
+
+scripts/
+├── download_snapshots.sh    # F005: baixa DOID + HPO fixos
+├── setup_robot.sh           # F005: instala ROBOT
+├── robot.sh / robot.cmd     # F005: wrappers ROBOT
+├── generate_bridge.py       # F005: gera data/bridge.ttl
+└── validate_bridge.py       # F005: valida nivel 1+2 da bridge
+
+data/
+├── doid.owl                 # F005: snapshot gitignored
+├── hp.owl                   # F005: snapshot gitignored
+├── CHECKSUMS.t2             # F005: SHA256 dos snapshots (versionado)
+├── bridge.ttl               # F005: artefato citavel (versionado)
+├── bridge_exceptions.json   # F005: violacoes conservatividade local
+└── friction_audit.json      # F005: classificacao das 9 irredutiveis
+
+notebooks/
+└── 01_friction_audit.ipynb  # F005: auditoria humana das 9 irredutiveis
+
+lib/
+└── robot.jar                # F005: ROBOT (gitignored)
+```
+
+### Comandos rápidos T2
+
+| Tarefa | Comando |
+| --- | --- |
+| Baixar snapshots DOID + HPO | `bash scripts/download_snapshots.sh` |
+| Instalar ROBOT | `bash scripts/setup_robot.sh` |
+| Gerar bridge.ttl | `PYTHONPATH=. .venv/Scripts/python.exe scripts/generate_bridge.py --doid data/doid.owl --hpo data/hp.owl --out data/bridge.ttl --include-orpha auto` |
+| Validar bridge níveis 1+2 | `PYTHONPATH=. .venv/Scripts/python.exe scripts/validate_bridge.py --level all` |
+| Validar bridge nível 3 (ELK) | `bash scripts/robot.sh reason --reasoner ELK --input data/doid.owl --input data/hp.owl --input data/bridge.ttl --output /tmp/reasoned.owl` |
+| Rodar auditoria notebook | `jupyter notebook notebooks/01_friction_audit.ipynb` |
+| Testar T2 | `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/unit/t2/ -v` |
+
+
+---
+
 # Reversa
 
 > Framework de Engenharia Reversa instalado neste projeto.

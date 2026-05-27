@@ -44,3 +44,13 @@ output/entrega/anexos/
 
 # Eval JSONs >100MB (limite GitHub). Excluir individualmente quando necessario.
 output/eval_meta-llama-3-8b-instruct.json
+
+# T2 (Trabalho II) - snapshots e artefatos pesados regeneraveis
+# bridge.ttl + friction_audit.json + bridge_exceptions.json + CHECKSUMS.t2 SAO versionados
+data/doid.owl
+data/hp.owl
+data/hpo.owl
+data/merged*.owl
+data/reasoned*.owl
+data/inferred*.nt
+lib/*.jar
