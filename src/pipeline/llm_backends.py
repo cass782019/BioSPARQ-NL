@@ -157,7 +157,9 @@ class ClaudeCLIBackend:
     """
 
     def __init__(self, config):
-        if shutil.which("claude") is None:
+        # No Windows o npm gera claude.cmd; resolver para o executavel real
+        self.cli_path = shutil.which("claude.cmd") or shutil.which("claude")
+        if self.cli_path is None:
             raise RuntimeError("claude CLI not found in PATH")
         self.model = config.get("llm_model", "sonnet")
         self.timeout = int(config.get("llm_timeout", 300))
@@ -167,7 +169,7 @@ class ClaudeCLIBackend:
 
     def generate(self, system: str, user_msg: str) -> str:
         cmd = [
-            "claude",
+            self.cli_path,
             "--print",
             "--model", self.model,
             "--system-prompt", system,
@@ -425,6 +427,31 @@ class HuggingFaceBackend:
         return result[0]["generated_text"]
 
 
+class FallbackLLMBackend:
+    """Wrapper: tenta o primario; em caso de qualquer excecao, delega ao fallback.
+
+    Util para combinar API remota (rapida, ocasionalmente offline) com modelo local
+    (sempre disponivel). Ex.: BACKEND=anthropic FALLBACK_BACKEND=lm_studio.
+    """
+
+    def __init__(self, primary, fallback):
+        self.primary = primary
+        self.fallback = fallback
+
+    def generate(self, system: str, user_msg: str) -> str:
+        try:
+            return self.primary.generate(system, user_msg)
+        except Exception as e:
+            logger.warning(
+                "Primary backend %s failed (%s: %s); falling back to %s",
+                type(self.primary).__name__,
+                type(e).__name__,
+                str(e)[:200],
+                type(self.fallback).__name__,
+            )
+            return self.fallback.generate(system, user_msg)
+
+
 def create_backend(config, name=None):
     """Factory consolidada: cria o backend apropriado (Feature 004 - registry unificado).
 
@@ -438,22 +465,41 @@ def create_backend(config, name=None):
     huggingface, codex_cli, gemini_cli. Qualquer outro valor levanta ValueError
     (contrato D1 da F003, preservado).
 
+    Suporte a fallback: se config["fallback_backend"] ou env FALLBACK_BACKEND
+    estiver presente E diferente do primario, o retorno e um FallbackLLMBackend
+    embrulhando primario + fallback (recursivo via `name=fallback_name`).
+
     Assinatura: F004 adota (config, name=None) em vez de (name, config) sugerida
     pelo AD-02 do target_architecture.md. A inversao preserva compatibilidade
     com os call-sites posicionais existentes (create_backend(my_config)) sem
     refactor. Documentada como divergencia consciente no requirements RN-05.
     """
     backend_type = name or config.get("backend") or os.getenv("BACKEND", "lm_studio")
-    if backend_type == "lm_studio":
-        return LMStudioBackend(config)
-    if backend_type == "claude_cli":
-        return ClaudeCLIBackend(config)
-    if backend_type == "anthropic":
-        return AnthropicBackend(config)
-    if backend_type == "huggingface":
-        return HuggingFaceBackend(config)
-    if backend_type == "codex_cli":
-        return CodexCLIBackend(config)
-    if backend_type == "gemini_cli":
-        return GeminiCLIBackend(config)
-    raise ValueError(f"Unknown backend: {backend_type}")
+
+    def _instantiate(bt):
+        if bt == "lm_studio":
+            return LMStudioBackend(config)
+        if bt == "claude_cli":
+            return ClaudeCLIBackend(config)
+        if bt == "anthropic":
+            return AnthropicBackend(config)
+        if bt == "huggingface":
+            return HuggingFaceBackend(config)
+        if bt == "codex_cli":
+            return CodexCLIBackend(config)
+        if bt == "gemini_cli":
+            return GeminiCLIBackend(config)
+        raise ValueError(f"Unknown backend: {bt}")
+
+    primary = _instantiate(backend_type)
+
+    # Fallback opcional: so quando `name` nao foi explicitado (evita loop em sub-create)
+    if name is None:
+        fb_name = config.get("fallback_backend") or os.getenv("FALLBACK_BACKEND")
+        if fb_name and fb_name != backend_type:
+            fallback = _instantiate(fb_name)
+            return FallbackLLMBackend(primary, fallback)
+
+    return primary
+
+

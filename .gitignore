@@ -28,3 +28,19 @@ docsfhir/
 
 # Backups manuais de data/ (Feature 002 cutover)
 .backup-data-*/
+
+# Outputs intermediários do pdflatex (regeneráveis)
+output/relatorio/page*.txt
+output/relatorio/page*.err
+output/relatorio/p10.txt
+
+# Copias duplicadas de apresentacao
+output/presentation/*copy*.pptx
+output/presentation/* copy *.pptx
+
+# Artefatos finais grandes (regeneráveis a partir do paper)
+output/entrega.zip
+output/entrega/anexos/
+
+# Eval JSONs >100MB (limite GitHub). Excluir individualmente quando necessario.
+output/eval_meta-llama-3-8b-instruct.json
