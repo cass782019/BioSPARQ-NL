@@ -298,6 +298,21 @@ lib/
 | Rodar auditoria notebook | `jupyter notebook notebooks/01_friction_audit.ipynb` |
 | Testar T2 | `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/unit/t2/ -v` |
 
+### F006 — Materialização ELK (Componente B)
+
+Pipeline ROBOT (`merge → reason ELK --include-indirect → reduce → convert ttl`) produz `data/inferred.ttl` carregado no Fuseki como named graph `urn:inferred` ([ADR-0019](_reversa_sdd/adrs/0019-t2-materialization-namedgraph.md)).
+
+| Tarefa | Comando |
+| --- | --- |
+| Materializar closure ELK | `bash scripts/materialize_elk.sh` (~5-15min; produz `data/inferred.ttl`) |
+| Carregar urn:inferred no Fuseki | `bash scripts/load_inferred_to_fuseki.sh` (~30s) |
+| Medir + smoke Marfan | `PYTHONPATH=. .venv/Scripts/python.exe scripts/measure_materialization.py --skip-materialize` |
+| Confirmar urn:inferred no Fuseki | `curl -s "http://localhost:3030/biomedical/sparql" --data-urlencode "query=SELECT (COUNT(*) AS ?n) WHERE { GRAPH <urn:inferred> { ?s ?p ?o } }"` |
+| Remover urn:inferred (rollback) | `curl -X DELETE "http://localhost:3030/biomedical/data?graph=urn:inferred"` |
+
+Sequência manual setup runtime T2: `materialize_elk.sh` → `load_inferred_to_fuseki.sh` → `measure_materialization.py`. Sem orquestrador único (D-05 do roadmap F006).
+
+
 
 ---
 

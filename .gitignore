@@ -46,11 +46,14 @@ output/entrega/anexos/
 output/eval_meta-llama-3-8b-instruct.json
 
 # T2 (Trabalho II) - snapshots e artefatos pesados regeneraveis
-# bridge.ttl + friction_audit.json + bridge_exceptions.json + CHECKSUMS.t2 SAO versionados
+# bridge.ttl + friction_audit.json + bridge_exceptions.json + CHECKSUMS.t2 + materialization_metrics.json SAO versionados
 data/doid.owl
 data/hp.owl
 data/hpo.owl
 data/merged*.owl
 data/reasoned*.owl
 data/inferred*.nt
+data/inferred.nt
+data/inferred.ttl
+data/inferred*.ttl
 lib/*.jar

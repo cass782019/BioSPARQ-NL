@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-28T00:12:40.705052+00:00",
+  "host_specs": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.2",
+    "cpu_count": 12,
+    "ram_gb": 68.6,
+    "jvm_xmx": "4G"
+  },
+  "robot_version": "/bin/bash: D:SPARQLBioSPARQ-NLscriptsrobot.sh: No such file or directory",
+  "elk_version": "0.6.0 (bundled in ROBOT)",
+  "inputs": {
+    "doid_path": "data\\doid.owl",
+    "doid_sha256": "d23d1a034075abd3d9c23f19ee79d3f7dfce29244b1e38078d35c0a952f35485",
+    "hp_path": "data\\hp.owl",
+    "hp_sha256": "a14600022d7469647f6643be5077600abe956d9d7e16235c1243afa18d01a94a",
+    "bridge_path": "data\\bridge.ttl",
+    "bridge_sha256": "1ba038e726c7cea1601e1bd2455c4d02119a951a8d27158721bbaec9e30d480e"
+  },
+  "timings_seconds": {
+    "merge": 0.0,
+    "reason": 0.0,
+    "reduce": 0.0,
+    "convert": 0.0,
+    "total_materialize_script": 0.0,
+    "load_into_fuseki": 0.0
+  },
+  "output": {
+    "inferred_path": "data\\inferred.ttl",
+    "inferred_triples_count": 1254329,
+    "inferred_file_bytes": 85523404,
+    "inferred_sha256": "78801e70f1d083d3210c2d4656b98a49ba130fb0442045348bbe6db25256e5ad"
+  },
+  "el_profile_warnings": [],
+  "smoke_marfan": {
+    "test_date": "2026-05-28",
+    "inferred_graph_triples": 1254329,
+    "via_inferred_without_bind": 71,
+    "via_t1_bind_replace": 71,
+    "conclusion": "RQ2 CONFIRMED (71 fenotipos via owl:sameAs materializado); T1 R-XREF-6 nao-regressao OK (71 fenotipos)"
+  }
+}
