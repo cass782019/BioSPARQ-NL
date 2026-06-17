@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-17T12:23:50.085410+00:00",
+  "reasoner": "HermiT",
+  "scope": "STAR_module(3 DOID seeds)+bridge_no_imports",
+  "status": "ok",
+  "consistent": true,
+  "explanation": [],
+  "elapsed_seconds": 13.0,
+  "note": "Correcao do HermiT intratavel: modulo STAR (ROBOT extract) + strip owl:imports + merge->reason. Grafo cheio DOID+HP intratavel (>180s); modulo focado roda em segundos."
+}

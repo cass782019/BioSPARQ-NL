@@ -21,7 +21,7 @@
 \setlength{\belowcaptionskip}{1pt}
 \setlength{\parindent}{1.25em}
 
-\title{BioSPARQL-NL: Pipeline de Tradu\c{c}\~{a}o de Linguagem Natural para SPARQL sobre Ontologias Biom\'{e}dicas com Valida\c{c}\~{a}o por Esquema Ontol\'{o}gico}
+\title{BioSPARQL-NL: Pipeline de Tradu\c{c}\~{a}o de Linguagem Natural para SPARQL sobre Ontologias Biom\'{e}dicas com Valida\c{c}\~{a}o Sint\'{a}tica e Sem\^{a}ntica Neurosimb\'{o}lica}
 
 \author{Cassiano Ricardo Neubauer Moralles\inst{1}}
 
@@ -35,11 +35,11 @@
 \maketitle
 
 \begin{abstract}
-Querying biomedical knowledge graphs via SPARQL remains a significant barrier for domain experts who lack technical expertise in formal query languages. While Large Language Models (LLMs) have shown promise in translating natural language to SPARQL, they frequently hallucinate invalid properties, classes, or query patterns. This work presents BioSPARQL-NL, a pipeline that translates natural language questions into SPARQL queries over the Disease Ontology (DOID) and Human Phenotype Ontology (HPO), incorporating schema-based validation through SPARQL introspection and a self-correction loop. A multi-model evaluation with four LLMs --- three local (Gemma 3 4B, Nemotron Nano 4B, Qwen 3.5 9B) and one commercial (Claude Sonnet) as upper bound --- over 52 cross-validated questions shows that Nemotron Nano achieves 80\% correctness with 100\% syntactic validity. A formal ablation study on Gemma 3 4B shows that few-shot retrieval (+3.3pp) and schema validation (+3.3pp) improve correctness, while entity linking reduces it for this model ($-$13.3pp), revealing that compact LLMs benefit selectively from pipeline components.
+Querying biomedical knowledge graphs via SPARQL remains a significant barrier for domain experts who lack technical expertise in formal query languages. While Large Language Models (LLMs) have shown promise in translating natural language to SPARQL, they frequently hallucinate invalid properties, classes, or query patterns. This work presents BioSPARQL-NL, a pipeline that translates natural language questions into SPARQL queries over the Disease Ontology (DOID) and the Human Phenotype Ontology (HPO), incorporating schema-based validation through SPARQL introspection and a self-correction loop. A multi-model evaluation --- three local LLMs (Gemma 3 4B, Nemotron Nano 4B, Qwen 3.5 9B) on a 30-question controlled set, and seven models including Claude Sonnet as a commercial upper bound on an expanded 52-question set --- shows that Nemotron Nano reaches 80\% correctness with 100\% syntactic validity, while the local-to-commercial gap narrows to 3.9pp (Qwen3-VL-8B 78.8\% vs.\ Claude 82.7\%). A formal ablation reveals that compact LLMs benefit selectively from pipeline components. We further introduce a neurosymbolic semantic-validation layer: a bridging ontology (8{,}313 \texttt{owl:sameAs} mappings, conservativity-filtered) and an offline ELK materialization ($\approx$1.27M, i.e.\ 1{,}274{,}754 inferred triples). A controlled A/B (only the T2 flag differs) shows the integration yields no correctness gain on the upper bound --- an initial prompt-injection design even degraded it by 15.4pp --- because \texttt{rdfs:subClassOf} closure is already computed dynamically by the triplestore and the failures stemmed largely from a namespace artifact; the layer's defensible contribution is thus the queryable \texttt{owl:sameAs} equivalences and a tractable DL-consistency check, not reasoning-based recovery.
 \end{abstract}
 
 \begin{resumo}
-A consulta a grafos de conhecimento biom\'{e}dico via SPARQL permanece uma barreira significativa para especialistas do dom\'{i}nio. Embora Modelos de Linguagem de Grande Escala (LLMs) tenham demonstrado potencial na tradu\c{c}\~{a}o de linguagem natural para SPARQL, eles frequentemente alucinam propriedades ou padr\~{o}es de consulta inv\'{a}lidos. Este trabalho apresenta o BioSPARQL-NL, um pipeline que traduz perguntas em linguagem natural para consultas SPARQL sobre a Disease Ontology (DOID) e Human Phenotype Ontology (HPO), incorporando valida\c{c}\~{a}o baseada em esquema por introspec\c{c}\~{a}o SPARQL e um la\c{c}o de autocorre\c{c}\~{a}o. A avalia\c{c}\~{a}o multi-modelo com quatro LLMs --- tr\^{e}s locais (Gemma 3 4B, Nemotron Nano 4B, Qwen 3.5 9B) e um comercial (Claude Sonnet) como \textit{upper bound} --- sobre 52 quest\~{o}es com valida\c{c}\~{a}o cruzada mostra que o Nemotron Nano atinge 80\% de corre\c{c}\~{a}o. Um estudo de abla\c{c}\~{a}o sobre o Gemma 3 4B quantifica as contribui\c{c}\~{o}es: \textit{few-shot} (+3,3pp) e esquema (+3,3pp) melhoram a corre\c{c}\~{a}o; NER a reduz ($-$13,3pp), evidenciando que LLMs compactos se beneficiam seletivamente dos componentes do pipeline.
+A consulta a grafos de conhecimento biom\'{e}dico via SPARQL permanece uma barreira significativa para especialistas do dom\'{i}nio. Embora Modelos de Linguagem de Grande Escala (LLMs) tenham demonstrado potencial na tradu\c{c}\~{a}o de linguagem natural para SPARQL, eles frequentemente alucinam propriedades ou padr\~{o}es de consulta inv\'{a}lidos. Este trabalho apresenta o BioSPARQL-NL, um pipeline que traduz perguntas em linguagem natural para consultas SPARQL sobre a Disease Ontology (DOID) e a Human Phenotype Ontology (HPO), incorporando valida\c{c}\~{a}o baseada em esquema por introspec\c{c}\~{a}o SPARQL e um la\c{c}o de autocorre\c{c}\~{a}o. A avalia\c{c}\~{a}o multi-modelo --- tr\^{e}s LLMs locais (Gemma 3 4B, Nemotron Nano 4B, Qwen 3.5 9B) sobre 30 quest\~{o}es e sete modelos incluindo o Claude Sonnet como \textit{upper bound} comercial sobre 52 quest\~{o}es --- mostra que o Nemotron Nano atinge 80\% de corre\c{c}\~{a}o e que o \textit{gap} local--comercial cai para 3,9pp. Um estudo de abla\c{c}\~{a}o evidencia que LLMs compactos se beneficiam seletivamente dos componentes. Apresentamos ainda uma camada de valida\c{c}\~{a}o sem\^{a}ntica neurosimb\'{o}lica: uma ontologia de pontes (8.313 mapeamentos \texttt{owl:sameAs}, filtrada por conservatividade) e uma materializa\c{c}\~{a}o ELK \textit{offline} ($\approx$1,27M, isto \'{e}, 1.274.754 triplas inferidas). Um A/B controlado (apenas o flag T2 difere) n\~{a}o mostra ganho de corre\c{c}\~{a}o no \textit{upper bound} --- uma vers\~{a}o inicial por inje\c{c}\~{a}o no \textit{prompt} chegou a degrad\'{a}-lo em 15,4pp ---, pois a clausura \texttt{rdfs:subClassOf} j\'{a} \'{e} computada dinamicamente pelo \textit{triplestore} e as falhas decorriam majoritariamente de artefato de prefixo; a contribui\c{c}\~{a}o defens\'{a}vel da camada s\~{a}o as equival\^{e}ncias \texttt{owl:sameAs} consult\'{a}veis e uma checagem de consist\^{e}ncia DL trat\'{a}vel, n\~{a}o a recupera\c{c}\~{a}o por racioc\'{i}nio.
 \end{resumo}
 
 %% ============================================================
@@ -50,9 +50,9 @@ Ontologias biom\'{e}dicas como a Disease Ontology (DOID) \cite{schriml2022doid} 
 
 Modelos de Linguagem de Grande Escala (LLMs) t\^{e}m demonstrado capacidade impressionante na gera\c{c}\~{a}o de c\'{o}digo, incluindo consultas SPARQL \cite{pan2024unifying}. Entretanto, esses modelos frequentemente \textit{alucinam}: geram propriedades inexistentes, classes inv\'{a}lidas ou padr\~{o}es de consulta incompat\'{i}veis com o esquema real da ontologia \cite{manda2025llms}. Sem um mecanismo de valida\c{c}\~{a}o, essas consultas malformadas resultam em erros de execu\c{c}\~{a}o ou, pior, em resultados vazios que o usu\'{a}rio pode interpretar erroneamente como aus\^{e}ncia de dados.
 
-Este trabalho apresenta o \textbf{BioSPARQL-NL}, um pipeline de tradu\c{c}\~{a}o de linguagem natural para SPARQL que incorpora valida\c{c}\~{a}o baseada em esquema ontol\'{o}gico extra\'{i}do por introspec\c{c}\~{a}o SPARQL. O sistema utiliza recupera\c{c}\~{a}o \textit{few-shot} com embeddings, liga\c{c}\~{a}o de entidades biom\'{e}dicas via scispaCy \cite{neumann2019scispacy} e um la\c{c}o de autocorre\c{c}\~{a}o que resubmete consultas inv\'{a}lidas ao LLM com informa\c{c}\~{o}es de erro. Uma avalia\c{c}\~{a}o comparativa com tr\^{e}s LLMs locais (Gemma 3 4B, Nemotron Nano 4B e Qwen 3.5 9B) e um modelo comercial (Claude Sonnet) como \textit{upper bound} \'{e} conduzida sobre um \textit{gold standard} de 52 quest\~{o}es com valida\c{c}\~{a}o cruzada por dois anotadores, acompanhada de um estudo de abla\c{c}\~{a}o formal.
+Este trabalho apresenta o \textbf{BioSPARQL-NL}, um pipeline de tradu\c{c}\~{a}o de linguagem natural para SPARQL que combina duas camadas de valida\c{c}\~{a}o complementares. A camada \textbf{sint\'{a}tica} (T1) extrai o esquema ontol\'{o}gico por introspec\c{c}\~{a}o SPARQL, emprega recupera\c{c}\~{a}o \textit{few-shot} com embeddings, liga\c{c}\~{a}o de entidades via scispaCy \cite{neumann2019scispacy} e um la\c{c}o de autocorre\c{c}\~{a}o que resubmete consultas inv\'{a}lidas com informa\c{c}\~{o}es de erro. A camada \textbf{sem\^{a}ntica} (T2) adiciona racioc\'{i}nio em L\'{o}gica de Descri\c{c}\~{o}es (DL) sobre uma ontologia de pontes e uma materializa\c{c}\~{a}o inferencial, atacando falhas que a camada sint\'{a}tica n\~{a}o resolve. Uma avalia\c{c}\~{a}o comparativa com LLMs locais (Gemma 3 4B, Nemotron Nano 4B, Qwen 3.5 9B) e um modelo comercial (Claude Sonnet) como \textit{upper bound} \'{e} conduzida sobre um \textit{gold standard} curado e validado por concord\^{a}ncia inter-anotador, acompanhada de um estudo de abla\c{c}\~{a}o formal.
 
-As principais contribui\c{c}\~{o}es s\~{a}o: (1) o \textbf{primeiro sistema NL$\rightarrow$SPARQL espec\'{i}fico para DOID+HPO}, incluindo jun\c{c}\~{o}es \textit{cross-graph} com anota\c{c}\~{o}es HPOA --- dom\'{i}nio n\~{a}o abordado na literatura existente; (2) \textbf{evid\^{e}ncia de que a arquitetura do modelo \'{e} mais determinante que seu tamanho} para gera\c{c}\~{a}o de SPARQL: o Nemotron Nano 4B (80\%) supera o Qwen 3.5 9B (50\%), resultado contrafactual e original; (3) \textbf{impacto diferenciado da valida\c{c}\~{a}o por esquema}: eleva a corre\c{c}\~{a}o do Qwen 3.5 de 0\% para 50\% (+50pp), enquanto para o Nemotron tem efeito ligeiramente negativo ($-$6,7pp), evidenciando que a autocorre\c{c}\~{a}o \'{e} seletivamente essencial; (4) \textbf{estudo de abla\c{c}\~{a}o formal} que quantifica a contribui\c{c}\~{a}o de cada componente (NER, \textit{few-shot}, esquema, valida\c{c}\~{a}o); (5) \textbf{interface XAI audit\'{a}vel} que exp\~{o}e cada etapa do pipeline ao usu\'{a}rio, alinhada com princ\'{i}pios neuro-simb\'{o}licos \cite{prenosil2025neurosymbolic}.
+As principais contribui\c{c}\~{o}es s\~{a}o: (1) o \textbf{primeiro sistema NL$\rightarrow$SPARQL espec\'{i}fico para DOID+HPO}, incluindo jun\c{c}\~{o}es \textit{cross-graph} com anota\c{c}\~{o}es HPOA --- dom\'{i}nio n\~{a}o abordado na literatura existente; (2) \textbf{evid\^{e}ncia de que a arquitetura do modelo \'{e} mais determinante que seu tamanho}: o Nemotron Nano 4B (80\%) supera o Qwen 3.5 9B (50\%) no conjunto controlado; (3) \textbf{impacto diferenciado da valida\c{c}\~{a}o por esquema}: eleva a corre\c{c}\~{a}o do Qwen 3.5 de 0\% para 50\% (+50pp) e a do Claude de 46,2\% para 82,7\% (+36,5pp), enquanto para o Nemotron tem efeito ligeiramente negativo; (4) \textbf{estudo de abla\c{c}\~{a}o formal} que quantifica a contribui\c{c}\~{a}o de cada componente (NER, \textit{few-shot}, esquema, valida\c{c}\~{a}o); (5) \textbf{interface XAI audit\'{a}vel} que exp\~{o}e cada etapa do pipeline ao usu\'{a}rio; e (6) uma \textbf{camada de valida\c{c}\~{a}o sem\^{a}ntica neurosimb\'{o}lica} \cite{prenosil2025neurosymbolic} como \textbf{infraestrutura formal} (equival\^{e}ncias \texttt{owl:sameAs} conservativas + consist\^{e}ncia DL trat\'{a}vel via m\'{o}dulo STAR), cujo papel \emph{medido} \'{e} de qualidade de dados e auditabilidade --- a hip\'{o}tese de recupera\c{c}\~{a}o por racioc\'{i}nio n\~{a}o se sustentou na medi\c{c}\~{a}o controlada (Se\c{c}\~{a}o~\ref{sec:t2resultados}).
 
 %% ============================================================
 \section{Conceitos Gerais}
@@ -63,7 +63,7 @@ As principais contribui\c{c}\~{o}es s\~{a}o: (1) o \textbf{primeiro sistema NL$\
 
 Ontologias s\~{a}o artefatos formais que representam o conhecimento de um dom\'{i}nio atrav\'{e}s de classes, propriedades e rela\c{c}\~{o}es, codificados tipicamente em OWL (\textit{Web Ontology Language}) \cite{hogan2021knowledge}. No dom\'{i}nio biom\'{e}dico, duas ontologias se destacam para este trabalho:
 
-A \textbf{Disease Ontology} (DOID) \cite{schriml2022doid}, que em 2022 continha 10.862 termos de doen\c{c}as, atualmente ultrapassa 12.000 classes organizadas hierarquicamente, com refer\^{e}ncias cruzadas para MeSH, OMIM, ICD e outras terminologias. A \textbf{Human Phenotype Ontology} (HPO) \cite{kohler2021hpo}, que em 2021 possu\'{i}a cerca de 15.000 termos, atualmente conta com mais de 16.000 termos descrevendo fen\'{o}tipos anormais observados em doen\c{c}as humanas. Ambas s\~{a}o distribu\'{i}das em formato OWL e podem ser carregadas em \textit{triplestores} como o Apache Jena Fuseki para consulta via SPARQL.
+A \textbf{Disease Ontology} (DOID) \cite{schriml2022doid} ultrapassa 12.000 classes de doen\c{c}as organizadas hierarquicamente, com refer\^{e}ncias cruzadas para MeSH, OMIM, ICD e outras terminologias. A \textbf{Human Phenotype Ontology} (HPO) \cite{kohler2021hpo} conta com mais de 16.000 termos descrevendo fen\'{o}tipos anormais. Ambas s\~{a}o distribu\'{i}das em OWL e carreg\'{a}veis em \textit{triplestores} como o Apache Jena Fuseki para consulta via SPARQL.
 
 SPARQL \'{e} a linguagem padr\~{a}o do W3C para consulta a dados RDF, permitindo express\~{o}es complexas com padr\~{o}es de triplas, filtros, agrega\c{c}\~{o}es e consultas federadas \cite{harris2013sparql}. Contudo, sua sintaxe e a necessidade de conhecer URIs espec\'{i}ficas de cada ontologia tornam seu uso direto desafiador para n\~{a}o especialistas.
 
@@ -72,18 +72,14 @@ SPARQL \'{e} a linguagem padr\~{a}o do W3C para consulta a dados RDF, permitindo
 
 LLMs como GPT-3 \cite{brown2020gpt3} e seus sucessores demonstraram capacidade not\'{a}vel em tarefas de gera\c{c}\~{a}o de c\'{o}digo quando guiados por exemplos (\textit{few-shot learning}). A t\'{e}cnica de \textit{Retrieval-Augmented Generation} (RAG) \cite{lewis2020rag} aprimora essa capacidade ao recuperar informa\c{c}\~{o}es relevantes de uma base de conhecimento antes da gera\c{c}\~{a}o, reduzindo alucina\c{c}\~{o}es.
 
-No contexto de tradu\c{c}\~{a}o NL$\rightarrow$SPARQL, a abordagem RAG permite recuperar consultas similares previamente validadas a partir de um \textit{gold standard}, utilizando embeddings de senten\c{c}as \cite{reimers2019sbert} indexados em estruturas de busca eficientes como FAISS \cite{johnson2021faiss}. Esses exemplos recuperados s\~{a}o inseridos no \textit{prompt} como demonstra\c{c}\~{o}es \textit{few-shot}, fornecendo ao modelo padr\~{o}es sint\'{a}ticos e sem\^{a}nticos relevantes.
+No contexto de tradu\c{c}\~{a}o NL$\rightarrow$SPARQL, a abordagem RAG permite recuperar consultas similares previamente validadas a partir de um \textit{gold standard}, utilizando embeddings de senten\c{c}as \cite{reimers2019sbert} indexados em estruturas de busca eficientes como FAISS \cite{johnson2021faiss}. Esses exemplos recuperados s\~{a}o inseridos no \textit{prompt} como demonstra\c{c}\~{o}es \textit{few-shot}, fornecendo ao modelo --- baseado na arquitetura Transformer \cite{vaswani2017attention} --- padr\~{o}es sint\'{a}ticos e sem\^{a}nticos relevantes.
 
-A arquitetura Transformer \cite{vaswani2017attention}, base dos LLMs modernos, utiliza mecanismos de auto-aten\c{c}\~{a}o para codificar eficientemente o contexto das senten\c{c}as, permitindo compreens\~{a}o profunda tanto da pergunta do usu\'{a}rio quanto dos exemplos recuperados.
-
-\subsection{Valida\c{c}\~{a}o por Introspec\c{c}\~{a}o de Esquemas}
+\subsection{Valida\c{c}\~{a}o Sint\'{a}tica e Racioc\'{i}nio Sem\^{a}ntico}
 \label{sec:validacao}
 
-Diferentemente de abordagens que utilizam SHACL ou ShEx para valida\c{c}\~{a}o de dados RDF, este trabalho emprega \textbf{introspec\c{c}\~{a}o SPARQL} para extrair o esquema efetivo das ontologias carregadas no \textit{triplestore}. Consultas SPARQL de introspec\c{c}\~{a}o enumeram as classes (\texttt{rdf:type}), propriedades (\texttt{?s ?p ?o}), dom\'{i}nios e contradom\'{i}nios utilizando agrega\c{c}\~{o}es como \texttt{GROUP\_CONCAT}.
+Diferentemente de abordagens que utilizam SHACL ou ShEx para valida\c{c}\~{a}o de dados RDF, a camada sint\'{a}tica deste trabalho emprega \textbf{introspec\c{c}\~{a}o SPARQL} para extrair o esquema efetivo das ontologias carregadas no \textit{triplestore}. Consultas de introspec\c{c}\~{a}o enumeram as classes (\texttt{rdf:type}), propriedades (\texttt{?s ?p ?o}), dom\'{i}nios e contradom\'{i}nios utilizando agrega\c{c}\~{o}es como \texttt{GROUP\_CONCAT}. O esquema extra\'{i}do --- contendo classes v\'{a}lidas, propriedades com seus dom\'{i}nios/contradom\'{i}nios e prefixos --- \'{e} (1) inserido no \textit{prompt} para guiar a gera\c{c}\~{a}o e (2) usado p\'{o}s-gera\c{c}\~{a}o para validar se a consulta referencia apenas elementos existentes. Esta abordagem \'{e} adequada a ontologias biom\'{e}dicas, onde o esquema impl\'{i}cito nos dados pode diferir das defini\c{c}\~{o}es axiom\'{a}ticas em OWL, especialmente ap\'{o}s convers\~{o}es de formato (TSV$\rightarrow$RDF nas anota\c{c}\~{o}es HPOA).
 
-O esquema extra\'{i}do --- contendo listas de classes v\'{a}lidas, propriedades com seus dom\'{i}nios e contradom\'{i}nios, e prefixos utilizados --- serve a dois prop\'{o}sitos: (1) \'{e} inserido no \textit{prompt} do LLM para guiar a gera\c{c}\~{a}o de consultas que utilizem apenas elementos existentes; e (2) \'{e} usado p\'{o}s-gera\c{c}\~{a}o para validar se a consulta produzida referencia apenas classes e propriedades presentes no esquema.
-
-Esta abordagem \'{e} particularmente adequada para ontologias biom\'{e}dicas, onde o esquema impl\'{i}cito nos dados pode diferir significativamente das defini\c{c}\~{o}es axiom\'{a}ticas em OWL, especialmente ap\'{o}s convers\~{o}es de formato (como TSV$\rightarrow$RDF para anota\c{c}\~{o}es HPOA).
+A valida\c{c}\~{a}o sint\'{a}tica, por\'{e}m, n\~{a}o captura conhecimento \emph{impl\'{i}cito}: hierarquias transitivas (\texttt{rdfs:subClassOf+}) e equival\^{e}ncias de identificadores (\texttt{owl:sameAs}) que n\~{a}o est\~{a}o materializadas no grafo cru n\~{a}o s\~{a}o vis\'{i}veis ao LLM nem ao validador. Para essas, introduzimos uma camada \textbf{sem\^{a}ntica} baseada em racioc\'{i}nio DL, que materializa a clausura inferencial \textit{offline} e a disponibiliza como contexto consult\'{a}vel (Se\c{c}\~{a}o~\ref{sec:t2}).
 
 %% ============================================================
 \section{Estado da Arte}
@@ -91,13 +87,9 @@ Esta abordagem \'{e} particularmente adequada para ontologias biom\'{e}dicas, on
 
 A tradu\c{c}\~{a}o autom\'{a}tica de linguagem natural para SPARQL tem recebido aten\c{c}\~{a}o crescente com o avan\c{c}o dos LLMs. Esta se\c{c}\~{a}o revisa os trabalhos mais relevantes e posiciona a contribui\c{c}\~{a}o do BioSPARQL-NL.
 
-\textbf{SPARQL-LLM} \cite{emonet2024sparqlllm}, desenvolvido pelo SIB Swiss Institute of Bioinformatics, prop\~{o}e uma arquitetura RAG que combina LLMs com consultas federadas sobre endpoints SPARQL de ci\^{e}ncias da vida. O sistema utiliza descri\c{c}\~{o}es VoID (\textit{Vocabulary of Interlinked Datasets}) para informar o LLM sobre os vocabul\'{a}rios dispon\'{i}veis em cada endpoint, incorpora recupera\c{c}\~{a}o \textit{few-shot} de exemplos de consultas e um passo de valida\c{c}\~{a}o com corre\c{c}\~{a}o autom\'{a}tica baseada no esquema VoID. O sistema foi avaliado com modelos comerciais (GPT-4o) e \textit{open-source} (Llama 3.1 8B). Diferentemente do BioSPARQL-NL, o SPARQL-LLM foca em federa\c{c}\~{a}o multi-endpoint sobre diversos KGs do SIB, sem suporte a jun\c{c}\~{o}es \textit{cross-graph} entre ontologias biom\'{e}dicas espec\'{i}ficas como DOID+HPO+HPOA.
+\textbf{SPARQL-LLM} \cite{emonet2024sparqlllm} (SIB Swiss Institute of Bioinformatics) prop\~{o}e uma arquitetura RAG que combina LLMs com consultas federadas sobre endpoints SPARQL de ci\^{e}ncias da vida, usando descri\c{c}\~{o}es VoID, recupera\c{c}\~{a}o \textit{few-shot} e valida\c{c}\~{a}o com corre\c{c}\~{a}o autom\'{a}tica. Diferentemente do BioSPARQL-NL, foca em federa\c{c}\~{a}o multi-endpoint, sem jun\c{c}\~{o}es \textit{cross-graph} entre ontologias espec\'{i}ficas como DOID+HPO+HPOA. \textbf{KG-RAG} \cite{soman2024kgrag} integra KGs biom\'{e}dicos com RAG recuperando subgrafos, mas foca em \textit{question answering} direto, enquanto o BioSPARQL-NL gera SPARQL execut\'{a}vel e audit\'{a}vel. \textbf{DRAGON-AI} \cite{toro2024dragonai} usa RAG din\^{a}mico para navega\c{c}\~{a}o em ontologias.
 
-\textbf{KG-RAG} \cite{soman2024kgrag} integra grafos de conhecimento biom\'{e}dicos com RAG para responder perguntas em linguagem natural. O sistema recupera subgrafos relevantes e os injeta no contexto do LLM, melhorando significativamente a precis\~{a}o em benchmarks biom\'{e}dicos. O KG-RAG foca em \textit{question answering} direto, enquanto o BioSPARQL-NL gera consultas SPARQL execut\'{a}veis, oferecendo maior transparência e reprodutibilidade.
-
-\textbf{DRAGON-AI} \cite{toro2024dragonai} utiliza RAG din\^{a}mico para navega\c{c}\~{a}o em ontologias, demonstrando que a recupera\c{c}\~{a}o contextual melhora a qualidade das respostas geradas por LLMs sobre ontologias biom\'{e}dicas. O trabalho enfatiza a import\^{a}ncia de fornecer contexto ontol\'{o}gico adequado ao modelo.
-
-Trabalhos de revis\~{a}o recentes \cite{lu2025survey, pan2024unifying} mapeiam o campo emergente da integra\c{c}\~{a}o entre LLMs e grafos de conhecimento, identificando a valida\c{c}\~{a}o de sa\'{i}das como um desafio central. Prenosil et al. \cite{prenosil2025neurosymbolic} argumentam que abordagens neuro-simb\'{o}licas --- combinando a flexibilidade dos LLMs com restri\c{c}\~{o}es formais --- s\~{a}o essenciais para aplica\c{c}\~{o}es cl\'{i}nicas confi\'{a}veis. Manda \cite{manda2025llms} analisa especificamente o uso de LLMs em bio-ontologias, destacando tanto oportunidades quanto riscos de alucina\c{c}\~{a}o.
+Revis\~{o}es recentes \cite{lu2025survey, pan2024unifying} apontam a valida\c{c}\~{a}o de sa\'{i}das como desafio central da integra\c{c}\~{a}o LLM--KG. Prenosil et al.\ \cite{prenosil2025neurosymbolic} argumentam que abordagens neuro-simb\'{o}licas s\~{a}o essenciais para aplica\c{c}\~{o}es cl\'{i}nicas confi\'{a}veis --- princ\'{i}pio que a camada T2 instancia; Manda \cite{manda2025llms} destaca oportunidades e riscos de alucina\c{c}\~{a}o de LLMs em bio-ontologias.
 
 A Tabela~\ref{tab:comparativo} apresenta uma compara\c{c}\~{a}o entre as abordagens.
 
@@ -112,10 +104,10 @@ A Tabela~\ref{tab:comparativo} apresenta uma compara\c{c}\~{a}o entre as abordag
 \midrule
 Gera SPARQL & Sim & N\~{a}o & N\~{a}o & Sim \\
 Valida\c{c}\~{a}o de esquema & VoID & -- & -- & Introspec\c{c}\~{a}o \\
+Valida\c{c}\~{a}o sem\^{a}ntica (DL) & N\~{a}o & N\~{a}o & N\~{a}o & Sim (T2) \\
 Autocorre\c{c}\~{a}o & Sim & N\~{a}o & N\~{a}o & Sim \\
 Few-shot retrieval & Sim & Sim & Sim & Sim \\
 Modelo & Comercial+Open & Comercial & Comercial & Local (4B--9B) \\
-Dom\'{i}nio & Multi & Biom\'{e}dico & Ontologias & DOID+HPO \\
 Cross-graph joins & N\~{a}o & N\~{a}o & N\~{a}o & Sim \\
 \bottomrule
 \end{tabular}
@@ -128,12 +120,12 @@ Cross-graph joins & N\~{a}o & N\~{a}o & N\~{a}o & Sim \\
 \subsection{Arquitetura}
 \label{sec:arquitetura}
 
-A Figura~\ref{fig:arquitetura} apresenta a arquitetura do pipeline. O BioSPARQL-NL implementa seis est\'{a}gios para traduzir perguntas em linguagem natural para consultas SPARQL execut\'{a}veis:
+A Figura~\ref{fig:arquitetura} apresenta o funcionamento completo do sistema: os dez passos do fluxo de tradu\c{c}\~{a}o, as tr\^{e}s fontes de conhecimento carregadas no Fuseki e a extens\~{a}o sem\^{a}ntica T2. A camada sint\'{a}tica (T1) organiza esse fluxo em seis est\'{a}gios principais para traduzir perguntas em linguagem natural para consultas SPARQL execut\'{a}veis:
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.55\textwidth]{arquitetura.png}
-\caption{Arquitetura do pipeline BioSPARQL-NL.}
+\includegraphics[width=0.58\textwidth]{image.png}
+\caption{Funcionamento do sistema BioSPARQL-NL: o fluxo de tradu\c{c}\~{a}o (camada T1, com la\c{c}o de autocorre\c{c}\~{a}o), as fontes de conhecimento (DOID, HPO, HPOA) no Fuseki e a camada sem\^{a}ntica neurosimb\'{o}lica T2.}
 \label{fig:arquitetura}
 \end{figure}
 
@@ -142,12 +134,12 @@ Os est\'{a}gios s\~{a}o: (1) a pergunta do usu\'{a}rio \'{e} processada por \tex
 \subsection{Prepara\c{c}\~{a}o dos Dados}
 \label{sec:dados}
 
-O sistema opera sobre tr\^{e}s fontes de dados carregadas em um \textit{triplestore} Apache Jena Fuseki 6.0.0 \cite{jena2024fuseki} com backend TDB2:
+O sistema opera sobre tr\^{e}s fontes carregadas em um \textit{triplestore} Apache Jena Fuseki 6.0.0 \cite{jena2024fuseki} com backend TDB2:
 
 \begin{itemize}
-  \item \textbf{DOID} (\texttt{doid.owl}): Disease Ontology com mais de 12.000 classes de doen\c{c}as, carregada diretamente em formato OWL.
-  \item \textbf{HPO} (\texttt{hp.owl}): Human Phenotype Ontology com mais de 16.000 termos fenot\'{i}picos, tamb\'{e}m em formato OWL.
-  \item \textbf{HPOA} (\texttt{phenotype.hpoa}): anota\c{c}\~{o}es doen\c{c}a-fen\'{o}tipo distribu\'{i}das originalmente em formato TSV, convertidas para RDF/Turtle atrav\'{e}s de um script dedicado (\texttt{hpoa\_to\_rdf.py}).
+  \item \textbf{DOID} (\texttt{doid.owl}): Disease Ontology com mais de 12.000 classes de doen\c{c}as, carregada em formato OWL.
+  \item \textbf{HPO} (\texttt{hp.owl}): Human Phenotype Ontology com mais de 16.000 termos fenot\'{i}picos, em formato OWL.
+  \item \textbf{HPOA} (\texttt{phenotype.hpoa}): anota\c{c}\~{o}es doen\c{c}a--fen\'{o}tipo distribu\'{i}das em TSV, convertidas para RDF/Turtle por um script dedicado (\texttt{hpoa\_to\_rdf.py}).
 \end{itemize}
 
 Cada fonte \'{e} carregada em um \textit{named graph} separado no Fuseki, permitindo consultas espec\'{i}ficas por grafo ou consultas cruzadas (\textit{cross-graph}).
@@ -155,31 +147,24 @@ Cada fonte \'{e} carregada em um \textit{named graph} separado no Fuseki, permit
 \subsection{Refer\^{e}ncias Cruzadas}
 \label{sec:crossref}
 
-Um desafio t\'{e}cnico relevante \'{e} a incompatibilidade de prefixos entre as fontes: a DOID utiliza o prefixo \texttt{MIM:} para refer\^{e}ncias ao OMIM, enquanto as anota\c{c}\~{o}es HPOA utilizam \texttt{OMIM:}. Para realizar jun\c{c}\~{o}es (\textit{joins}) entre doen\c{c}as e seus fen\'{o}tipos associados, o pipeline emprega constru\c{c}\~{o}es \texttt{BIND}/\texttt{REPLACE} no SPARQL para normalizar os identificadores em tempo de consulta, evitando duplica\c{c}\~{a}o de dados.
+Um desafio t\'{e}cnico relevante \'{e} a incompatibilidade de prefixos entre as fontes: a DOID utiliza o prefixo \texttt{MIM:} para refer\^{e}ncias ao OMIM, enquanto as anota\c{c}\~{o}es HPOA utilizam \texttt{OMIM:}. Para realizar jun\c{c}\~{o}es entre doen\c{c}as e fen\'{o}tipos, a camada T1 emprega constru\c{c}\~{o}es \texttt{BIND}/\texttt{REPLACE} no SPARQL para normalizar os identificadores em tempo de consulta. Esse contorno manual \'{e} funcional, mas frágil; a camada T2 (Se\c{c}\~{a}o~\ref{sec:t2}) o substitui por equival\^{e}ncia formal \texttt{owl:sameAs}.
 
-\subsection{Extra\c{c}\~{a}o de Esquemas}
-\label{sec:schemas}
-
-A extra\c{c}\~{a}o de esquemas \'{e} realizada por consultas SPARQL de introspec\c{c}\~{a}o executadas diretamente no Fuseki. Para cada \textit{named graph}, s\~{a}o extra\'{i}dos: (a) todas as classes instanciadas via \texttt{rdf:type}; (b) todas as propriedades utilizadas com seus dom\'{i}nios e contradom\'{i}nios efetivos; (c) contagens de triplas por propriedade. A agrega\c{c}\~{a}o \texttt{GROUP\_CONCAT} \'{e} utilizada para compactar listas de dom\'{i}nios/contradom\'{i}nios. O resultado \'{e} armazenado em \texttt{schemas.json} e disponibilizado ao pipeline como contexto para o \textit{prompt}.
-
-\subsection{Pipeline NL$\rightarrow$SPARQL}
+\subsection{Extra\c{c}\~{a}o de Esquemas e Pipeline NL$\rightarrow$SPARQL}
 \label{sec:pipeline}
 
-O pipeline completo opera da seguinte forma: dada uma pergunta em linguagem natural, o m\'{o}dulo de \textbf{liga\c{c}\~{a}o de entidades} utiliza scispaCy \cite{neumann2019scispacy} com o modelo \texttt{en\_core\_sci\_sm} para identificar men\c{c}\~{o}es a doen\c{c}as e fen\'{o}tipos. Em seguida, o m\'{o}dulo de \textbf{recupera\c{c}\~{a}o} utiliza Sentence-BERT \cite{reimers2019sbert} para gerar embeddings da pergunta e buscar os $k=3$ exemplos mais similares no \'{i}ndice FAISS \cite{johnson2021faiss} constru\'{i}do sobre o \textit{gold standard} de 52 quest\~{o}es curadas (13 f\'{a}ceis, 18 m\'{e}dias, 21 dif\'{i}ceis), validadas por concord\^{a}ncia inter-anotador (Cohen's $\kappa$) \cite{cohen1960kappa}.
+A extra\c{c}\~{a}o de esquemas \'{e} feita por consultas SPARQL de introspec\c{c}\~{a}o executadas no Fuseki; para cada \textit{named graph} extraem-se classes instanciadas, propriedades com dom\'{i}nios/contradom\'{i}nios efetivos e contagens de triplas, com \texttt{GROUP\_CONCAT} compactando listas. O resultado \'{e} armazenado em \texttt{schemas.json} e usado como contexto.
 
-O \textit{prompt} montado inclui: (1) instru\c{c}\~{o}es de sistema sobre a estrutura dos grafos; (2) esquema relevante em formato compacto; (3) exemplos \textit{few-shot} recuperados; e (4) a pergunta do usu\'{a}rio. O LLM, servido localmente via LM Studio \cite{lmstudio2024}, gera a consulta SPARQL. Tr\^{e}s modelos foram avaliados: Gemma 3 4B \cite{gemma2025}, Nemotron Nano 4B \cite{nemotron2024} e Qwen 3.5 9B \cite{qwen2025}.
-
-O m\'{o}dulo de \textbf{valida\c{c}\~{a}o} verifica: (a) se a consulta \'{e} sintaticamente v\'{a}lida; (b) se todas as classes e propriedades referenciadas existem no esquema extra\'{i}do. Se a valida\c{c}\~{a}o falhar, a mensagem de erro \'{e} adicionada ao \textit{prompt} e uma nova tentativa \'{e} realizada, at\'{e} o m\'{a}ximo de 2 itera\c{c}\~{o}es.
+Dada uma pergunta, o m\'{o}dulo de \textbf{liga\c{c}\~{a}o de entidades} usa scispaCy \cite{neumann2019scispacy} (\texttt{en\_core\_sci\_sm}) para identificar men\c{c}\~{o}es a doen\c{c}as e fen\'{o}tipos; o m\'{o}dulo de \textbf{recupera\c{c}\~{a}o} usa Sentence-BERT \cite{reimers2019sbert} para buscar os $k=3$ exemplos mais similares no \'{i}ndice FAISS \cite{johnson2021faiss} sobre o \textit{gold standard} de 52 quest\~{o}es curadas (13 f\'{a}ceis, 18 m\'{e}dias, 21 dif\'{i}ceis), validadas por concord\^{a}ncia inter-anotador (Cohen's $\kappa$) \cite{cohen1960kappa}. O \textit{prompt} montado inclui instru\c{c}\~{o}es de sistema, esquema compacto, exemplos \textit{few-shot} e a pergunta. O m\'{o}dulo de \textbf{valida\c{c}\~{a}o} verifica corre\c{c}\~{a}o sint\'{a}tica e a exist\^{e}ncia de todas as classes/propriedades no esquema; se falhar, o erro \'{e} adicionado ao \textit{prompt} e nova tentativa \'{e} feita (m\'{a}ximo 2 itera\c{c}\~{o}es).
 
 \subsection{Interface XAI}
 \label{sec:interface}
 
-Para promover a Intelig\^{e}ncia Artificial Explic\'{a}vel (XAI), o sistema disponibiliza uma interface web constru\'{i}da com \textbf{React} no frontend e \textbf{FastAPI} no backend. A interface exibe: a consulta SPARQL gerada, as entidades reconhecidas pelo NER, o status de valida\c{c}\~{a}o (com detalhes de erros quando aplic\'{a}vel), a tabela de resultados retornados pelo Fuseki e uma decomposi\c{c}\~{a}o temporal (\textit{timing breakdown}) de cada est\'{a}gio do pipeline, permitindo ao usu\'{a}rio compreender e auditar todo o processo de tradu\c{c}\~{a}o.
+Para promover Intelig\^{e}ncia Artificial Explic\'{a}vel (XAI), o sistema disponibiliza uma interface web em \textbf{React} (frontend) e \textbf{FastAPI} (backend) que exibe: a consulta SPARQL gerada, as entidades reconhecidas pelo NER, o status de valida\c{c}\~{a}o (com detalhes de erros), a tabela de resultados do Fuseki e uma decomposi\c{c}\~{a}o temporal (\textit{timing breakdown}) por est\'{a}gio, permitindo ao usu\'{a}rio auditar todo o processo.
 
 \subsection{Exemplo Ilustrativo}
 \label{sec:exemplo}
 
-Para a pergunta \textit{``What phenotypes are associated with Marfan syndrome?''}, o pipeline reconhece a entidade \textit{Marfan syndrome}, recupera exemplos similares e gera a consulta:
+Para a pergunta \textit{``What phenotypes are associated with Marfan syndrome?''}, o pipeline reconhece a entidade \textit{Marfan syndrome}, recupera exemplos similares e gera:
 
 {\footnotesize
 \begin{verbatim}
@@ -191,22 +176,50 @@ SELECT DISTINCT ?phenoLabel WHERE {
 \end{verbatim}
 }
 
-\noindent A consulta passa pela valida\c{c}\~{a}o de esquema, \'{e} executada no Fuseki e retorna fen\'{o}tipos como \textit{Arachnodactyly}, \textit{Ectopia lentis}, \textit{Aortic root aneurysm}, \textit{Scoliosis}, \textit{Tall stature} e \textit{Pectus excavatum}, integrando trans\-pa\-ren\-te\-men\-te os tr\^{e}s grafos (HPOA + HPO + DOID) para o usu\'{a}rio final.
+\noindent A consulta passa pela valida\c{c}\~{a}o de esquema, \'{e} executada no Fuseki e retorna fen\'{o}tipos como \textit{Arachnodactyly}, \textit{Ectopia lentis}, \textit{Aortic root aneurysm}, \textit{Scoliosis} e \textit{Tall stature}, integrando os tr\^{e}s grafos (HPOA + HPO + DOID).
+
+\subsection{Extens\~{a}o T2: Valida\c{c}\~{a}o Sem\^{a}ntica Neurosimb\'{o}lica}
+\label{sec:t2}
+
+A camada T2 acrescenta racioc\'{i}nio formal \emph{ortogonal} \`{a} valida\c{c}\~{a}o sint\'{a}tica de T1, organizada em quatro componentes (Tabela~\ref{tab:t2comp}; tamb\'{e}m ilustrados no painel inferior direito da Figura~\ref{fig:arquitetura}). Os dois primeiros est\~{a}o implementados; os dois \'{u}ltimos est\~{a}o especificados como trabalho em curso.
+
+\textbf{Componente A --- Ontologia de Pontes.} Um artefato Turtle (\texttt{bridge.ttl}) declara \textbf{8.313} equival\^{e}ncias \texttt{owl:sameAs} --- \textbf{6.089} do tipo MIM$\leftrightarrow$OMIM e \textbf{2.224} do tipo ORPHA$\leftrightarrow$ORDO --- \emph{complementando} o contorno \texttt{BIND}/\texttt{REPLACE} de T1 com equival\^{e}ncia formal (a jun\c{c}\~{a}o final aos \textit{xrefs} literais ainda exige convers\~{a}o URI$\leftrightarrow$literal). Uma checagem de \textbf{conservatividade local} \textbf{exclui} 13 identificadores MIM compartilhados por m\'{u}ltiplas classes DOID (restrita a \texttt{owl:Class}, evitando contar n\'{o}s \texttt{owl:Axiom} de anota\c{c}\~{a}o), registrados em \texttt{bridge\_excluded.json}; a re-valida\c{c}\~{a}o confirma \textbf{0} viola\c{c}\~{o}es remanescentes.
+
+\textbf{Componente B --- Materializa\c{c}\~{a}o ELK.} Um \textit{pipeline} de racioc\'{i}nio \textit{offline} (\textit{merge} $\rightarrow$ \textit{reason} com o reasoner ELK $\rightarrow$ \textit{reduce} $\rightarrow$ \textit{convert}) computa a clausura inferencial sobre \texttt{doid.owl} + \texttt{hp.owl} + \texttt{bridge.ttl}, produzindo \textbf{1.274.754} triplas inferidas carregadas no Fuseki como o \textit{named graph} \texttt{urn:inferred}. Assim, hierarquias transitivas e equival\^{e}ncias passam a ser diretamente consult\'{a}veis, sem exigir do LLM padr\~{o}es como \texttt{subClassOf+} ou \texttt{BIND}/\texttt{REPLACE}. A ponte \'{e} versionada; o \texttt{inferred.ttl} \'{e} artefato \emph{derivado}, regenerado por \texttt{materialize\_elk.sh} (contagem e \textit{checksum} SHA-256 em \texttt{materialization\_metrics.json}).
+
+\textbf{Componentes C e D (em curso).} O \textit{Checker} DL (HermiT) verificar\'{a} consist\^{e}ncia de \textit{aboxes} contra um m\'{o}dulo \textit{tbox} extra\'{i}do; o \textit{Verbalizer} traduzir\'{a} \textit{OWL explanations} em texto natural para realimentar o LLM, fechando um la\c{c}o de refinamento sem\^{a}ntico an\'{a}logo ao la\c{c}o sint\'{a}tico de T1.
+
+\begin{table}[H]
+\centering
+\caption{Componentes da camada de valida\c{c}\~{a}o sem\^{a}ntica neurosimb\'{o}lica (T2).}
+\label{tab:t2comp}
+\small
+\begin{tabular}{llcl}
+\toprule
+\textbf{Comp.} & \textbf{Fun\c{c}\~{a}o} & \textbf{Status} & \textbf{Artefato / m\'{e}trica} \\
+\midrule
+A & Pontes \texttt{owl:sameAs} (MIM/OMIM, ORPHA) & Implementado & \texttt{bridge.ttl} (8.313) \\
+B & Materializa\c{c}\~{a}o de clausura ELK & Implementado & \texttt{inferred.ttl} (1,27M) \\
+C & Checagem de consist\^{e}ncia DL (HermiT) & Em curso & --- \\
+D & Verbaliza\c{c}\~{a}o de explica\c{c}\~{o}es no la\c{c}o & Em curso & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %% ============================================================
 \section{An\'{a}lise de Resultados e Conclus\~{a}o}
 \label{sec:resultados}
 
-Para avaliar o pipeline, foi definido um protocolo experimental com dois cen\'{a}rios (com e sem valida\c{c}\~{a}o por esquema) aplicados a tr\^{e}s modelos de linguagem distintos. A m\'{e}trica de \textbf{corre\c{c}\~{a}o} \'{e} definida como a propor\c{c}\~{a}o de quest\~{o}es cuja consulta gerada retornou ao menos o n\'{u}mero m\'{i}nimo de resultados esperado (\texttt{expected\_min\_results}), conforme especificado no \textit{gold standard}. A vers\~{a}o do DOID utilizada foi de abril/2026 (12.078 classes) e a do HPO de abril/2026 (908K triplas).
+A m\'{e}trica de \textbf{corre\c{c}\~{a}o} \'{e} a propor\c{c}\~{a}o de quest\~{o}es cuja consulta gerada retornou ao menos o n\'{u}mero m\'{i}nimo de resultados esperado (\texttt{expected\_min\_results}) do \textit{gold standard}. As vers\~{o}es de DOID e HPO da avalia\c{c}\~{a}o s\~{a}o \textit{snapshots} de maio/2026; os artefatos da camada T2 (bridge e materializa\c{c}\~{a}o) foram regenerados sobre \textit{snapshots} de junho/2026, com \textit{checksums} SHA-256 versionados em \texttt{CHECKSUMS.t2}. A avalia\c{c}\~{a}o foi conduzida em duas rodadas: uma \textbf{rodada controlada} de 30 quest\~{o}es (10/10/10) com tr\^{e}s LLMs locais --- base do achado ``arquitetura $>$ tamanho'' e do estudo de abla\c{c}\~{a}o; e uma \textbf{rodada ampliada} de 52 quest\~{o}es com sete modelos, incluindo o Claude Sonnet como \textit{upper bound} comercial.
 
-\subsection{Avalia\c{c}\~{a}o Multi-Modelo}
+\subsection{Rodada Controlada (30 Quest\~{o}es)}
 \label{sec:resultados_quant}
 
-A avalia\c{c}\~{a}o foi realizada sobre o \textit{gold standard} de 30 quest\~{o}es (10 f\'{a}ceis, 10 m\'{e}dias, 10 dif\'{i}ceis), em dois cen\'{a}rios (com e sem valida\c{c}\~{a}o por esquema), utilizando tr\^{e}s modelos de linguagem dispon\'{i}veis localmente via LM Studio: \textbf{Gemma 3 4B} (Google, 4B), \textbf{Nemotron 3 Nano 4B} (NVIDIA, 4B) e \textbf{Qwen 3.5 9B} (Alibaba, 9B). A Tabela~\ref{tab:multimodelo} apresenta a compara\c{c}\~{a}o.
+A Tabela~\ref{tab:multimodelo} compara os tr\^{e}s modelos locais via LM Studio. A Tabela~\ref{tab:comvsem} isola o impacto da valida\c{c}\~{a}o por esquema.
 
 \begin{table}[H]
 \centering
-\caption{Compara\c{c}\~{a}o entre modelos (cen\'{a}rio com valida\c{c}\~{a}o por esquema).}
+\caption{Compara\c{c}\~{a}o entre modelos locais --- 30 quest\~{o}es, cen\'{a}rio com valida\c{c}\~{a}o.}
 \label{tab:multimodelo}
 \small
 \begin{tabular}{lcccccc}
@@ -220,11 +233,9 @@ Qwen 3.5       & 9B & 83,3\% & 66,7\% & 50,0\% & 63,4s & 2,23 \\
 \end{tabular}
 \end{table}
 
-A Tabela~\ref{tab:comvsem} compara o impacto da valida\c{c}\~{a}o por esquema na corre\c{c}\~{a}o de cada modelo.
-
 \begin{table}[H]
 \centering
-\caption{Impacto da valida\c{c}\~{a}o por esquema na taxa de corre\c{c}\~{a}o.}
+\caption{Impacto da valida\c{c}\~{a}o por esquema na taxa de corre\c{c}\~{a}o (30 quest\~{o}es).}
 \label{tab:comvsem}
 \small
 \begin{tabular}{lcccc}
@@ -238,51 +249,16 @@ Qwen 3.5 9B  & 0,0\%  & 50,0\% & +50,0pp & 2,23 \\
 \end{tabular}
 \end{table}
 
-O Qwen 3.5 apresenta o caso mais dr\'{a}stico: sem valida\c{c}\~{a}o, nenhuma de suas consultas retorna resultados corretos (0\% de corre\c{c}\~{a}o), mas com o la\c{c}o de autocorre\c{c}\~{a}o ativado (2,23 tentativas m\'{e}dias), atinge 50\%. Isso demonstra que a valida\c{c}\~{a}o por esquema \'{e} essencial para modelos que geram consultas inicialmente incorretas. Para o Nemotron, a valida\c{c}\~{a}o tem efeito ligeiramente negativo ($-$6,7pp), possivelmente por rejeitar consultas v\'{a}lidas que usam padr\~{o}es n\~{a}o capturados pelo esquema extra\'{i}do.
+O Nemotron Nano (4B) alcan\c{c}ou 80\% de corre\c{c}\~{a}o, superando tanto o Gemma 3 (4B, 46,7\%) quanto o Qwen 3.5 (9B, 50,0\%): a arquitetura e o treinamento s\~{a}o mais determinantes que o n\'{u}mero de par\^{a}metros. O Qwen 3.5 apresenta o caso mais dr\'{a}stico de depend\^{e}ncia da valida\c{c}\~{a}o: sem o la\c{c}o de autocorre\c{c}\~{a}o, 0\% de corre\c{c}\~{a}o; com ele (2,23 tentativas m\'{e}dias), 50,0\%. Pelo \textit{trade-off} tempo/qualidade (Tabela~\ref{tab:multimodelo}), o Nemotron oferece o melhor equil\'{i}brio para uso interativo.
 
-A Tabela~\ref{tab:dificuldade} detalha a taxa de corre\c{c}\~{a}o por n\'{i}vel de dificuldade para cada modelo.
-
-\begin{table}[H]
-\centering
-\caption{Taxa de corre\c{c}\~{a}o por dificuldade e modelo (com valida\c{c}\~{a}o).}
-\label{tab:dificuldade}
-\begin{tabular}{lccc}
-\toprule
-\textbf{Modelo} & \textbf{F\'{a}cil (10)} & \textbf{M\'{e}dio (10)} & \textbf{Dif\'{i}cil (10)} \\
-\midrule
-Gemma 3 4B      & 60\% & 40\% & 40\% \\
-Nemotron Nano   & 80\% & 80\% & 80\% \\
-Qwen 3.5 9B    & 50\% & 30\% & 70\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-%% Tabela detalhada por questao omitida por limitacao de espaco.
-%% Resultados completos disponiveis em output/eval_*.json.
-
-\subsection{Discuss\~{a}o}
-\label{sec:discussao}
-
-Os resultados revelam que a arquitetura e o treinamento do modelo s\~{a}o mais determinantes que o n\'{u}mero de par\^{a}metros. O Nemotron Nano (4B) alcan\c{c}ou 80\% de corre\c{c}\~{a}o, superando tanto o Gemma 3 (4B, 46,7\%) quanto o Qwen 3.5 (9B, 50\%). Surpreendentemente, o modelo maior (Qwen 3.5 9B) n\~{a}o superou significativamente o Gemma 3 4B em corre\c{c}\~{a}o geral, embora tenha apresentado desempenho superior em quest\~{o}es dif\'{i}ceis (70\% vs 40\%).
-
-O Nemotron demonstrou vantagem em consultas \textit{cross-graph}, gerando corretamente jun\c{c}\~{o}es entre grafos com normaliza\c{c}\~{a}o MIM:/OMIM:. O Qwen 3.5 destacou-se em padr\~{o}es OPTIONAL + FILTER NOT BOUND e consultas hier\'{a}rquicas complexas. O Gemma 3 apresentou a menor corre\c{c}\~{a}o mas tamb\'{e}m o menor tempo de resposta (4,3s).
-
-Todos os tr\^{e}s modelos falharam nas quest\~{o}es Q09 (xrefs com filtro OMIM espec\'{i}fico), Q14 (xref + fen\'{o}tipos em 3 grafos), Q16 (xrefs OMIM + ORPHA simult\^{a}neos) e Q30 (xrefs Orphanet como URLs). Esses padr\~{o}es envolvem conven\c{c}\~{o}es idiossincr\'{a}ticas do DOID que LLMs gen\'{e}ricos n\~{a}o possuem.
-
-O Qwen 3.5 apresentou a maior taxa de retentativas (2,23 m\'{e}dia): sem valida\c{c}\~{a}o, 0\% de corre\c{c}\~{a}o; com autocorre\c{c}\~{a}o, 50\% --- demonstrando o valor pr\'{a}tico do mecanismo de retry via valida\c{c}\~{a}o de esquema.
-
-O \textit{trade-off} tempo/qualidade \'{e} not\'{a}vel: Gemma 3 (4,3s) \'{e} 5x mais r\'{a}pido que Nemotron (20,6s) e 15x mais r\'{a}pido que Qwen 3.5 (63,4s). Para aplica\c{c}\~{o}es interativas, recomenda-se o Nemotron como melhor equil\'{i}brio entre qualidade e velocidade.
-
-Comparando com trabalhos relacionados, o SPARQL-LLM \cite{emonet2024sparqlllm} tamb\'{e}m emprega RAG com valida\c{c}\~{a}o e autocorre\c{c}\~{a}o, mas foca em federa\c{c}\~{a}o multi-endpoint sobre KGs do SIB e n\~{a}o reporta taxas de corre\c{c}\~{a}o diretamente compar\'{a}veis. O KG-RAG \cite{soman2024kgrag} n\~{a}o gera SPARQL execut\'{a}vel, impossibilitando compara\c{c}\~{a}o direta. O BioSPARQL-NL se diferencia por ser o primeiro sistema espec\'{i}fico para jun\c{c}\~{o}es \textit{cross-graph} entre DOID, HPO e HPOA, operando inteiramente com modelos locais compactos (4B--9B) e gerando consultas SPARQL execut\'{a}veis e audit\'{a}veis, alinhado com princ\'{i}pios de IA explic\'{a}vel \cite{prenosil2025neurosymbolic}.
-
-\subsection{Compara\c{c}\~{a}o Multi-Modelo (52 Quest\~{o}es)}
+\subsection{Rodada Ampliada (52 Quest\~{o}es, Sete Modelos)}
 \label{sec:zeroshot}
 
-Avaliamos sete modelos sobre as 52 quest\~{o}es (Tabela~\ref{tab:zeroshot}), do GPT-2 estilo ao Claude Sonnet como \textit{upper bound} comercial.
+A Tabela~\ref{tab:zeroshot} compara sete modelos sobre as 52 quest\~{o}es, do estilo GPT-2 ao Claude Sonnet (\textit{upper bound} comercial).
 
 \begin{table}[H]
 \centering
-\caption{Compara\c{c}\~{a}o de sete modelos sobre 52 quest\~{o}es (cen\'{a}rio com valida\c{c}\~{a}o).}
+\caption{Compara\c{c}\~{a}o de sete modelos --- 52 quest\~{o}es, cen\'{a}rio com valida\c{c}\~{a}o.}
 \label{tab:zeroshot}
 \scriptsize
 \begin{tabular}{lccccc}
@@ -301,9 +277,7 @@ Qwen3-VL-8B            & 78,8\% & 77\% & 83\% & 76\% & 98,1\% \\
 \end{tabular}
 \end{table}
 
-Modelos sem \textit{instruction-following} atingem 0\%; o Qwen3-VL-8B (78,8\%) aproxima-se do Claude Sonnet em 3,9pp; o Llama3-Med42-8B (67,3\%) supera o Gemma 3 4B em 21,1pp pelo ajuste biom\'{e}dico.
-
-A Tabela~\ref{tab:validacao52} confirma o papel da valida\c{c}\~{a}o por esquema no cen\'{a}rio mais amplo de 52 quest\~{o}es: removendo o la\c{c}o de autocorre\c{c}\~{a}o, o Gemma 3 4B cai 21,2pp e o Claude Sonnet cai 36,5pp, evidenciando que o mecanismo \'{e} cr\'{i}tico inclusive para modelos comerciais de \textit{upper bound}.
+Modelos sem \textit{instruction-following} atingem 0\%; o Qwen3-VL-8B (78,8\%) aproxima-se do Claude Sonnet a apenas 3,9pp; o Llama3-Med42-8B (67,3\%) supera o Gemma 3 4B em 21,1pp gra\c{c}as ao ajuste biom\'{e}dico. A Tabela~\ref{tab:validacao52} confirma o papel da valida\c{c}\~{a}o no cen\'{a}rio ampliado: sem o la\c{c}o de autocorre\c{c}\~{a}o, o Gemma 3 4B cai 21,2pp e o Claude Sonnet cai 36,5pp --- o mecanismo \'{e} cr\'{i}tico inclusive para modelos comerciais.
 
 \begin{table}[H]
 \centering
@@ -320,19 +294,14 @@ Claude Sonnet   & 82,7\% & 46,2\% & $-$36,5pp \\
 \end{tabular}
 \end{table}
 
-\subsubsection*{Privacidade vs Precis\~{a}o}
+\textbf{Engenharia do modelo local.} Um esfor\c{c}o de corre\c{c}\~{a}o sobre o Gemma 3 4B --- \textit{prompt engineering}, filtragem de NER e p\'{o}s-processamento --- elevou sua corre\c{c}\~{a}o de 46,2\% (\textit{baseline}, 24/52) para 57,7\% (30/52; +11,5pp, l\'{i}quido de 11 quest\~{o}es recuperadas e 5 regredidas) e reduziu o tempo m\'{e}dio de 18,9s para 12,4s, evidenciando que ganhos substanciais s\~{a}o poss\'{i}veis sem trocar de modelo.
 
-A diferen\c{c}a de 36,5pp entre Gemma 3 4B local (46,2\%) e Claude Sonnet em nuvem (82,7\%) define um \textit{trade-off} cr\'{i}tico para o dom\'{i}nio biom\'{e}dico. Em cen\'{a}rios com dados sens\'{i}veis de pacientes, em que requisitos de LGPD e equivalentes impedem o envio para servi\c{c}os externos, o modelo local oferece priva\-cidade integral ao custo de menor precis\~{a}o. A converg\^{e}ncia com modelos locais de pr\'{o}xima gera\c{c}\~{a}o (Qwen3-VL-8B a 78,8\%, gap de apenas 3,9pp) sugere que esse \textit{trade-off} vem se reduzindo rapidamente, tornando vi\'{a}vel privacidade e precis\~{a}o em hardware acess\'{i}vel ($\geq$8GB de VRAM).
-
-\subsection{Generaliza\c{c}\~{a}o: QALD-9+}
-\label{sec:qald}
-
-Para avaliar a transferibilidade do pipeline a outros dom\'{i}nios, executamos o Gemma 3 4B sobre 30 quest\~{o}es do benchmark p\'{u}blico QALD-9+ \cite{qaldnineplus} (DBpedia), sem adapta\c{c}\~{a}o de dom\'{i}nio. O sistema gerou SPARQL sintaticamente v\'{a}lido e execut\'{a}vel em 80\% das quest\~{o}es (24/30), mas atingiu F1 m\'{e}dio de apenas 0,106 e \textit{exact match} de 3,3\% (1/30). Isso indica que a arquitetura \textbf{transfere sintaticamente} mas n\~{a}o \textbf{sem\^{a}nticamente}: para acertar respostas \'{e} necess\'{a}rio fornecer \textit{few-shot} e esquema espec\'{i}ficos do dom\'{i}nio alvo.
+\textbf{Privacidade vs.\ precis\~{a}o.} A diferen\c{c}a de 36,5pp entre Gemma 3 4B local (46,2\%) e Claude Sonnet em nuvem (82,7\%) define um \textit{trade-off} cr\'{i}tico: com dados sens\'{i}veis (LGPD), o modelo local d\'{a} privacidade integral ao custo de precis\~{a}o. O \textit{gap} de apenas 3,9pp do Qwen3-VL-8B (78,8\%) sugere que esse \textit{trade-off} se reduz rapidamente em hardware acess\'{i}vel ($\geq$8GB de VRAM).
 
 \subsection{Estudo de Abla\c{c}\~{a}o}
 \label{sec:ablacao}
 
-A Tabela~\ref{tab:ablacao} apresenta o estudo de abla\c{c}\~{a}o sobre o Gemma 3 4B (30 quest\~{o}es): \textit{few-shot} e esquema contribuem +3,3pp cada; NER reduz a corre\c{c}\~{a}o em 13,3pp (liga\c{c}\~{a}o de entidades introduz ru\'{i}do neste modelo); e zero-shot (66,7\%) supera o pipeline completo (50,0\%), indicando efeito aditivo negativo dos componentes para LLMs compactos.
+A Tabela~\ref{tab:ablacao} (Gemma 3 4B, 30 quest\~{o}es) mostra que \textit{few-shot} e esquema contribuem +3,3pp cada; o NER \emph{reduz} a corre\c{c}\~{a}o em 13,3pp (a liga\c{c}\~{a}o de entidades introduz ru\'{i}do neste modelo); e a configura\c{c}\~{a}o \textit{zero-shot} (66,7\%) supera o pipeline completo (50,0\%), indicando efeito aditivo negativo dos componentes para LLMs compactos --- um resultado contraintuitivo que motiva a sele\c{c}\~{a}o seletiva de componentes por modelo.
 
 \begin{table}[H]
 \centering
@@ -353,20 +322,38 @@ Zero-shot             & 86,7\% & 66,7\% & +16,7pp    \\
 \end{tabular}
 \end{table}
 
+\subsection{Generaliza\c{c}\~{a}o: QALD-9+}
+\label{sec:qald}
+
+Para avaliar a transferibilidade, executamos o Gemma 3 4B sobre 30 quest\~{o}es do benchmark p\'{u}blico QALD-9+ \cite{qaldnineplus} (DBpedia), sem adapta\c{c}\~{a}o de dom\'{i}nio. O sistema gerou SPARQL sintaticamente v\'{a}lido e execut\'{a}vel em 80\% das quest\~{o}es (24/30), mas atingiu F1 m\'{e}dio de apenas 0,106 e \textit{exact match} de 3,3\% (1/30). A arquitetura \textbf{transfere sintaticamente} mas n\~{a}o \textbf{semanticamente}: acertar respostas exige \textit{few-shot} e esquema espec\'{i}ficos do dom\'{i}nio alvo.
+
+\subsection{Resultados Preliminares da Camada T2}
+\label{sec:t2resultados}
+
+A auditoria das \textbf{9 falhas irredut\'{i}veis} --- que falham mesmo sob o Claude Sonnet --- classificou cada uma quanto ao componente T2 candidato (1 por A, 2 por B, 3 por A+B, 3 \emph{fora de escopo}), projetando 6 das 9 como endere\c{c}\'{a}veis. Submetemos a proje\c{c}\~{a}o a verifica\c{c}\~{a}o controlada: cada consulta foi executada nos grafos crus e na clausura \texttt{urn:inferred} (prefixo \texttt{hpoa} normalizado em ambos).
+
+O resultado medido contraria a proje\c{c}\~{a}o: a materializa\c{c}\~{a}o, isoladamente, recupera \textbf{0 das 6}. Tr\^{e}s causas: (i)~Q48--Q50 j\'{a} retornam sobre os grafos crus ao corrigir o prefixo \texttt{hpoa} --- a ``irredutibilidade'' era artefato de \textit{namespace}; (ii)~Q41/Q51 tinham consulta-fonte truncada e Q52 excede o tempo limite (n\~{a}o avali\'{a}veis); (iii)~a clausura \texttt{rdfs:subClassOf+} \'{e} computada dinamicamente pelo Fuseki, logo a materializa\c{c}\~{a}o d\'{a} \emph{desempenho}, n\~{a}o \emph{corre\c{c}\~{a}o}. Com C (consist\^{e}ncia DL via HermiT sobre m\'{o}dulo STAR --- 13s, ante intrat\'{a}vel na ontologia completa) e D integrados, um \textbf{A/B ao vivo} (Claude Sonnet via CLI; s\'{o} o flag T2 difere) quantificou a integra\c{c}\~{a}o: injetar \texttt{urn:inferred} no \textit{prompt} \textbf{degradou} o \textit{upper bound} (48/52$\rightarrow$40/52; $-$15,4pp, 9 regress\~{o}es por desviar jun\c{c}\~{o}es de \texttt{urn:hpoa}); a vers\~{a}o corrigida (T2 s\'{o} como \textit{retry} em zero-resultado) restaurou a paridade (48/52; $+$0,0pp, oscila\c{c}\~{a}o $\pm$1 por n\~{a}o-determinismo). \textbf{A camada n\~{a}o melhora a corre\c{c}\~{a}o no \textit{upper bound}}; sua contribui\c{c}\~{a}o \'{e} a infraestrutura formal (equival\^{e}ncias consult\'{a}veis, consist\^{e}ncia DL), n\~{a}o recupera\c{c}\~{a}o por racioc\'{i}nio.
+
 \subsection{Limita\c{c}\~{o}es}
 \label{sec:limitacoes}
 
-\textbf{Hardware}: apenas modelos $\leq$4B operam na GPU de 8GB sem degrada\c{c}\~{a}o; o Qwen 3.5 9B foi 15$\times$ mais lento (63,4s vs 4,3s) e avaliado s\'{o} nas 30 prim\'{a}rias. \textbf{Conven\c{c}\~{o}es idiossincr\'{a}ticas}: a incompatibilidade MIM:/OMIM: entre DOID e HPOA contribui para parte das 9 falhas irredut\'{i}veis observadas mesmo com Claude Sonnet. \textbf{Falhas silenciosas}: 86\% das falhas locais s\~{a}o consultas sint\'{a}ticas v\'{a}lidas com zero resultados, sem sinal de erro ao usu\'{a}rio. \textbf{Variabilidade estoc\'{a}stica}: o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas (\texttt{temperature=0.1}). A generaliza\c{c}\~{a}o limitada para outros dom\'{i}nios j\'{a} foi quantificada na Se\c{c}\~{a}o~\ref{sec:qald}.
+\textbf{Hardware}: apenas modelos $\leq$4B operam na GPU de 8GB sem degrada\c{c}\~{a}o; o Qwen 3.5 9B foi 15$\times$ mais lento e avaliado apenas nas 30 quest\~{o}es prim\'{a}rias. Na rodada de 52 quest\~{o}es, a execu\c{c}\~{a}o do Nemotron Nano degradou para 36,5\% (validade sint\'{a}tica caindo a 53,8\%) devido a \textit{thermal throttling} ao longo da corrida mais longa --- um artefato de hardware, n\~{a}o uma regress\~{a}o do modelo; a compara\c{c}\~{a}o controlada de 30 quest\~{o}es permanece a base v\'{a}lida do achado ``arquitetura $>$ tamanho''. \textbf{Conven\c{c}\~{o}es idiossincr\'{a}ticas}: a incompatibilidade MIM:/OMIM: contribui para parte das 9 falhas irredut\'{i}veis. \textbf{Falhas silenciosas}: 86\% das falhas locais s\~{a}o consultas sintaticamente v\'{a}lidas com zero resultados, sem sinal de erro ao usu\'{a}rio. \textbf{Variabilidade estoc\'{a}stica}: o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas (\texttt{temperature=0.1}). \textbf{T2}: o ganho mensur\'{a}vel restringe-se a desempenho e \`{a} resolu\c{c}\~{a}o de \texttt{owl:sameAs} (Se\c{c}\~{a}o~\ref{sec:t2resultados}); a quantifica\c{c}\~{a}o \textit{end-to-end} com C e D \'{e} trabalho futuro. Subproduto: a an\'{a}lise revelou um segundo \textit{mismatch} (DOID \texttt{ORDO:} vs.\ HPOA \texttt{ORPHA:}); canonicalizar os literais HPOA na carga elimina o \texttt{BIND}/\texttt{REPLACE} (validado: \textit{join} direto reproduz os 71 fen\'{o}tipos de Marfan).
 
 \subsection{Conclus\~{a}o}
 \label{sec:conclusao}
 
-Este trabalho apresentou o BioSPARQL-NL, o primeiro pipeline NL$\rightarrow$SPARQL para DOID, HPO e HPOA. A avalia\c{c}\~{a}o com sete modelos produziu cinco achados: (a)~\textbf{valida\c{c}\~{a}o \'{e} essencial} --- sem ela, Gemma 3 4B cai 46,2\%$\rightarrow$25,0\% e Claude Sonnet 82,7\%$\rightarrow$46,2\%; (b)~\textbf{arquitetura supera tamanho} --- Nemotron Nano 4B (80,0\%) > Qwen 3.5 9B (50,0\%) nas 30q prim\'{a}rias; (c)~\textbf{gap local--comercial reduzido} --- Qwen3-VL-8B (78,8\%) a 3,9pp do Claude Sonnet (82,7\%), e biom\'{e}dicos instruct (Llama3-Med42: 67,3\%) superam gerais de igual porte, enquanto GPT-2 style sem \textit{instruction-following} atingem 0\%; (d)~\textbf{erros irredut\'{i}veis} --- 9/52 quest\~{o}es (17,3\%) falham mesmo com Claude Sonnet; (e)~\textbf{transferibilidade parcial} --- QALD-9+ executa em 80\% mas F1=0,106 sem adapta\c{c}\~{a}o de dom\'{i}nio. Trabalhos futuros: \textit{fine-tuning} biom\'{e}dico, valida\c{c}\~{a}o sem\^{a}ntica p\'{o}s-execu\c{c}\~{a}o, avalia\c{c}\~{a}o com usu\'{a}rios reais e expans\~{a}o para 100+ quest\~{o}es.
+Este trabalho apresentou o BioSPARQL-NL, primeiro pipeline NL$\rightarrow$SPARQL para DOID, HPO e HPOA, com valida\c{c}\~{a}o sint\'{a}tica (T1) e camada sem\^{a}ntica neurosimb\'{o}lica (T2). Achados: (a)~\textbf{valida\c{c}\~{a}o \'{e} essencial} (sem ela, Gemma 3 4B 46,2\%$\rightarrow$25,0\%; Claude 82,7\%$\rightarrow$46,2\%); (b)~\textbf{arquitetura supera tamanho} (Nemotron 4B 80,0\% $>$ Qwen 9B 50,0\%); (c)~\textbf{\textit{gap} local--comercial} de apenas 3,9pp (Qwen3-VL-8B 78,8\%); (d)~9/52 falhas (17,3\%) persistem sob o Claude, e a verifica\c{c}\~{a}o controlada mostrou que a materializa\c{c}\~{a}o T2 isolada recupera \textbf{0} (parte era artefato de prefixo; a clausura j\'{a} \'{e} din\^{a}mica no \textit{triplestore}); (e)~\textbf{transferibilidade parcial} (QALD-9+ 80\% execut\'{a}vel, F1=0,106). Trabalhos futuros: componentes C (HermiT) e D (\textit{verbalizer}), re-avalia\c{c}\~{a}o \textit{end-to-end} com T2, \textit{fine-tuning} biom\'{e}dico e avalia\c{c}\~{a}o com usu\'{a}rios.
 
 %% ============================================================
 
 {\scriptsize
-\renewcommand{\baselinestretch}{0.95}\selectfont
+\renewcommand{\baselinestretch}{0.9}\selectfont
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+}
 \bibliographystyle{sbc}
 \bibliography{biosparql-nl}
 }

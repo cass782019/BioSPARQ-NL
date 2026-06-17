@@ -105,9 +105,11 @@ def validate_conservativity(bridge_path: Path, doid_path: Path) -> tuple[bool, i
         pairs_checked += 1
         mim_id = str(s).replace(str(MIM), "")
         omim_id = str(o).replace(str(OMIM), "")
-        # Buscar em DOID por classe que tem hasDbXref "MIM:X"
-        # Conflito = nenhuma classe encontrada (xref orfa) OU multiplas classes incompativeis
-        classes = list(doid.subjects(OBOINOWL.hasDbXref, _l(f"MIM:{mim_id}")))
+        # Buscar em DOID por CLASSE que tem hasDbXref "MIM:X". Filtrar owl:Class:
+        # nos owl:Axiom (anotacoes reificadas) tambem carregam hasDbXref e
+        # inflariam a contagem, gerando exclusao falsa (bug pego em revisao).
+        classes = [c for c in doid.subjects(OBOINOWL.hasDbXref, _l(f"MIM:{mim_id}"))
+                   if (c, RDF.type, OWL.Class) in doid]
         if len(classes) > 1:
             # Heuristica: 2+ classes DOID compartilham o mesmo MIM xref ->
             # owl:sameAs pode colapsar duas doencas diferentes em uma. Excluir.

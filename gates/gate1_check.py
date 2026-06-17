@@ -29,7 +29,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
-    ?disease hpoa:source_id "OMIM:154700" ;
+    ?disease hpoa:source_id "MIM:154700" ;
              hpoa:has_phenotype ?pheno .
   }
   GRAPH <urn:hpo> {
@@ -88,7 +88,7 @@ SELECT ?doid_label ?disease_name WHERE {
     FILTER(?xref = "MIM:154700" || ?xref = "OMIM:154700")
   }
   GRAPH <urn:hpoa> {
-    ?disease hpoa:source_id "OMIM:154700" ;
+    ?disease hpoa:source_id "MIM:154700" ;
              rdfs:label ?disease_name .
   }
 } LIMIT 5

@@ -10,7 +10,7 @@
 
 bsp:Bridge a owl:Ontology ;
     rdfs:label "BioSPARQL-NL Bridging Ontology"@en ;
-    dcterms:created "2026-05-27"^^xsd:date ;
+    dcterms:created "2026-06-17"^^xsd:date ;
     rdfs:comment "Resolves identifier mismatches between DOID xrefs and HPOA source IDs (MIM/OMIM, ORPHA/ORDO/Orphanet)."@en ;
     owl:imports <http://purl.obolibrary.org/obo/doid.owl>,
         <http://purl.obolibrary.org/obo/hp.owl> ;
@@ -302,8 +302,6 @@ mim:115197 owl:sameAs omim:115197 .
 
 mim:115200 owl:sameAs omim:115200 .
 
-mim:115210 owl:sameAs omim:115210 .
-
 mim:115300 owl:sameAs omim:115300 .
 
 mim:115310 owl:sameAs omim:115310 .
@@ -506,6 +504,8 @@ mim:125400 owl:sameAs omim:125400 .
 
 mim:125420 owl:sameAs omim:125420 .
 
+mim:125440 owl:sameAs omim:125440 .
+
 mim:125490 owl:sameAs omim:125490 .
 
 mim:125500 owl:sameAs omim:125500 .
@@ -703,8 +703,6 @@ mim:137215 owl:sameAs omim:137215 .
 mim:137245 owl:sameAs omim:137245 .
 
 mim:137280 owl:sameAs omim:137280 .
-
-mim:137400 owl:sameAs omim:137400 .
 
 mim:137440 owl:sameAs omim:137440 .
 
@@ -2624,8 +2622,6 @@ mim:246650 owl:sameAs omim:246650 .
 
 mim:246700 owl:sameAs omim:246700 .
 
-mim:246900 owl:sameAs omim:246900 .
-
 mim:247100 owl:sameAs omim:247100 .
 
 mim:247200 owl:sameAs omim:247200 .
@@ -2893,8 +2889,6 @@ mim:257550 owl:sameAs omim:257550 .
 mim:257850 owl:sameAs omim:257850 .
 
 mim:257920 owl:sameAs omim:257920 .
-
-mim:258040 owl:sameAs omim:258040 .
 
 mim:258100 owl:sameAs omim:258100 .
 
@@ -3289,8 +3283,6 @@ mim:276710 owl:sameAs omim:276710 .
 mim:276820 owl:sameAs omim:276820 .
 
 mim:276880 owl:sameAs omim:276880 .
-
-mim:276900 owl:sameAs omim:276900 .
 
 mim:276901 owl:sameAs omim:276901 .
 
@@ -3946,8 +3938,6 @@ mim:301900 owl:sameAs omim:301900 .
 
 mim:301940 owl:sameAs omim:301940 .
 
-mim:302045 owl:sameAs omim:302045 .
-
 mim:302060 owl:sameAs omim:302060 .
 
 mim:302200 owl:sameAs omim:302200 .
@@ -4051,8 +4041,6 @@ mim:308050 owl:sameAs omim:308050 .
 mim:308100 owl:sameAs omim:308100 .
 
 mim:308205 owl:sameAs omim:308205 .
-
-mim:308230 owl:sameAs omim:308230 .
 
 mim:308240 owl:sameAs omim:308240 .
 
@@ -6346,8 +6334,6 @@ mim:610250 owl:sameAs omim:610250 .
 
 mim:610253 owl:sameAs omim:610253 .
 
-mim:610256 owl:sameAs omim:610256 .
-
 mim:610260 owl:sameAs omim:610260 .
 
 mim:610261 owl:sameAs omim:610261 .
@@ -6369,8 +6355,6 @@ mim:610321 owl:sameAs omim:610321 .
 mim:610329 owl:sameAs omim:610329 .
 
 mim:610333 owl:sameAs omim:610333 .
-
-mim:610353 owl:sameAs omim:610353 .
 
 mim:610356 owl:sameAs omim:610356 .
 
@@ -7512,8 +7496,6 @@ mim:613451 owl:sameAs omim:613451 .
 
 mim:613453 owl:sameAs omim:613453 .
 
-mim:613454 owl:sameAs omim:613454 .
-
 mim:613456 owl:sameAs omim:613456 .
 
 mim:613457 owl:sameAs omim:613457 .
@@ -8080,6 +8062,8 @@ mim:614225 owl:sameAs omim:614225 .
 
 mim:614226 owl:sameAs omim:614226 .
 
+mim:614227 owl:sameAs omim:614227 .
+
 mim:614228 owl:sameAs omim:614228 .
 
 mim:614229 owl:sameAs omim:614229 .
@@ -8293,8 +8277,6 @@ mim:614557 owl:sameAs omim:614557 .
 mim:614558 owl:sameAs omim:614558 .
 
 mim:614559 owl:sameAs omim:614559 .
-
-mim:614563 owl:sameAs omim:614563 .
 
 mim:614565 owl:sameAs omim:614565 .
 
@@ -9500,8 +9482,6 @@ mim:616269 owl:sameAs omim:616269 .
 
 mim:616270 owl:sameAs omim:616270 .
 
-mim:616271 owl:sameAs omim:616271 .
-
 mim:616276 owl:sameAs omim:616276 .
 
 mim:616277 owl:sameAs omim:616277 .
@@ -10056,8 +10036,6 @@ mim:617162 owl:sameAs omim:617162 .
 
 mim:617166 owl:sameAs omim:617166 .
 
-mim:617169 owl:sameAs omim:617169 .
-
 mim:617173 owl:sameAs omim:617173 .
 
 mim:617174 owl:sameAs omim:617174 .
@@ -10282,9 +10260,13 @@ mim:617639 owl:sameAs omim:617639 .
 
 mim:617641 owl:sameAs omim:617641 .
 
+mim:617643 owl:sameAs omim:617643 .
+
 mim:617644 owl:sameAs omim:617644 .
 
 mim:617654 owl:sameAs omim:617654 .
+
+mim:617662 owl:sameAs omim:617662 .
 
 mim:617663 owl:sameAs omim:617663 .
 
@@ -10296,15 +10278,27 @@ mim:617666 owl:sameAs omim:617666 .
 
 mim:617667 owl:sameAs omim:617667 .
 
+mim:617668 owl:sameAs omim:617668 .
+
+mim:617669 owl:sameAs omim:617669 .
+
+mim:617671 owl:sameAs omim:617671 .
+
 mim:617672 owl:sameAs omim:617672 .
 
+mim:617675 owl:sameAs omim:617675 .
+
 mim:617681 owl:sameAs omim:617681 .
+
+mim:617682 owl:sameAs omim:617682 .
 
 mim:617686 owl:sameAs omim:617686 .
 
 mim:617690 owl:sameAs omim:617690 .
 
 mim:617691 owl:sameAs omim:617691 .
+
+mim:617694 owl:sameAs omim:617694 .
 
 mim:617695 owl:sameAs omim:617695 .
 
@@ -10314,9 +10308,15 @@ mim:617706 owl:sameAs omim:617706 .
 
 mim:617707 owl:sameAs omim:617707 .
 
+mim:617709 owl:sameAs omim:617709 .
+
+mim:617710 owl:sameAs omim:617710 .
+
 mim:617711 owl:sameAs omim:617711 .
 
 mim:617713 owl:sameAs omim:617713 .
+
+mim:617717 owl:sameAs omim:617717 .
 
 mim:617718 owl:sameAs omim:617718 .
 
@@ -10329,6 +10329,10 @@ mim:617729 owl:sameAs omim:617729 .
 mim:617730 owl:sameAs omim:617730 .
 
 mim:617731 owl:sameAs omim:617731 .
+
+mim:617732 owl:sameAs omim:617732 .
+
+mim:617744 owl:sameAs omim:617744 .
 
 mim:617746 owl:sameAs omim:617746 .
 
@@ -10345,6 +10349,8 @@ mim:617757 owl:sameAs omim:617757 .
 mim:617760 owl:sameAs omim:617760 .
 
 mim:617761 owl:sameAs omim:617761 .
+
+mim:617762 owl:sameAs omim:617762 .
 
 mim:617763 owl:sameAs omim:617763 .
 
@@ -10364,6 +10370,8 @@ mim:617772 owl:sameAs omim:617772 .
 
 mim:617773 owl:sameAs omim:617773 .
 
+mim:617780 owl:sameAs omim:617780 .
+
 mim:617781 owl:sameAs omim:617781 .
 
 mim:617783 owl:sameAs omim:617783 .
@@ -10382,11 +10390,19 @@ mim:617799 owl:sameAs omim:617799 .
 
 mim:617800 owl:sameAs omim:617800 .
 
+mim:617802 owl:sameAs omim:617802 .
+
+mim:617804 owl:sameAs omim:617804 .
+
+mim:617807 owl:sameAs omim:617807 .
+
 mim:617808 owl:sameAs omim:617808 .
 
 mim:617809 owl:sameAs omim:617809 .
 
 mim:617816 owl:sameAs omim:617816 .
+
+mim:617820 owl:sameAs omim:617820 .
 
 mim:617821 owl:sameAs omim:617821 .
 
@@ -10832,6 +10848,8 @@ mim:618420 owl:sameAs omim:618420 .
 
 mim:618422 owl:sameAs omim:618422 .
 
+mim:618428 owl:sameAs omim:618428 .
+
 mim:618429 owl:sameAs omim:618429 .
 
 mim:618433 owl:sameAs omim:618433 .
@@ -10877,6 +10895,8 @@ mim:618496 owl:sameAs omim:618496 .
 mim:618499 owl:sameAs omim:618499 .
 
 mim:618500 owl:sameAs omim:618500 .
+
+mim:618501 owl:sameAs omim:618501 .
 
 mim:618504 owl:sameAs omim:618504 .
 
@@ -11822,6 +11842,8 @@ mim:620417 owl:sameAs omim:620417 .
 
 mim:620422 owl:sameAs omim:620422 .
 
+mim:620423 owl:sameAs omim:620423 .
+
 mim:620427 owl:sameAs omim:620427 .
 
 mim:620428 owl:sameAs omim:620428 .
@@ -11856,6 +11878,8 @@ mim:620499 owl:sameAs omim:620499 .
 
 mim:620500 owl:sameAs omim:620500 .
 
+mim:620504 owl:sameAs omim:620504 .
+
 mim:620511 owl:sameAs omim:620511 .
 
 mim:620512 owl:sameAs omim:620512 .
@@ -11865,6 +11889,8 @@ mim:620528 owl:sameAs omim:620528 .
 mim:620535 owl:sameAs omim:620535 .
 
 mim:620536 owl:sameAs omim:620536 .
+
+mim:620537 owl:sameAs omim:620537 .
 
 mim:620538 owl:sameAs omim:620538 .
 
@@ -11889,6 +11915,8 @@ mim:620606 owl:sameAs omim:620606 .
 mim:620607 owl:sameAs omim:620607 .
 
 mim:620632 owl:sameAs omim:620632 .
+
+mim:620647 owl:sameAs omim:620647 .
 
 mim:620668 owl:sameAs omim:620668 .
 
@@ -11926,7 +11954,13 @@ mim:620745 owl:sameAs omim:620745 .
 
 mim:620763 owl:sameAs omim:620763 .
 
+mim:620772 owl:sameAs omim:620772 .
+
+mim:620774 owl:sameAs omim:620774 .
+
 mim:620779 owl:sameAs omim:620779 .
+
+mim:620783 owl:sameAs omim:620783 .
 
 mim:620793 owl:sameAs omim:620793 .
 
@@ -11954,6 +11988,8 @@ mim:620869 owl:sameAs omim:620869 .
 
 mim:620877 owl:sameAs omim:620877 .
 
+mim:620887 owl:sameAs omim:620887 .
+
 mim:620901 owl:sameAs omim:620901 .
 
 mim:620903 owl:sameAs omim:620903 .
@@ -11967,6 +12003,8 @@ mim:620926 owl:sameAs omim:620926 .
 mim:620937 owl:sameAs omim:620937 .
 
 mim:620938 owl:sameAs omim:620938 .
+
+mim:620960 owl:sameAs omim:620960 .
 
 mim:620964 owl:sameAs omim:620964 .
 
@@ -11982,11 +12020,15 @@ mim:620988 owl:sameAs omim:620988 .
 
 mim:620996 owl:sameAs omim:620996 .
 
+mim:621001 owl:sameAs omim:621001 .
+
 mim:621004 owl:sameAs omim:621004 .
 
 mim:621030 owl:sameAs omim:621030 .
 
 mim:621049 owl:sameAs omim:621049 .
+
+mim:621057 owl:sameAs omim:621057 .
 
 mim:621060 owl:sameAs omim:621060 .
 
@@ -12016,9 +12058,15 @@ mim:621101 owl:sameAs omim:621101 .
 
 mim:621106 owl:sameAs omim:621106 .
 
+mim:621124 owl:sameAs omim:621124 .
+
 mim:621169 owl:sameAs omim:621169 .
 
 mim:621170 owl:sameAs omim:621170 .
+
+mim:621194 owl:sameAs omim:621194 .
+
+mim:621209 owl:sameAs omim:621209 .
 
 mim:621225 owl:sameAs omim:621225 .
 
@@ -12032,9 +12080,13 @@ mim:621259 owl:sameAs omim:621259 .
 
 mim:621265 owl:sameAs omim:621265 .
 
+mim:621269 owl:sameAs omim:621269 .
+
 mim:621280 owl:sameAs omim:621280 .
 
 mim:621295 owl:sameAs omim:621295 .
+
+mim:621304 owl:sameAs omim:621304 .
 
 mim:621313 owl:sameAs omim:621313 .
 
@@ -12044,11 +12096,45 @@ mim:621343 owl:sameAs omim:621343 .
 
 mim:621371 owl:sameAs omim:621371 .
 
+mim:621372 owl:sameAs omim:621372 .
+
+mim:621375 owl:sameAs omim:621375 .
+
+mim:621377 owl:sameAs omim:621377 .
+
+mim:621379 owl:sameAs omim:621379 .
+
+mim:621382 owl:sameAs omim:621382 .
+
+mim:621384 owl:sameAs omim:621384 .
+
+mim:621386 owl:sameAs omim:621386 .
+
+mim:621387 owl:sameAs omim:621387 .
+
+mim:621390 owl:sameAs omim:621390 .
+
+mim:621393 owl:sameAs omim:621393 .
+
 mim:621394 owl:sameAs omim:621394 .
+
+mim:621400 owl:sameAs omim:621400 .
+
+mim:621402 owl:sameAs omim:621402 .
 
 mim:621414 owl:sameAs omim:621414 .
 
+mim:621421 owl:sameAs omim:621421 .
+
+mim:621424 owl:sameAs omim:621424 .
+
 mim:621433 owl:sameAs omim:621433 .
+
+mim:621434 owl:sameAs omim:621434 .
+
+mim:621436 owl:sameAs omim:621436 .
+
+mim:621440 owl:sameAs omim:621440 .
 
 mim:621455 owl:sameAs omim:621455 .
 
@@ -12060,7 +12146,11 @@ mim:621460 owl:sameAs omim:621460 .
 
 mim:621466 owl:sameAs omim:621466 .
 
+mim:621468 owl:sameAs omim:621468 .
+
 mim:621474 owl:sameAs omim:621474 .
+
+mim:621475 owl:sameAs omim:621475 .
 
 mim:621482 owl:sameAs omim:621482 .
 
@@ -12088,13 +12178,21 @@ mim:621533 owl:sameAs omim:621533 .
 
 mim:621539 owl:sameAs omim:621539 .
 
+mim:621548 owl:sameAs omim:621548 .
+
 mim:621552 owl:sameAs omim:621552 .
 
 mim:621558 owl:sameAs omim:621558 .
 
+mim:621559 owl:sameAs omim:621559 .
+
 mim:621565 owl:sameAs omim:621565 .
 
 mim:621566 owl:sameAs omim:621566 .
+
+mim:621585 owl:sameAs omim:621585 .
+
+mim:621608 owl:sameAs omim:621608 .
 
 orpha:100032 owl:sameAs ordo:100032 .
 
@@ -12590,8 +12688,6 @@ orpha:1621 owl:sameAs ordo:1621 .
 
 orpha:163 owl:sameAs ordo:163 .
 
-orpha:1635 owl:sameAs ordo:1635 .
-
 orpha:163634 owl:sameAs ordo:163634 .
 
 orpha:163649 owl:sameAs ordo:163649 .
@@ -12627,6 +12723,8 @@ orpha:163976 owl:sameAs ordo:163976 .
 orpha:164736 owl:sameAs ordo:164736 .
 
 orpha:1652 owl:sameAs ordo:1652 .
+
+orpha:1653 owl:sameAs ordo:1653 .
 
 orpha:1658 owl:sameAs ordo:1658 .
 
@@ -13968,6 +14066,8 @@ orpha:314667 owl:sameAs ordo:314667 .
 
 orpha:314679 owl:sameAs ordo:314679 .
 
+orpha:314721 owl:sameAs ordo:314721 .
+
 orpha:314795 owl:sameAs ordo:314795 .
 
 orpha:314978 owl:sameAs ordo:314978 .
@@ -14728,6 +14828,8 @@ orpha:447760 owl:sameAs ordo:447760 .
 
 orpha:447784 owl:sameAs ordo:447784 .
 
+orpha:447795 owl:sameAs ordo:447795 .
+
 orpha:447893 owl:sameAs ordo:447893 .
 
 orpha:447896 owl:sameAs ordo:447896 .
@@ -14876,6 +14978,8 @@ orpha:478664 owl:sameAs ordo:478664 .
 
 orpha:48 owl:sameAs ordo:48 .
 
+orpha:480 owl:sameAs ordo:480 .
+
 orpha:480476 owl:sameAs ordo:480476 .
 
 orpha:480483 owl:sameAs ordo:480483 .
@@ -14932,6 +15036,8 @@ orpha:500 owl:sameAs ordo:500 .
 
 orpha:500062 owl:sameAs ordo:500062 .
 
+orpha:500144 owl:sameAs ordo:500144 .
+
 orpha:500150 owl:sameAs ordo:500150 .
 
 orpha:500180 owl:sameAs ordo:500180 .
@@ -14945,6 +15051,10 @@ orpha:500533 owl:sameAs ordo:500533 .
 orpha:500548 owl:sameAs ordo:500548 .
 
 orpha:502 owl:sameAs ordo:502 .
+
+orpha:502423 owl:sameAs ordo:502423 .
+
+orpha:502444 owl:sameAs ordo:502444 .
 
 orpha:504476 owl:sameAs ordo:504476 .
 
@@ -14998,6 +15108,8 @@ orpha:52022 owl:sameAs ordo:52022 .
 
 orpha:52055 owl:sameAs ordo:52055 .
 
+orpha:520820 owl:sameAs ordo:520820 .
+
 orpha:521 owl:sameAs ordo:521 .
 
 orpha:521414 owl:sameAs ordo:521414 .
@@ -15012,9 +15124,15 @@ orpha:52430 owl:sameAs ordo:52430 .
 
 orpha:52530 owl:sameAs ordo:52530 .
 
+orpha:527450 owl:sameAs ordo:527450 .
+
 orpha:528084 owl:sameAs ordo:528084 .
 
+orpha:528105 owl:sameAs ordo:528105 .
+
 orpha:52901 owl:sameAs ordo:52901 .
+
+orpha:529965 owl:sameAs ordo:529965 .
 
 orpha:529970 owl:sameAs ordo:529970 .
 
@@ -15068,11 +15186,15 @@ orpha:542301 owl:sameAs ordo:542301 .
 
 orpha:542306 owl:sameAs ordo:542306 .
 
+orpha:542585 owl:sameAs ordo:542585 .
+
 orpha:54260 owl:sameAs ordo:54260 .
 
 orpha:542657 owl:sameAs ordo:542657 .
 
 orpha:543 owl:sameAs ordo:543 .
+
+orpha:543470 owl:sameAs ordo:543470 .
 
 orpha:54368 owl:sameAs ordo:54368 .
 
@@ -15127,6 +15249,8 @@ orpha:572013 owl:sameAs ordo:572013 .
 orpha:572761 owl:sameAs ordo:572761 .
 
 orpha:572768 owl:sameAs ordo:572768 .
+
+orpha:572798 owl:sameAs ordo:572798 .
 
 orpha:575 owl:sameAs ordo:575 .
 
@@ -15210,6 +15334,8 @@ orpha:616 owl:sameAs ordo:616 .
 
 orpha:619 owl:sameAs ordo:619 .
 
+orpha:619979 owl:sameAs ordo:619979 .
+
 orpha:62 owl:sameAs ordo:62 .
 
 orpha:622099 owl:sameAs ordo:622099 .
@@ -15274,6 +15400,8 @@ orpha:647681 owl:sameAs ordo:647681 .
 
 orpha:647772 owl:sameAs ordo:647772 .
 
+orpha:647788 owl:sameAs ordo:647788 .
+
 orpha:648 owl:sameAs ordo:648 .
 
 orpha:649 owl:sameAs ordo:649 .
@@ -15311,6 +15439,8 @@ orpha:65720 owl:sameAs ordo:65720 .
 orpha:65743 owl:sameAs ordo:65743 .
 
 orpha:65759 owl:sameAs ordo:65759 .
+
+orpha:658813 owl:sameAs ordo:658813 .
 
 orpha:659 owl:sameAs ordo:659 .
 
@@ -15430,11 +15560,17 @@ orpha:71528 owl:sameAs ordo:71528 .
 
 orpha:716 owl:sameAs ordo:716 .
 
+orpha:720326 owl:sameAs ordo:720326 .
+
 orpha:721 owl:sameAs ordo:721 .
 
 orpha:722 owl:sameAs ordo:722 .
 
+orpha:723358 owl:sameAs ordo:723358 .
+
 orpha:726 owl:sameAs ordo:726 .
+
+orpha:727296 owl:sameAs ordo:727296 .
 
 orpha:730 owl:sameAs ordo:730 .
 
@@ -16423,6 +16559,10 @@ orpha:99749 owl:sameAs ordo:99749 .
 orpha:99757 owl:sameAs ordo:99757 .
 
 orpha:99772 owl:sameAs ordo:99772 .
+
+orpha:99791 owl:sameAs ordo:99791 .
+
+orpha:99792 owl:sameAs ordo:99792 .
 
 orpha:99796 owl:sameAs ordo:99796 .
 

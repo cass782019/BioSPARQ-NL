@@ -17,7 +17,8 @@ logger = logging.getLogger(__name__)
 class SchemaValidator:
     """Validate SPARQL queries against an ontology schema file."""
 
-    def __init__(self, schemas_path: str = "data/schemas.json"):
+    def __init__(self, schemas_path: str = "data/schemas.json",
+                 extra_graphs: set[str] | None = None):
         self.permissive: bool = False
         self.valid_classes: set[str] = set()
         self.valid_predicates: set[str] = set()
@@ -58,6 +59,11 @@ class SchemaValidator:
                 exc,
             )
             self.permissive = True
+
+        # T2: grafos extras (ex.: urn:inferred) entram na whitelist apos qualquer
+        # override de "graphs" do schema, garantindo que sobrevivam.
+        if extra_graphs:
+            self.valid_graphs |= set(extra_graphs)
 
     # ------------------------------------------------------------------
     # Public API

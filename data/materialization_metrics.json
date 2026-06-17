@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-05-28T00:12:40.705052+00:00",
+  "generated_at": "2026-06-17T16:10:55.610635+00:00",
   "host_specs": {
     "platform": "Windows-11-10.0.26200-SP0",
-    "python": "3.13.2",
-    "cpu_count": 12,
-    "ram_gb": 68.6,
+    "python": "3.12.10",
+    "cpu_count": 22,
+    "ram_gb": 51.1,
     "jvm_xmx": "4G"
   },
-  "robot_version": "/bin/bash: D:SPARQLBioSPARQ-NLscriptsrobot.sh: No such file or directory",
+  "robot_version": "ROBOT version 1.9.10",
   "elk_version": "0.6.0 (bundled in ROBOT)",
   "inputs": {
     "doid_path": "data\\doid.owl",
-    "doid_sha256": "d23d1a034075abd3d9c23f19ee79d3f7dfce29244b1e38078d35c0a952f35485",
+    "doid_sha256": "611355c445537fcf4bae2c519f1b3598af5a8fea793274316e35525b7d05e945",
     "hp_path": "data\\hp.owl",
-    "hp_sha256": "a14600022d7469647f6643be5077600abe956d9d7e16235c1243afa18d01a94a",
+    "hp_sha256": "80cf32268f37a859bddc3b0b89d2b98f076ea80f598e0c35e407a26db5f6495b",
     "bridge_path": "data\\bridge.ttl",
-    "bridge_sha256": "1ba038e726c7cea1601e1bd2455c4d02119a951a8d27158721bbaec9e30d480e"
+    "bridge_sha256": "c7aa68b57ecc95a943091ce643cb4d776efb701d658ad15b30ec02790a243f09"
   },
   "timings_seconds": {
     "merge": 0.0,
@@ -28,14 +28,14 @@
   },
   "output": {
     "inferred_path": "data\\inferred.ttl",
-    "inferred_triples_count": 1254329,
-    "inferred_file_bytes": 85523404,
-    "inferred_sha256": "78801e70f1d083d3210c2d4656b98a49ba130fb0442045348bbe6db25256e5ad"
+    "inferred_triples_count": 1274754,
+    "inferred_file_bytes": 86872681,
+    "inferred_sha256": "d616d92304e788f7e3eab9b1319f61a72f589d62859f0d48abf73bfc79515928"
   },
   "el_profile_warnings": [],
   "smoke_marfan": {
-    "test_date": "2026-05-28",
-    "inferred_graph_triples": 1254329,
+    "test_date": "2026-06-17",
+    "inferred_graph_triples": 1274754,
     "via_inferred_without_bind": 71,
     "via_t1_bind_replace": 71,
     "conclusion": "RQ2 CONFIRMED (71 fenotipos via owl:sameAs materializado); T1 R-XREF-6 nao-regressao OK (71 fenotipos)"

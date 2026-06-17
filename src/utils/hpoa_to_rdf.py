@@ -35,6 +35,13 @@ def convert_hpoa_to_rdf(input_tsv: str, output_ttl: str) -> int:
                     continue
 
                 db_id = parts[0]  # "OMIM:154700", "ORPHA:558", "DECIPHER:1"
+                # Canonicalizar para a convencao do DOID (MIM:/ORDO:): o JOIN
+                # doenca<->fenotipo passa a casar DIRETO com oboInOwl:hasDbXref do
+                # DOID, eliminando o contorno BIND(REPLACE("^MIM:","OMIM:")) do T1.
+                if db_id.startswith("OMIM:"):
+                    db_id = "MIM:" + db_id[5:]
+                elif db_id.startswith("ORPHA:"):
+                    db_id = "ORDO:" + db_id[6:]
                 disease_name = parts[1]
                 qualifier = parts[2]
                 hpo_id = parts[3]

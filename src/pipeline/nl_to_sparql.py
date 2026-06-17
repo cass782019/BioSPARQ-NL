@@ -13,6 +13,7 @@ from src.exceptions import LLMConnectionError, FusekiConnectionError
 from src.pipeline.entity_linker import EntityLinker
 from src.pipeline.llm_backends import create_backend
 from src.pipeline.sparql_validator import SchemaValidator
+from src.t2.verbalizer import FeedbackVerbalizer
 
 logger = logging.getLogger(__name__)
 
@@ -94,8 +95,12 @@ class BioSPARQLPipeline:
             logger.warning(f"Schemas unavailable: {e}")
             self.schemas = {}
 
-        # Validator
-        self.validator = SchemaValidator()
+        # Validator (T2: urn:inferred entra na whitelist quando enable_t2)
+        _extra_graphs = {"urn:inferred"} if self.config.get("enable_t2") else None
+        self.validator = SchemaValidator(extra_graphs=_extra_graphs)
+
+        # T2: verbalizer do loop semantico (Componente D); None quando T2 off
+        self.verbalizer = FeedbackVerbalizer() if self.config.get("enable_t2") else None
 
         # Embedder (carregado lazy)
         self._embedder = None
@@ -151,6 +156,10 @@ class BioSPARQLPipeline:
             examples_text += f"Pergunta: {ex['question_en']}\n"
             examples_text += f"```sparql\n{ex['sparql'].strip()}\n```\n\n"
 
+        # T2 (medido): injetar urn:inferred no system prompt degradou o upper bound
+        # (-15,4pp, 9 regressoes vs 1 recuperacao) porque desviava joins de urn:hpoa.
+        # Decisao baseada em evidencia: T2 NAO altera o prompt inicial; atua apenas
+        # como retry em 0-resultados (semantic_hint), onde so pode recuperar.
         system = f"""Especialista SPARQL em ontologias biomedicas. Gere UMA query SPARQL valida.
 
 GRAFOS: <urn:doid>=Disease Ontology | <urn:hpo>=HPO fenotipos | <urn:hpoa>=anotacoes doenca->fenotipo
@@ -160,7 +169,7 @@ IDIOMA: Labels em INGLES. Traduza termos PT->EN nos FILTER (febre->fever, dor->p
 REGRAS:
 1. Use GRAPH <urn:...> em todo triple pattern.
 2. Para filtrar por nome use rdfs:label e FILTER(CONTAINS(LCASE(?label), <termo da pergunta em ingles>)). Substitua pelo termo real da pergunta - nunca use o nome de um placeholder literalmente.
-3. DOID<->HPOA join: GRAPH <urn:doid> {{ ?d oboInOwl:hasDbXref ?mim . FILTER(STRSTARTS(STR(?mim),"MIM:")) BIND(REPLACE(STR(?mim),"^MIM:","OMIM:") AS ?oid) }} GRAPH <urn:hpoa> {{ ?a hpoa:source_id ?oid }}
+3. DOID<->HPOA join DIRETO (hpoa:source_id ja usa a convencao do DOID, MIM:/ORDO:): GRAPH <urn:doid> {{ ?d oboInOwl:hasDbXref ?x . FILTER(STRSTARTS(STR(?x),"MIM:")) }} GRAPH <urn:hpoa> {{ ?a hpoa:source_id ?x }} -- sem BIND/REPLACE.
 4. has_phenotype/source_id/rdfs:label de doencas so em <urn:hpoa>; rdfs:label de fenotipos em <urn:hpo>.
 5. GROUP BY inclui todas variaveis nao-agregadas.
 6. Retorne APENAS a query SPARQL.
@@ -405,9 +414,9 @@ REGRAS:
         "(1) Labels em INGLES nos FILTER (febre->fever, hipertensao->hypertension, etc)\n"
         "(2) Para fenotipo: GRAPH <urn:hpo> {?ph rdfs:label ?pl . FILTER(CONTAINS(LCASE(?pl),\"termo\"))} "
         "GRAPH <urn:hpoa> {?d hpoa:has_phenotype ?ph ; rdfs:label ?dn .}\n"
-        "(3) DOID<->HPOA: GRAPH <urn:doid> {?d oboInOwl:hasDbXref ?mim . "
-        "FILTER(STRSTARTS(STR(?mim),\"MIM:\")) BIND(REPLACE(STR(?mim),\"^MIM:\",\"OMIM:\") AS ?oid)} "
-        "GRAPH <urn:hpoa> {?a hpoa:source_id ?oid ; hpoa:has_phenotype ?ph}\n"
+        "(3) DOID<->HPOA join direto: GRAPH <urn:doid> {?d oboInOwl:hasDbXref ?x . "
+        "FILTER(STRSTARTS(STR(?x),\"MIM:\"))} "
+        "GRAPH <urn:hpoa> {?a hpoa:source_id ?x ; hpoa:has_phenotype ?ph}\n"
         "(4) NAO use doid:, hpo: como prefixos."
     )
 
@@ -471,7 +480,11 @@ REGRAS:
                         f"Tentativa {attempt}: query valida mas 0 resultados, semantic retry..."
                     )
                     semantic_retry_used = True
-                    feedback = self.SEMANTIC_RETRY_FEEDBACK
+                    feedback = (
+                        self.verbalizer.semantic_hint(question, sparql_query)
+                        if self.verbalizer is not None
+                        else self.SEMANTIC_RETRY_FEEDBACK
+                    )
                     last_result = result
                     last_query = sparql_query
                     last_validation = validation

@@ -35,23 +35,35 @@ def _count_source_ids(ttl_path, value):
 # ------------------------------------------------------------------ tests
 
 class TestConvertOMIMEntry:
-    def test_convert_omim_entry(self, tmp_path):
-        """An OMIM line produces a triple with source_id='OMIM:154700'."""
+    def test_convert_omim_entry_canonicalized(self, tmp_path):
+        """OMIM:X e canonicalizado para MIM:X (convencao do DOID) -- join direto."""
         lines = ["OMIM:154700\tMarfan syndrome\t\tHP:0001166\tOMIM:154700\n"]
         inp, out = _write_lines(tmp_path, lines)
         count = convert_hpoa_to_rdf(inp, out)
         assert count == 1
-        assert _count_source_ids(out, "OMIM:154700") == 1
+        assert _count_source_ids(out, "MIM:154700") == 1
+        assert _count_source_ids(out, "OMIM:154700") == 0
 
 
 class TestConvertORPHAEntry:
-    def test_convert_orpha_entry(self, tmp_path):
-        """An ORPHA line produces a triple with source_id='ORPHA:558'."""
+    def test_convert_orpha_entry_canonicalized(self, tmp_path):
+        """ORPHA:X e canonicalizado para ORDO:X (convencao do DOID)."""
         lines = ["ORPHA:558\tMarfan syndrome\t\tHP:0001519\tORPHA:558\n"]
         inp, out = _write_lines(tmp_path, lines)
         count = convert_hpoa_to_rdf(inp, out)
         assert count == 1
-        assert _count_source_ids(out, "ORPHA:558") == 1
+        assert _count_source_ids(out, "ORDO:558") == 1
+        assert _count_source_ids(out, "ORPHA:558") == 0
+
+
+class TestDecipherUnchanged:
+    def test_decipher_not_canonicalized(self, tmp_path):
+        """DECIPHER (e outros prefixos) ficam inalterados."""
+        lines = ["DECIPHER:1\tSome CNV\t\tHP:0000118\tDECIPHER:1\n"]
+        inp, out = _write_lines(tmp_path, lines)
+        count = convert_hpoa_to_rdf(inp, out)
+        assert count == 1
+        assert _count_source_ids(out, "DECIPHER:1") == 1
 
 
 class TestSkipNOTQualifier:

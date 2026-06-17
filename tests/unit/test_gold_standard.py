@@ -39,16 +39,17 @@ def test_minimum_30_questions(questions):
 
 
 def test_difficulty_distribution(questions):
-    """There must be exactly 10 easy, 10 medium, and 10 hard questions."""
+    """Gold standard expandido: 13 easy, 18 medium, 21 hard (total 52)."""
     counts = {"easy": 0, "medium": 0, "hard": 0}
     for q in questions:
         diff = q.get("difficulty")
         if diff in counts:
             counts[diff] += 1
 
-    assert counts["easy"] == 10, f"Expected 10 easy, got {counts['easy']}"
-    assert counts["medium"] == 10, f"Expected 10 medium, got {counts['medium']}"
-    assert counts["hard"] == 10, f"Expected 10 hard, got {counts['hard']}"
+    assert counts["easy"] == 13, f"Expected 13 easy, got {counts['easy']}"
+    assert counts["medium"] == 18, f"Expected 18 medium, got {counts['medium']}"
+    assert counts["hard"] == 21, f"Expected 21 hard, got {counts['hard']}"
+    assert sum(counts.values()) == 52
 
 
 def test_all_fields_present(questions):

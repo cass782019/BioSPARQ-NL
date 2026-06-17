@@ -1,0 +1,33 @@
+{
+  "_README": "Overrides curados de SPARQL T2 para run_t2_eval.py. Cada entrada com 'sparql' NAO-vazio tem precedencia sobre a transformacao graph-redirect automatica. Deixe 'sparql' vazio para usar o graph-redirect (limite inferior). Preencha contra um Fuseki vivo (com urn:inferred carregado) e marque 'verified': true so apos confirmar que retorna >= expected_min_results. Prefixos a conferir no endpoint real: hpoa = https://github.com/cass78/biosparql-nl/ns/hpoa# (NAO http://example.org/hpoa/ usado no friction_audit).",
+  "Q16": {
+    "sparql": "",
+    "verified": false,
+    "strategy": "A: ORPHA xref nao resolvida nos grafos crus; usar owl:sameAs ORPHA<->ORDO materializado em urn:inferred para casar as cross-refs OMIM e ORPHA da mesma doenca DOID."
+  },
+  "Q30": {
+    "sparql": "",
+    "verified": false,
+    "strategy": "A+B: subclasses transitivas de 'metabolic disease' via rdfs:subClassOf materializado em urn:inferred + resolucao ORPHA via owl:sameAs."
+  },
+  "Q41": {
+    "sparql": "",
+    "verified": false,
+    "strategy": "B: categorias-raiz HPO (filhas de HP:0000118) exigem closure rdfs:subClassOf materializada; consultar urn:inferred em vez de subClassOf+ sobre urn:hpo cru."
+  },
+  "Q48": {
+    "sparql": "",
+    "verified": false,
+    "strategy": "A+B: MIM->OMIM via owl:sameAs materializado + closure de 'Abnormality of the nervous system' (HP:0000707) em urn:inferred."
+  },
+  "Q50": {
+    "sparql": "",
+    "verified": false,
+    "strategy": "B: agregacao de categorias-raiz HPO (>100 fenotipos) sobre closure materializada em urn:inferred."
+  },
+  "Q51": {
+    "sparql": "",
+    "verified": false,
+    "strategy": "A+B: doencas geneticas (subclasses de DOID:630) + MIM->OMIM via owl:sameAs + contagem de fenotipos neuro via closure em urn:inferred."
+  }
+}

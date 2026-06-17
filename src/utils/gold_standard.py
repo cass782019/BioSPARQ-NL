@@ -16,7 +16,7 @@ GOLD_STANDARD = [
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
-    ?disease hpoa:source_id "OMIM:154700" ;
+    ?disease hpoa:source_id "MIM:154700" ;
              hpoa:has_phenotype ?pheno .
   }
   GRAPH <urn:hpo> {
@@ -141,7 +141,7 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
 SELECT ?xref WHERE {
   GRAPH <urn:doid> {
     obo:DOID_12858 oboInOwl:hasDbXref ?xref .
-    FILTER(STRSTARTS(STR(?xref), "OMIM:"))
+    FILTER(STRSTARTS(STR(?xref), "MIM:"))
   }
 }""",
         "type": "factoid",
@@ -191,9 +191,9 @@ SELECT DISTINCT ?disease_name WHERE {
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT DISTINCT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
-    ?marfan hpoa:source_id "OMIM:154700" ;
+    ?marfan hpoa:source_id "MIM:154700" ;
             hpoa:has_phenotype ?pheno .
-    ?eds hpoa:source_id "OMIM:130000" ;
+    ?eds hpoa:source_id "MIM:130000" ;
          hpoa:has_phenotype ?pheno .
   }
   GRAPH <urn:hpo> {
@@ -216,7 +216,7 @@ SELECT DISTINCT ?disease_name ?source_id WHERE {
     ?disease hpoa:has_phenotype obo:HP_0001249 ;
              rdfs:label ?disease_name ;
              hpoa:source_id ?source_id .
-    FILTER(STRSTARTS(?source_id, "OMIM:"))
+    FILTER(STRSTARTS(?source_id, "MIM:"))
   }
 } LIMIT 20""",
         "type": "list",
@@ -236,7 +236,7 @@ SELECT ?doid_label ?phenotype_label WHERE {
                 rdfs:label ?doid_label .
   }
   GRAPH <urn:hpoa> {
-    ?disease hpoa:source_id "OMIM:154700" ;
+    ?disease hpoa:source_id "MIM:154700" ;
              hpoa:has_phenotype ?pheno .
   }
   GRAPH <urn:hpo> {
@@ -272,11 +272,11 @@ SELECT ?disease ?label ?definition WHERE {
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
 SELECT DISTINCT ?label WHERE {
   GRAPH <urn:doid> {
-    ?disease oboInOwl:hasDbXref ?omim_xref ;
-             oboInOwl:hasDbXref ?orpha_xref ;
+    ?disease oboInOwl:hasDbXref ?mim_xref ;
+             oboInOwl:hasDbXref ?ordo_xref ;
              rdfs:label ?label .
-    FILTER(STRSTARTS(STR(?omim_xref), "MIM:"))
-    FILTER(CONTAINS(STR(?orpha_xref), "orpha.net"))
+    FILTER(STRSTARTS(STR(?mim_xref), "MIM:"))
+    FILTER(STRSTARTS(STR(?ordo_xref), "ORDO:"))
   }
 } LIMIT 20""",
         "type": "list",
@@ -291,7 +291,7 @@ SELECT DISTINCT ?label WHERE {
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
-    ?disease hpoa:source_id "OMIM:219700" ;
+    ?disease hpoa:source_id "MIM:219700" ;
              hpoa:has_phenotype ?pheno .
   }
   GRAPH <urn:hpo> {
@@ -367,9 +367,8 @@ SELECT ?disease_name (COUNT(DISTINCT ?pheno) AS ?num_phenotypes) WHERE {
     ?doid_class oboInOwl:hasDbXref ?xref .
     FILTER(STRSTARTS(STR(?xref), "MIM:"))
   }
-  BIND(REPLACE(STR(?xref), "^MIM:", "OMIM:") AS ?omim_id)
   GRAPH <urn:hpoa> {
-    ?disease hpoa:source_id ?omim_id ;
+    ?disease hpoa:source_id ?xref ;
              hpoa:has_phenotype ?pheno ;
              rdfs:label ?disease_name .
   }
@@ -409,7 +408,7 @@ LIMIT 10""",
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT ?other_name (COUNT(DISTINCT ?pheno) AS ?shared) WHERE {
   GRAPH <urn:hpoa> {
-    ?marfan hpoa:source_id "OMIM:154700" ;
+    ?marfan hpoa:source_id "MIM:154700" ;
             hpoa:has_phenotype ?pheno .
     ?other hpoa:has_phenotype ?pheno ;
            rdfs:label ?other_name .
@@ -449,10 +448,10 @@ SELECT ?child ?child_label ?parent ?parent_label WHERE {
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 SELECT DISTINCT ?phenotype_label WHERE {
   GRAPH <urn:hpoa> {
-    ?marfan hpoa:source_id "OMIM:154700" ;
+    ?marfan hpoa:source_id "MIM:154700" ;
             hpoa:has_phenotype ?pheno .
     MINUS {
-      ?eds hpoa:source_id "OMIM:130000" ;
+      ?eds hpoa:source_id "MIM:130000" ;
            hpoa:has_phenotype ?pheno .
     }
   }
@@ -477,7 +476,7 @@ SELECT ?doid_label WHERE {
     ?disease rdfs:subClassOf obo:DOID_4 ;
              rdfs:label ?doid_label ;
              oboInOwl:hasDbXref ?xref .
-    FILTER(STRSTARTS(STR(?xref), "OMIM:"))
+    FILTER(STRSTARTS(STR(?xref), "MIM:"))
   }
   OPTIONAL {
     GRAPH <urn:hpoa> {
@@ -558,12 +557,12 @@ ORDER BY DESC(?count)""",
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
-SELECT DISTINCT ?doid_label ?orpha_id WHERE {
+SELECT DISTINCT ?doid_label ?ordo_id WHERE {
   GRAPH <urn:doid> {
     ?disease rdfs:subClassOf+ obo:DOID_0014667 ;
              rdfs:label ?doid_label ;
-             oboInOwl:hasDbXref ?orpha_id .
-    FILTER(CONTAINS(STR(?orpha_id), "orpha.net"))
+             oboInOwl:hasDbXref ?ordo_id .
+    FILTER(STRSTARTS(STR(?ordo_id), "ORDO:"))
   }
 } LIMIT 20""",
         "type": "complex_join",

@@ -118,7 +118,8 @@ def run_smoke_marfan(graph_count_in_inferred: int) -> dict:
     log("Running smoke Marfan test...")
 
     # Via urn:inferred: navega o owl:sameAs materializado pela bridge -> ?omim_uri
-    # Depois constroi a string "OMIM:X" e faz JOIN direto com hpoa:source_id (sem FILTER STR)
+    # e constroi a string canonica "MIM:X" para JOIN com hpoa:source_id (hpoa agora
+    # usa a convencao do DOID, MIM:/ORDO:, apos a canonicalizacao na carga).
     sparql_via_inferred = """
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -126,7 +127,7 @@ PREFIX mim: <http://identifiers.org/mim/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT (COUNT(?label) AS ?n) WHERE {
   GRAPH <urn:inferred> { mim:154700 owl:sameAs ?omim_uri }
-  BIND(REPLACE(STR(?omim_uri), "http://identifiers.org/omim/", "OMIM:") AS ?source_id_str)
+  BIND(REPLACE(STR(?omim_uri), "http://identifiers.org/omim/", "MIM:") AS ?source_id_str)
   GRAPH <urn:hpoa>     { ?ann hpoa:source_id ?source_id_str ; hpoa:has_phenotype ?p }
   GRAPH <urn:hpo>      { ?p rdfs:label ?label }
 }
@@ -136,7 +137,7 @@ SELECT (COUNT(?label) AS ?n) WHERE {
 PREFIX hpoa: <https://github.com/cass78/biosparql-nl/ns/hpoa#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT (COUNT(?label) AS ?n) WHERE {
-  GRAPH <urn:hpoa> { ?ann hpoa:source_id "OMIM:154700" ; hpoa:has_phenotype ?p }
+  GRAPH <urn:hpoa> { ?ann hpoa:source_id "MIM:154700" ; hpoa:has_phenotype ?p }
   GRAPH <urn:hpo>  { ?p rdfs:label ?label }
 }
 """

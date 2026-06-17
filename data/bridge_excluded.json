@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "policy": "MIM excluido da bridge quando compartilhado por >1 classe DOID (conservatividade local, D-05)",
+  "doid": "data\\doid.owl",
+  "excluded_mim_count": 13,
+  "excluded_mim_ids": [
+    "115210",
+    "137400",
+    "246900",
+    "258040",
+    "276900",
+    "302045",
+    "308230",
+    "610256",
+    "610353",
+    "613454",
+    "614563",
+    "616271",
+    "617169"
+  ]
+}

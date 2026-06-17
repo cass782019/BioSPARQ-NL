@@ -42,24 +42,42 @@ def log(msg: str) -> None:
     print(f"[+] {msg}", flush=True)
 
 
-def extract_mim_xrefs(doid_graph: Graph) -> list[str]:
-    """Retorna lista ordenada de identificadores MIM presentes em DOID."""
+def extract_mim_xrefs(doid_graph: Graph) -> tuple[list[str], list[str]]:
+    """Retorna (mantidos, excluidos): MIM ids de DOID apos conservatividade local.
+
+    Regra D-05 (roadmap F005): um MIM compartilhado por mais de uma classe DOID
+    tornaria a equivalencia owl:sameAs nao-conservativa (colapsaria classes
+    distintas na materializacao), entao e excluido. Aqui a exclusao e aplicada
+    na geracao -- nao apenas reportada em bridge_exceptions.json.
+    """
+    # ?d DEVE ser owl:Class: sem isso, nos owl:Axiom (anotacoes reificadas de
+    # synonym/xref) que tambem carregam oboInOwl:hasDbXref inflam o COUNT, fazendo
+    # a conservatividade excluir por engano MIMs validos de classe unica
+    # (ex.: MIM:606640 = 1 classe + 1 axiom). Bug pego em revisao adversarial.
     query = """
     PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-    SELECT DISTINCT ?xref WHERE {
-        ?d oboInOwl:hasDbXref ?xref .
+    PREFIX owl: <http://www.w3.org/2002/07/owl#>
+    SELECT ?xref (COUNT(DISTINCT ?d) AS ?n) WHERE {
+        ?d a owl:Class ; oboInOwl:hasDbXref ?xref .
         FILTER(STRSTARTS(STR(?xref), "MIM:"))
-    }
+    } GROUP BY ?xref
     """
     results = doid_graph.query(query)
     ids = set()
+    excluded = []
     for row in results:
         raw = str(row.xref)
         # Remover prefixo "MIM:" e validar numerico
         suffix = raw.replace("MIM:", "").strip()
-        if suffix.isdigit():
-            ids.add(suffix)
-    return sorted(ids, key=int)
+        if not suffix.isdigit():
+            continue
+        if int(row.n) > 1:
+            excluded.append(suffix)  # conservatividade: compartilhado por >1 classe
+            continue
+        ids.add(suffix)
+    if excluded:
+        log(f"  conservatividade: {len(excluded)} MIM excluidos (compartilhados por >1 classe DOID)")
+    return sorted(ids, key=int), sorted(excluded, key=int)
 
 
 def extract_orpha_xrefs(doid_graph: Graph) -> list[str]:
@@ -179,8 +197,8 @@ def main() -> int:
     log(f"DOID loaded: {len(doid)} triples.")
 
     log("Extracting MIM xrefs...")
-    mim_ids = extract_mim_xrefs(doid)
-    log(f"MIM xrefs distinct: {len(mim_ids)}")
+    mim_ids, mim_excluded = extract_mim_xrefs(doid)
+    log(f"MIM xrefs distinct: {len(mim_ids)} (excluidos por conservatividade: {len(mim_excluded)})")
 
     log(f"Deciding ORPHA inclusion (mode={args.include_orpha})...")
     include_orpha = decide_include_orpha(args.include_orpha, friction_path)
@@ -199,6 +217,19 @@ def main() -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bridge.serialize(destination=str(out_path), format="turtle")
     log(f"Written to {out_path} ({out_path.stat().st_size} bytes).")
+
+    # Trilha de auditoria dos MIM excluidos por conservatividade na geracao (D-05).
+    # Sem isso o filtro fica invisivel: bridge_exceptions.json (escrito por
+    # validate_bridge) fica vazio porque o bridge ja sai limpo.
+    excluded_path = out_path.parent / "bridge_excluded.json"
+    excluded_path.write_text(json.dumps({
+        "schema_version": 1,
+        "policy": "MIM excluido da bridge quando compartilhado por >1 classe DOID (conservatividade local, D-05)",
+        "doid": str(doid_path),
+        "excluded_mim_count": len(mim_excluded),
+        "excluded_mim_ids": mim_excluded,
+    }, indent=2, ensure_ascii=True), encoding="utf-8")
+    log(f"Excluded MIM trail -> {excluded_path} ({len(mim_excluded)} ids).")
     print("[OK] Bridge generated.")
     return 0
 
