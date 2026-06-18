@@ -57,3 +57,7 @@ data/inferred.nt
 data/inferred.ttl
 data/inferred*.ttl
 lib/*.jar
+
+# Backups / copias pinadas regeneraveis
+*.pinned.bak
+output/relatorio/*-backup.tex
