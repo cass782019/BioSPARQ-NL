@@ -68,7 +68,7 @@ Mapeamento dos 27 slides de `biosparql-nl-apresentacao.pptx` para uma apresenta�
 ## ATO 3 — Método de avaliação (≈45s)
 
 ### Slide 12 — Gold standard (5:15–5:40)
-**Falar:** 52 questões, 2 anotadores, 3 níveis. Métrica = correção.
+**Falar:** 52 questões, anotador único especialista, 3 níveis. Métrica = correção.
 **Linha:** "Sem rigor na avaliação, qualquer número é fofoca."
 
 ### Slide 13 — 4 modelos (5:40–6:00)

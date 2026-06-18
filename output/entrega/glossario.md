@@ -88,9 +88,9 @@ Dicionário de termos e explicações para apoiar a leitura do artigo e a aprese
 
 ## 6. Avaliação e métricas
 
-**Gold standard.** Conjunto de pares (pergunta, SPARQL esperado, resultado mínimo esperado) validado manualmente. No projeto: 52 questões anotadas por 2 avaliadores.
+**Gold standard.** Conjunto de pares (pergunta, SPARQL esperado, resultado mínimo esperado) validado manualmente. No projeto: 52 questões curadas e revisadas por um anotador especialista.
 
-**Cohen's κ (kappa).** Medida de concordância entre avaliadores, descontando o acerto por acaso. Usada para validar o *gold standard*.
+**Cohen's κ (kappa).** Medida de concordância entre avaliadores, descontando o acerto por acaso. Métrica de validação de *gold standard* com múltiplos anotadores; no projeto, a concordância inter-anotador permanece como trabalho futuro.
 
 **Sintaxe válida (syntactic_rate).** Proporção de consultas que são SPARQL gramaticalmente correto (parseável), independentemente de retornarem resultados.
 

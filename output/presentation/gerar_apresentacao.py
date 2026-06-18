@@ -321,7 +321,7 @@ texto(sl, "O usuário perguntou em inglês simples — o sistema consultou 3 ban
 # ============================================================
 sl = slide_novo()
 titulo_slide(sl, "Como avaliamos o sistema")
-texto(sl, "Criamos um gold standard: 52 perguntas com respostas esperadas verificadas por 2 anotadores.", 0.5, 1.75, 12.3, 0.55, size=19, color=CINZA)
+texto(sl, "Criamos um gold standard: 52 perguntas com respostas esperadas verificadas por um anotador especialista.", 0.5, 1.75, 12.3, 0.55, size=19, color=CINZA)
 for i, (nivel, n, desc, cor) in enumerate([
     ("Fácil",  "13 perguntas", "1 grafo, 1 entidade\nEx: sintomas de diabetes", RGBColor(0x66, 0xBB, 0x6A)),
     ("Médio",  "18 perguntas", "2 grafos, múltiplas entidades\nEx: doenças com 5+ sintomas", LARANJA),

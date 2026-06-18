@@ -13,8 +13,8 @@
 | Índice few-shot | `data/gold_standard/questions.index` | FAISS 384d (sentence-transformers) |
 | Schema dos grafos | `data/schemas.json` | Introspecção SPARQL (classes/predicados por grafo) |
 | Prompt de sistema | `prompts/system_prompt.txt` | Prompt EXATO (externalizado de `nl_to_sparql.py`) |
-| Bridge T2 | `data/bridge.ttl` | 8.311 `owl:sameAs` (MIM/OMIM, ORPHA/ORDO), filtrada por conservatividade local |
-| MIM excluídos (conservatividade) | `data/bridge_excluded.json` | 15 MIM compartilhados por >1 classe DOID, filtrados na geração (D-05); `data/bridge_exceptions.json` confirma 0 violações remanescentes no bridge |
+| Bridge T2 | `data/bridge.ttl` | 8.313 `owl:sameAs` (6.089 MIM/OMIM + 2.224 ORPHA/ORDO), filtrada por conservatividade local |
+| MIM excluídos (conservatividade) | `data/bridge_excluded.json` | 13 MIM compartilhados por >1 classe DOID, filtrados na geração (D-05); `data/bridge_exceptions.json` confirma 0 violações remanescentes no bridge |
 | Auditoria de fricção | `data/friction_audit.json` | 9 falhas irredutíveis classificadas (categoria + componente T2) |
 | Conversão HPOA→RDF | `src/utils/hpoa_to_rdf.py` | `phenotype.hpoa` (TSV) → `data/annotations/hpoa.ttl` |
 | Checksums ontologias | `data/MANIFEST.json`, `data/CHECKSUMS.t2` | SHA256 + datas de snapshot (ver §3) |

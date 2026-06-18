@@ -103,7 +103,23 @@ def main() -> int:
         off_pipe = BioSPARQLPipeline({**base_config, "enable_t2": False})
         on_pipe = BioSPARQLPipeline({**base_config, "enable_t2": True})
 
+        def _lean(r):
+            # Descarta os bindings da execucao (podem ser milhares de linhas) --
+            # o A/B so usa count/meets_expected. Evita MemoryError no _save().
+            # Guarda r E ex: ambos isinstance-checados (None-safe ponta a ponta);
+            # quando execution e None/vazio nao ha 'results' a remover.
+            if isinstance(r, dict):
+                ex = r.get("execution")
+                if isinstance(ex, dict):
+                    ex.pop("results", None)
+            return r
+
         def _save():
+            # Aplica _lean a TODOS os registros (inclusive os ja carregados via
+            # _load num resume), senao bindings antigos voltam a serializar e o
+            # MemoryError persiste em runs retomados.
+            for r in list(off_i.values()) + list(on_i.values()):
+                _lean(r)
             off_path.write_text(json.dumps(list(off_i.values()), indent=2, default=str,
                                            ensure_ascii=True), encoding="utf-8")
             on_path.write_text(json.dumps(list(on_i.values()), indent=2, default=str,
@@ -112,10 +128,10 @@ def main() -> int:
         for q in pending:
             qid = q.get("id")
             if qid not in off_i:
-                off_i[qid] = _evalo(off_pipe, [q], use_validation=True)[0]
+                off_i[qid] = _lean(_evalo(off_pipe, [q], use_validation=True)[0])
                 _save()  # incremental: sobrevive a kill por timeout do tool
             if qid not in on_i:
-                on_i[qid] = _evalo(on_pipe, [q], use_validation=True)[0]
+                on_i[qid] = _lean(_evalo(on_pipe, [q], use_validation=True)[0])
                 _save()
 
     # Diff honesto: so questoes concluidas em AMBOS os passes

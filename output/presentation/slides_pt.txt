@@ -199,7 +199,7 @@ O usuário perguntou em inglês simples — o sistema consultou 3 bancos de dado
 
 
 Como avaliamos o sistema
-Criamos um gold standard: 52 perguntas com respostas esperadas verificadas por 2 anotadores.
+Criamos um gold standard: 52 perguntas com respostas esperadas verificadas por um anotador especialista.
 
 Fácil
 13 perguntas

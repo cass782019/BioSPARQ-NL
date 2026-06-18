@@ -321,7 +321,7 @@ texto(sl, "The user asked in plain English — the system queried 3 databases an
 # ============================================================
 sl = slide_novo()
 titulo_slide(sl, "How We Evaluated the System")
-texto(sl, "We created a gold standard: 52 questions with expected answers verified by 2 annotators.", 0.5, 1.75, 12.3, 0.55, size=19, color=CINZA)
+texto(sl, "We created a gold standard: 52 questions with expected answers verified by a single expert annotator.", 0.5, 1.75, 12.3, 0.55, size=19, color=CINZA)
 for i, (nivel, n, desc, cor) in enumerate([
     ("Easy",   "13 questions", "1 graph, 1 entity\nEx: symptoms of diabetes", RGBColor(0x66, 0xBB, 0x6A)),
     ("Medium", "18 questions", "2 graphs, multiple entities\nEx: diseases with 5+ symptoms", LARANJA),
