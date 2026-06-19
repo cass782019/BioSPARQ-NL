@@ -296,6 +296,29 @@ Claude Sonnet   & 82,7\% & 46,2\% & $-$36,5pp \\
 
 \textbf{Privacidade vs.\ precis\~{a}o.} O \textit{gap} local--comercial (36,5pp; Gemma 46,2\% vs.\ Claude 82,7\%) define o \textit{trade-off} LGPD, mas o Qwen3-VL-8B (78,8\%, a 3,9pp) sugere que ele se fecha rapidamente em hardware acess\'{i}vel ($\geq$8GB VRAM).
 
+\textbf{M\'{e}tricas exatas (P/R/F1).} A Tabela~\ref{tab:f1} compara o proxy de corre\c{c}\~{a}o (\texttt{expected\_min\_results}) com m\'{e}tricas \textit{macro} P/R/F1 de \textit{exact-match}, obtidas confrontando os bindings retornados aos \textit{gold sets} (consultas de refer\^{e}ncia executadas no Fuseki). O F1 \'{e} sistematicamente inferior ao proxy --- que mede sobretudo \textit{recall} de cardinalidade m\'{i}nima e superestima a corre\c{c}\~{a}o sem\^{a}ntica. A ordena\c{c}\~{a}o chega a inverter: o Llama3-Med42-8B, com corre\c{c}\~{a}o-proxy (67,3\%) maior que o OpenBioLLM-8B (57,7\%), tem F1 \emph{menor} (0,25 vs 0,37), refor\c{c}ando que o proxy deve ser lido como limite superior otimista (Se\c{c}\~{a}o~\ref{sec:limitacoes}).
+
+\begin{table}[H]
+\centering
+\caption{M\'{e}tricas exatas (\textit{macro} P/R/F1, \textit{exact-match} contra os \textit{gold sets}) versus o proxy de corre\c{c}\~{a}o --- 52 quest\~{o}es.}
+\label{tab:f1}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Modelo} & \textbf{Corre\c{c}\~{a}o} & \textbf{P} & \textbf{R} & \textbf{F1} \\
+\midrule
+BioGPT 1.5B$^*$        &  0,0\% & 0,06 & 0,06 & 0,06 \\
+BioMedLM 2.7B$^*$      &  0,0\% & 0,06 & 0,06 & 0,06 \\
+Gemma 3 4B             & 46,2\% & 0,19 & 0,20 & 0,20 \\
+OpenBioLLM-8B          & 57,7\% & 0,37 & 0,37 & 0,37 \\
+Llama3-Med42-8B        & 67,3\% & 0,25 & 0,27 & 0,25 \\
+Qwen3-VL-8B            & 78,8\% & 0,47 & 0,47 & 0,47 \\
+\textbf{Claude Sonnet} & \textbf{82,7\%} & \textbf{0,51} & \textbf{0,52} & \textbf{0,51} \\
+\bottomrule
+\multicolumn{5}{l}{$^*$GPT-2 \textit{style}; F1 residual reflete pares vazio--vazio.}
+\end{tabular}
+\end{table}
+
 \subsection{Estudo de Abla\c{c}\~{a}o}
 \label{sec:ablacao}
 
@@ -339,7 +362,7 @@ O resultado medido contraria a proje\c{c}\~{a}o: a materializa\c{c}\~{a}o, isola
 \subsection{Limita\c{c}\~{o}es}
 \label{sec:limitacoes}
 
-\textbf{Hardware}: apenas modelos $\leq$4B operam na GPU de 8GB sem degrada\c{c}\~{a}o; o Qwen 3.5 9B foi 15$\times$ mais lento e avaliado apenas nas 30 quest\~{o}es prim\'{a}rias. O Nemotron Nano n\~{a}o foi avaliado de forma confi\'{a}vel na rodada ampliada de 52 quest\~{o}es (degrada\c{c}\~{a}o de desempenho na corrida mais longa, atribu\'{i}da a \textit{thermal throttling} e n\~{a}o a uma regress\~{a}o do modelo); por isso o achado de que o tamanho n\~{a}o prediz isoladamente o desempenho \'{e} ancorado na compara\c{c}\~{a}o controlada de 30 quest\~{o}es. \textbf{Conven\c{c}\~{o}es idiossincr\'{a}ticas}: a incompatibilidade MIM:/OMIM: contribui para parte das 9 falhas irredut\'{i}veis. \textbf{Falhas silenciosas}: nas falhas dos modelos locais (conjunto controlado de 30 quest\~{o}es), \textbf{45,9\%} (17/37) s\~{a}o consultas sintaticamente v\'{a}lidas que executaram com sucesso mas retornaram zero resultados, sem sinal de erro ao usu\'{a}rio (no conjunto ampliado de 52 quest\~{o}es, 23,2\%, 26/112). \textbf{M\'{e}trica e vari\^{a}ncia}: as taxas de corre\c{c}\~{a}o usam o proxy \texttt{expected\_min\_results} (\textit{recall}); precis\~{a}o e F1 exatos exigem os conjuntos-resposta \textit{gold} executados no Fuseki e ficam como trabalho futuro. Os resultados s\~{a}o de uma \'{u}nica execu\c{c}\~{a}o por modelo; diferen\c{c}as pequenas n\~{a}o s\~{a}o distingu\'{i}veis do ru\'{i}do estoc\'{a}stico (abaixo), e intervalos de confian\c{c}a multi-corrida s\~{a}o trabalho futuro. \textbf{Variabilidade estoc\'{a}stica}: o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas (\texttt{temperature=0.1}). \textbf{T2}: medido (Se\c{c}\~{a}o~\ref{sec:t2resultados}), n\~{a}o melhora a corre\c{c}\~{a}o no \textit{upper bound}; seu valor \'{e} infraestrutural. Subproduto de qualidade de dados: a canonicaliza\c{c}\~{a}o dos literais HPOA (\texttt{OMIM:}$\to$\texttt{MIM:}, \texttt{ORPHA:}$\to$\texttt{ORDO:}) elimina o \texttt{BIND}/\texttt{REPLACE} (\textit{join} direto reproduz os 71 fen\'{o}tipos de Marfan).
+\textbf{Hardware}: apenas modelos $\leq$4B operam na GPU de 8GB sem degrada\c{c}\~{a}o; o Qwen 3.5 9B foi 15$\times$ mais lento e avaliado apenas nas 30 quest\~{o}es prim\'{a}rias. O Nemotron Nano n\~{a}o foi avaliado de forma confi\'{a}vel na rodada ampliada de 52 quest\~{o}es (degrada\c{c}\~{a}o de desempenho na corrida mais longa, atribu\'{i}da a \textit{thermal throttling} e n\~{a}o a uma regress\~{a}o do modelo); por isso o achado de que o tamanho n\~{a}o prediz isoladamente o desempenho \'{e} ancorado na compara\c{c}\~{a}o controlada de 30 quest\~{o}es. \textbf{Conven\c{c}\~{o}es idiossincr\'{a}ticas}: a incompatibilidade MIM:/OMIM: contribui para parte das 9 falhas irredut\'{i}veis. \textbf{Falhas silenciosas}: nas falhas dos modelos locais (conjunto controlado de 30 quest\~{o}es), \textbf{45,9\%} (17/37) s\~{a}o consultas sintaticamente v\'{a}lidas que executaram com sucesso mas retornaram zero resultados, sem sinal de erro ao usu\'{a}rio (no conjunto ampliado de 52 quest\~{o}es, 23,2\%, 26/112). \textbf{M\'{e}trica e vari\^{a}ncia}: as taxas de corre\c{c}\~{a}o usam o proxy \texttt{expected\_min\_results}, que superestima a corre\c{c}\~{a}o sem\^{a}ntica; as m\'{e}tricas exatas P/R/F1 (Tabela~\ref{tab:f1}) s\~{a}o sistematicamente menores e constituem a leitura conservadora. Os resultados s\~{a}o de uma \'{u}nica execu\c{c}\~{a}o por modelo; diferen\c{c}as pequenas n\~{a}o s\~{a}o distingu\'{i}veis do ru\'{i}do estoc\'{a}stico, e intervalos de confian\c{c}a multi-corrida s\~{a}o trabalho futuro. \textbf{Variabilidade estoc\'{a}stica}: o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas (\texttt{temperature=0.1}). \textbf{T2}: medido (Se\c{c}\~{a}o~\ref{sec:t2resultados}), n\~{a}o melhora a corre\c{c}\~{a}o no \textit{upper bound}; seu valor \'{e} infraestrutural. Subproduto de qualidade de dados: a canonicaliza\c{c}\~{a}o dos literais HPOA (\texttt{OMIM:}$\to$\texttt{MIM:}, \texttt{ORPHA:}$\to$\texttt{ORDO:}) elimina o \texttt{BIND}/\texttt{REPLACE} (\textit{join} direto reproduz os 71 fen\'{o}tipos de Marfan).
 
 \subsection{Conclus\~{a}o}
 \label{sec:conclusao}
