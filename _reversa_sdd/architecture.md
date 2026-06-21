@@ -127,7 +127,7 @@ Nenhum pipeline de CI detectado. Tests, gates e avaliação são executados manu
 ### DT-04 — CORS hardcoded para localhost
 🟢 **CONFIRMADO** — `src/api/server.py`
 
-Permitidos apenas `localhost:5173` e `localhost:3000`. Qualquer deploy em outro domínio requer alteração de código.
+Permitidos `localhost:5666` (dev atual), `localhost:5173` e `localhost:3000`. Qualquer deploy em outro domínio requer alteração de código.
 
 **Impacto:** Baixo (sistema é prova de conceito acadêmica).
 

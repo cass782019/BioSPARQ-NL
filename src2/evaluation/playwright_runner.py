@@ -1,4 +1,4 @@
-"""Playwright runner: testa perguntas do gold standard via frontend (porta 3000).
+"""Playwright runner: testa perguntas do gold standard via frontend (porta 5666; override via env FRONTEND_URL).
 
 Uma a uma, espera a resposta chegar, intercepta a chamada /api/ask e loga
 o JSON completo (entidades, SPARQL, validacao, execucao, timing) em JSONL
@@ -27,7 +27,7 @@ SUMMARY_PATH = "output2/playwright_summary.json"
 REGRESSION_LOG_PATH = "output2/regression_log.jsonl"
 REGRESSION_SUMMARY_PATH = "output2/regression_summary.json"
 SCREENSHOTS_DIR = "output2/playwright_screenshots"
-FRONTEND_URL = "http://localhost:3000"
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:5666")
 INPUT_PLACEHOLDER = "Faca uma pergunta em linguagem natural..."
 
 

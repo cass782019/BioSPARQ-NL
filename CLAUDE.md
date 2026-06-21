@@ -140,7 +140,7 @@ c:\Users\cass7\proj1\
 
 **ClaudeCLIBackend** (`src2/pipeline/llm_backends.py`): usa o `claude` CLI em modo subprocesso (`--print`) com a sessão OAuth já autenticada no Claude Code — não precisa de `ANTHROPIC_API_KEY`. Para isolar o benchmark, roda em diretório temporário fora de `proj1/` (evita descoberta automática deste CLAUDE.md) e passa `--disable-slash-commands`.
 
-**Playwright runner** (`src2/evaluation/playwright_runner.py`): testa as 30 questões diretamente via frontend na porta 3000, intercepta chamadas `/api/ask` e salva o JSON completo (entidades, SPARQL, validação, timing) em `output2/playwright_log.jsonl`. Suporta `--limit N`, `--ids Q01 Q05`, `--headed` e `--screenshots`.
+**Playwright runner** (`src2/evaluation/playwright_runner.py`): testa as 30 questões diretamente via frontend na porta 5666 (override: env `FRONTEND_URL`), intercepta chamadas `/api/ask` e salva o JSON completo (entidades, SPARQL, validação, timing) em `output2/playwright_log.jsonl`. Suporta `--limit N`, `--ids Q01 Q05`, `--headed` e `--screenshots`.
 
 `src2/evaluation/run_all_models.py` salva em `output2/` (não em `output/`).
 
@@ -197,12 +197,12 @@ PATH="/c/Program Files/Eclipse Adoptium/jdk-21.0.10.7-hotspot/bin:$PATH" \
 # 3. Backend FastAPI (terminal 2)
 cd c:/Users/cass7/proj1
 HF_HUB_DISABLE_XET=1 PYTHONPATH=. \
-  .venv/Scripts/python.exe -m uvicorn src.api.server:app --port 8000
+  .venv/Scripts/python.exe -m uvicorn src.api.server:app --port 9990   # override: API_PORT
 
 # 4. Frontend React (terminal 3)
 cd c:/Users/cass7/proj1/frontend
 npx vite dev
-# Abrir http://localhost:5173
+# Abrir http://localhost:5666
 ```
 
 ---

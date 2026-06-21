@@ -72,7 +72,7 @@ app = FastAPI(title="BioSPARQL-NL", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=["http://localhost:5666", "http://localhost:5173", "http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -240,4 +240,4 @@ async def ask(request: AskRequest):
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    uvicorn.run("src.api.server:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("src.api.server:app", host="0.0.0.0", port=int(os.environ.get("API_PORT", "9990")), reload=True)
