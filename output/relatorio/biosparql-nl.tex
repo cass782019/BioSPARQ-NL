@@ -243,6 +243,24 @@ Qwen 3.5 9B  & 0,0\%  & 50,0\% & +50,0pp & 2,23 \\
 
 O Nemotron Nano (4B) alcan\c{c}ou 80\% de corre\c{c}\~{a}o, superando tanto o Gemma 3 (4B, 46,7\%) quanto o Qwen 3.5 (9B, 50,0\%), o que indica que o n\'{u}mero de par\^{a}metros n\~{a}o prediz isoladamente o desempenho neste conjunto controlado. O Qwen 3.5 apresenta o caso mais dr\'{a}stico de depend\^{e}ncia da valida\c{c}\~{a}o: sem o la\c{c}o de autocorre\c{c}\~{a}o, 0\% de corre\c{c}\~{a}o; com ele (2,23 tentativas m\'{e}dias), 50,0\%. Pelo \textit{trade-off} tempo/qualidade (Tabela~\ref{tab:multimodelo}), o Nemotron oferece o melhor equil\'{i}brio para uso interativo.
 
+Por dificuldade (Tabela~\ref{tab:dificuldade}), o Nemotron \'{e} uniformemente robusto (80\% nos tr\^{e}s n\'{i}veis), o Gemma degrada (60\%$\to$40\%$\to$40\%) e o Qwen \'{e} n\~{a}o-mon\'{o}tono (dif\'{i}cil 70\%, m\'{e}dio 30\%). Quatro quest\~{o}es --- Q09, Q14, Q16 e Q30 --- falham nos \textbf{tr\^{e}s} modelos; todas envolvem refer\^{e}ncias cruzadas idiossincr\'{a}ticas do DOID (\texttt{MIM:}/\texttt{OMIM:}, ORPHA) que LLMs gen\'{e}ricos n\~{a}o dominam sem ajuste de dom\'{i}nio.
+
+\begin{table}[H]
+\centering
+\caption{Taxa de corre\c{c}\~{a}o por dificuldade --- 30 quest\~{o}es, com valida\c{c}\~{a}o.}
+\label{tab:dificuldade}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Modelo} & \textbf{F\'{a}cil} & \textbf{M\'{e}dio} & \textbf{Dif\'{i}cil} \\
+\midrule
+Gemma 3 4B    & 60\% & 40\% & 40\% \\
+Nemotron Nano & 80\% & 80\% & 80\% \\
+Qwen 3.5 9B   & 50\% & 30\% & 70\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Rodada Ampliada (52 Quest\~{o}es, Sete Modelos)}
 \label{sec:zeroshot}
 
@@ -286,7 +304,7 @@ Claude Sonnet   & 82,7\% & 46,2\% & $-$36,5pp \\
 \end{tabular}
 \end{table}
 
-\textbf{Privacidade vs.\ precis\~{a}o.} O \textit{gap} local--comercial (36,5pp; Gemma 46,2\% vs.\ Claude 82,7\%) define o \textit{trade-off} LGPD, mas o Qwen3-VL-8B (78,8\%, a 3,9pp) sugere que ele pode estreitar em hardware acess\'{i}vel ($\geq$8GB VRAM), embora a vari\^{a}ncia entre os dois modelos n\~{a}o tenha sido medida.
+\textbf{Privacidade vs.\ precis\~{a}o.} O \textit{gap} de 36,5pp (Gemma 46,2\% vs.\ Claude 82,7\%) define o \textit{trade-off} LGPD; o Qwen3-VL-8B (78,8\%, a 3,9pp) sugere que ele estreita em hardware acess\'{i}vel ($\geq$8GB VRAM), com vari\^{a}ncia n\~{a}o medida.
 
 \textbf{Proxy vs.\ \textit{exact-match}.} A coluna F1 da Tabela~\ref{tab:zeroshot} (P/R \textit{macro} pr\'{o}ximos --- ex.: Claude 0,51/0,52, Qwen3-VL 0,47/0,47, Llama3-Med42 0,25/0,27) \'{e} sistematicamente inferior \`{a} corre\c{c}\~{a}o-proxy, que mede \textit{recall} de cardinalidade m\'{i}nima e a superestima. A ordem chega a inverter: o Llama3-Med42-8B (proxy 67,3\%, F1 0,25) fica \emph{abaixo} do OpenBioLLM-8B (57,7\%, F1 0,37), logo o proxy deve ser lido como limite superior otimista (Se\c{c}\~{a}o~\ref{sec:limitacoes}).
 
@@ -333,7 +351,7 @@ O resultado medido contraria a proje\c{c}\~{a}o: a materializa\c{c}\~{a}o, isola
 \subsection{Limita\c{c}\~{o}es}
 \label{sec:limitacoes}
 
-\textbf{Hardware}: apenas modelos $\leq$4B operam na GPU de 8GB sem degrada\c{c}\~{a}o; o Qwen 3.5 9B foi 15$\times$ mais lento e avaliado apenas nas 30 quest\~{o}es prim\'{a}rias. O Nemotron Nano n\~{a}o foi avaliado de forma confi\'{a}vel na rodada ampliada de 52 quest\~{o}es (degrada\c{c}\~{a}o de desempenho na corrida mais longa, atribu\'{i}da a \textit{thermal throttling} e n\~{a}o a uma regress\~{a}o do modelo); por isso o achado de que o tamanho n\~{a}o prediz isoladamente o desempenho \'{e} ancorado na compara\c{c}\~{a}o controlada de 30 quest\~{o}es. \textbf{Conven\c{c}\~{o}es idiossincr\'{a}ticas}: a incompatibilidade MIM:/OMIM: contribui para parte das 9 falhas irredut\'{i}veis. \textbf{Falhas silenciosas}: nas falhas dos modelos locais (conjunto controlado de 30 quest\~{o}es), \textbf{45,9\%} (17/37) s\~{a}o consultas sintaticamente v\'{a}lidas que executaram com sucesso mas retornaram zero resultados, sem sinal de erro ao usu\'{a}rio (no conjunto ampliado de 52 quest\~{o}es, 23,2\%, 26/112). \textbf{M\'{e}trica e vari\^{a}ncia}: as taxas de corre\c{c}\~{a}o usam o proxy \texttt{expected\_min\_results}, que superestima a corre\c{c}\~{a}o sem\^{a}ntica; as m\'{e}tricas exatas P/R/F1 (coluna F1 da Tabela~\ref{tab:zeroshot}) s\~{a}o sistematicamente menores e constituem a leitura conservadora. Os resultados s\~{a}o de uma \'{u}nica execu\c{c}\~{a}o por modelo; diferen\c{c}as pequenas n\~{a}o s\~{a}o distingu\'{i}veis do ru\'{i}do estoc\'{a}stico (o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas a \texttt{temperature=0.1}); intervalos de confian\c{c}a multi-corrida s\~{a}o trabalho futuro. \textbf{T2}: subproduto de qualidade de dados (pr\'{e}-processamento \textit{offline}, independente do racioc\'{i}nio T2): a canonicaliza\c{c}\~{a}o dos literais HPOA (\texttt{OMIM:}$\to$\texttt{MIM:}, \texttt{ORPHA:}$\to$\texttt{ORDO:}) elimina o \texttt{BIND}/\texttt{REPLACE} (\textit{join} direto reproduz os 71 fen\'{o}tipos de Marfan).
+\textbf{Hardware}: apenas modelos $\leq$4B operam na GPU de 8GB sem degrada\c{c}\~{a}o; o Qwen 3.5 9B foi 15$\times$ mais lento e avaliado apenas nas 30 quest\~{o}es prim\'{a}rias. O Nemotron Nano n\~{a}o foi avaliado de forma confi\'{a}vel na rodada ampliada de 52 quest\~{o}es (degrada\c{c}\~{a}o de desempenho na corrida mais longa, atribu\'{i}da a \textit{thermal throttling} e n\~{a}o a uma regress\~{a}o do modelo); por isso o achado de que o tamanho n\~{a}o prediz isoladamente o desempenho \'{e} ancorado na compara\c{c}\~{a}o controlada de 30 quest\~{o}es. \textbf{Falhas silenciosas}: nas falhas dos modelos locais (conjunto controlado de 30 quest\~{o}es), \textbf{45,9\%} (17/37) s\~{a}o consultas sintaticamente v\'{a}lidas que executaram com sucesso mas retornaram zero resultados, sem sinal de erro ao usu\'{a}rio (no conjunto ampliado de 52 quest\~{o}es, 23,2\%, 26/112). \textbf{M\'{e}trica e vari\^{a}ncia}: as taxas de corre\c{c}\~{a}o usam o proxy \texttt{expected\_min\_results}, que superestima a corre\c{c}\~{a}o sem\^{a}ntica; as m\'{e}tricas exatas P/R/F1 (coluna F1 da Tabela~\ref{tab:zeroshot}) s\~{a}o sistematicamente menores e constituem a leitura conservadora. Os resultados s\~{a}o de uma \'{u}nica execu\c{c}\~{a}o por modelo; diferen\c{c}as pequenas n\~{a}o s\~{a}o distingu\'{i}veis do ru\'{i}do estoc\'{a}stico (o Gemma 3 4B variou $\pm$3 quest\~{o}es entre execu\c{c}\~{o}es id\^{e}nticas a \texttt{temperature=0.1}); intervalos de confian\c{c}a multi-corrida s\~{a}o trabalho futuro. \textbf{T2}: subproduto de qualidade de dados (pr\'{e}-processamento \textit{offline}, independente do racioc\'{i}nio T2): a canonicaliza\c{c}\~{a}o dos literais HPOA elimina o \texttt{BIND}/\texttt{REPLACE} (\textit{join} direto reproduz os 71 fen\'{o}tipos de Marfan).
 
 \subsection{Conclus\~{a}o}
 \label{sec:conclusao}
@@ -343,7 +361,7 @@ Este trabalho apresentou o BioSPARQL-NL, um dos primeiros pipelines NL$\rightarr
 %% ============================================================
 
 {\scriptsize
-\renewcommand{\baselinestretch}{0.64}\selectfont
+\renewcommand{\baselinestretch}{0.80}\selectfont
 \let\oldthebibliography\thebibliography
 \renewcommand{\thebibliography}[1]{%
   \oldthebibliography{#1}%
