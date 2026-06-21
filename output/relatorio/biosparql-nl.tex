@@ -243,23 +243,7 @@ Qwen 3.5 9B  & 0,0\%  & 50,0\% & +50,0pp & 2,23 \\
 
 O Nemotron Nano (4B) alcan\c{c}ou 80\% de corre\c{c}\~{a}o, superando tanto o Gemma 3 (4B, 46,7\%) quanto o Qwen 3.5 (9B, 50,0\%), o que indica que o n\'{u}mero de par\^{a}metros n\~{a}o prediz isoladamente o desempenho neste conjunto controlado. O Qwen 3.5 apresenta o caso mais dr\'{a}stico de depend\^{e}ncia da valida\c{c}\~{a}o: sem o la\c{c}o de autocorre\c{c}\~{a}o, 0\% de corre\c{c}\~{a}o; com ele (2,23 tentativas m\'{e}dias), 50,0\%. Pelo \textit{trade-off} tempo/qualidade (Tabela~\ref{tab:multimodelo}), o Nemotron oferece o melhor equil\'{i}brio para uso interativo.
 
-Por dificuldade (Tabela~\ref{tab:dificuldade}), o Nemotron \'{e} uniformemente robusto (80\% nos tr\^{e}s n\'{i}veis), o Gemma degrada (60\%$\to$40\%$\to$40\%) e o Qwen \'{e} n\~{a}o-mon\'{o}tono (dif\'{i}cil 70\%, m\'{e}dio 30\%). Quatro quest\~{o}es --- Q09, Q14, Q16 e Q30 --- falham nos \textbf{tr\^{e}s} modelos; todas envolvem refer\^{e}ncias cruzadas idiossincr\'{a}ticas do DOID (\texttt{MIM:}/\texttt{OMIM:}, ORPHA) que LLMs gen\'{e}ricos n\~{a}o dominam sem ajuste de dom\'{i}nio.
-
-\begin{table}[H]
-\centering
-\caption{Taxa de corre\c{c}\~{a}o por dificuldade --- 30 quest\~{o}es, com valida\c{c}\~{a}o.}
-\label{tab:dificuldade}
-\small
-\begin{tabular}{lccc}
-\toprule
-\textbf{Modelo} & \textbf{F\'{a}cil} & \textbf{M\'{e}dio} & \textbf{Dif\'{i}cil} \\
-\midrule
-Gemma 3 4B    & 60\% & 40\% & 40\% \\
-Nemotron Nano & 80\% & 80\% & 80\% \\
-Qwen 3.5 9B   & 50\% & 30\% & 70\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+Por dificuldade (30 quest\~{o}es, com valida\c{c}\~{a}o), o Nemotron \'{e} uniformemente robusto (f\'{a}cil/m\'{e}dio/dif\'{i}cil = 80\%/80\%/80\%), o Gemma degrada (60\%/40\%/40\%) e o Qwen \'{e} n\~{a}o-mon\'{o}tono (50\%/30\%/70\%, forte no dif\'{i}cil). Quatro quest\~{o}es --- Q09, Q14, Q16 e Q30 --- falham nos \textbf{tr\^{e}s} modelos; todas envolvem refer\^{e}ncias cruzadas idiossincr\'{a}ticas do DOID (\texttt{MIM:}/\texttt{OMIM:}, ORPHA) que LLMs gen\'{e}ricos n\~{a}o dominam sem ajuste de dom\'{i}nio.
 
 \subsection{Rodada Ampliada (52 Quest\~{o}es, Sete Modelos)}
 \label{sec:zeroshot}
