@@ -88,3 +88,43 @@ def test_check_scoped_rejects_select_bindings():
     c = SemanticChecker()
     with pytest.raises(TypeError):
         c.check_scoped([{"s": "x"}], ["data/doid.owl"], ["urn:x"])
+
+
+def test_check_scoped_cleans_up_module_tempfiles(tmp_path):
+    """Anti-leak: o finally remove os modulos STAR (NamedTemporaryFile delete=False)."""
+    from pathlib import Path
+    c = SemanticChecker()
+    fake_mod = tmp_path / "m.owl"
+    fake_mod.write_text("<owl/>", encoding="utf-8")
+    captured = {}
+
+    def spy_check(abox_path, modules):
+        captured["modules"] = list(modules)
+        # os arquivos ainda devem existir durante o reason
+        assert all(Path(m).exists() for m in modules)
+        return (True, [])
+
+    with patch.object(c, "_extract_star_module", return_value=fake_mod), \
+         patch.object(c, "check", side_effect=spy_check):
+        # abox=None + strip_imports=False: exercita o caminho TBox-only sem crashar
+        consistent, expl = c.check_scoped(None, ["data/doid.owl"], ["urn:x"],
+                                          strip_imports=False)
+    assert consistent is True
+    assert captured["modules"]
+    for m in captured["modules"]:
+        assert not Path(m).exists(), f"modulo temporario vazou: {m}"
+
+
+def test_check_scoped_coerces_strip_imports_when_abox_none(tmp_path):
+    """abox=None + strip_imports=True: coage para False (nao chama _maybe_strip_imports,
+    que quebraria tentando parsear None como arquivo)."""
+    c = SemanticChecker()
+    fake_mod = tmp_path / "m.owl"
+    fake_mod.write_text("<owl/>", encoding="utf-8")
+    with patch.object(c, "_extract_star_module", return_value=fake_mod), \
+         patch.object(c, "_maybe_strip_imports",
+                      side_effect=AssertionError("nao deveria ser chamado com abox=None")), \
+         patch.object(c, "check", return_value=(True, [])):
+        consistent, _ = c.check_scoped(None, ["data/doid.owl"], ["urn:x"],
+                                       strip_imports=True)
+    assert consistent is True

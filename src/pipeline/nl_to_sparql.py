@@ -17,6 +17,11 @@ from src.t2.verbalizer import FeedbackVerbalizer
 
 logger = logging.getLogger(__name__)
 
+# Limite do cache de explicacoes semanticas (evita crescimento ilimitado em API/batch).
+_SEMANTIC_CACHE_MAX = 1024
+# Sentinela de cache-miss: distingue "ausente" de um valor cacheado None (curto-circuito).
+_CACHE_MISS = object()
+
 
 class BioSPARQLPipeline:
     def __init__(self, config=None, backend_factory=None):
@@ -101,6 +106,15 @@ class BioSPARQLPipeline:
 
         # T2: verbalizer do loop semantico (Componente D); None quando T2 off
         self.verbalizer = FeedbackVerbalizer() if self.config.get("enable_t2") else None
+
+        # T2 (F007): checker DL HermiT (Componente C) no loop vivo. Gate SEPARADO de
+        # enable_t2 -> default off mantem o comportamento medido (so retry hint)
+        # byte-identico. So liga se snapshots de ontologia + lib/robot.jar existem.
+        self.checker = None
+        self._semantic_cache = {}
+        self._semantic_tbox = []
+        if self.config.get("enable_t2") and self.config.get("enable_semantic_check"):
+            self._init_semantic_checker()
 
         # Embedder (carregado lazy)
         self._embedder = None
@@ -420,6 +434,115 @@ REGRAS:
         "(4) NAO use doid:, hpo: como prefixos."
     )
 
+    def _init_semantic_checker(self) -> None:
+        """Instancia o Componente C (SemanticChecker) se as dependencias existirem.
+
+        Degrada honesto: faltando snapshots de ontologia ou lib/robot.jar, deixa
+        self.checker = None + um WARNING, e o loop usa apenas o retry hint (comportamento
+        atual). Import local de SemanticChecker -> a base do pipeline nao depende de ROBOT.
+        """
+        from pathlib import Path
+
+        # Idempotente: parte sempre de estado limpo. Se chamado de novo apos um init
+        # bem-sucedido com deps agora ausentes, degrada honesto para checker=None
+        # (nao mantem checker/tbox antigos). Limpa o cache: vereditos dependem do tbox,
+        # que pode ter mudado entre reinits.
+        self.checker = None
+        self._semantic_tbox = []
+        self._semantic_cache.clear()
+        tbox = self.config.get("semantic_check_tbox", ["data/doid.owl", "data/hp.owl"])
+        # Exige TODAS as ontologias configuradas: raciocinar sobre um tbox parcial
+        # (so doid ou so hp) daria veredito sobre ontologia incompleta -> degrada honesto.
+        missing = [p for p in tbox if not Path(p).exists()]
+        # ROBOT ok se um wrapper customizado foi configurado OU o jar padrao existe.
+        robot_ok = bool(self.config.get("robot_script")) or Path("lib/robot.jar").exists()
+        if missing or not robot_ok:
+            # Separa os dois motivos para a mensagem nao ficar ambigua quando so um falha.
+            # str(p): semantic_check_tbox pode vir com pathlib.Path -> join exige strings.
+            reasons = []
+            if missing:
+                reasons.append("ontologia(s): " + ", ".join(str(p) for p in missing))
+            if not robot_ok:
+                reasons.append("ROBOT (lib/robot.jar)")
+            logger.warning("T2 semantic check desligado: faltam %s; usando apenas o "
+                           "retry hint.", "; ".join(reasons))
+            return
+        try:
+            from src.t2.checker import SemanticChecker
+            self.checker = SemanticChecker(
+                robot_script=self.config.get("robot_script"),
+                reasoner="HermiT",
+                timeout=self.config.get("semantic_check_timeout", 20),
+            )
+            self._semantic_tbox = tbox
+            logger.info("T2 semantic check ON: tbox=%s", tbox)
+        except Exception as e:  # noqa: BLE001 - degradacao honesta, nunca quebra o init
+            logger.warning("Falha ao instanciar SemanticChecker (%s: %s); usando hint.",
+                           type(e).__name__, e)
+            self.checker = None
+
+    def _semantic_explanation(self, sparql_query: str, bindings: list):
+        """Componente C (F007) no loop: roda HermiT sobre um modulo STAR semeado pela
+        query e devolve a lista de axiomas de inconsistencia (para o Componente D
+        verbalizar), [] se consistente, ou None se o check nao pode rodar/falhou.
+
+        Cache por sha256(sparql) -- VALIDO apenas no ramo de 0-resultados (bindings
+        vazios). Se este metodo for reusado com bindings nao-vazios, incluir os bindings
+        na chave do cache.
+
+        Honestidade (espelha scripts/check_consistency.py): qualquer timeout/OOM/erro de
+        ROBOT -> WARNING + None (fallback p/ semantic_hint), nunca derruba o pipeline.
+        """
+        import hashlib
+
+        # Cache valido apenas quando bindings esta vazio (ramo 0-resultados). Com
+        # bindings nao-vazios o resultado dependeria das linhas -> nao usa nem grava.
+        cacheable = not bindings
+        key = hashlib.sha256((sparql_query or "").encode("utf-8")).hexdigest()
+        if cacheable:
+            # dict.get e atomico (GIL) -> evita o race check-then-index ('in' seguido de
+            # '[]') que outra thread poderia furar com uma evicção, gerando KeyError.
+            cached = self._semantic_cache.get(key, _CACHE_MISS)
+            if cached is not _CACHE_MISS:
+                return cached
+
+        result = None
+        definitive = False  # True so quando o checker realmente rodou e deu veredito
+        try:
+            from src.t2.abox_builder import build_abox_and_seeds
+            abox, seeds = build_abox_and_seeds(sparql_query, bindings)
+            if abox is None and not seeds:
+                result = None  # nada a checar -> sem chamada ROBOT (curto-circuito barato)
+            else:
+                # strip_imports so faz sentido com abox concreto. Com abox=None (caso
+                # comum: query so com subClassOf -> seeds, sem rdf:type) o check e
+                # TBox-only sobre o modulo STAR semeado; passar strip_imports=True faria
+                # check_scoped tentar parsear None como arquivo e quebrar.
+                consistent, explanation = self.checker.check_scoped(
+                    abox, self._semantic_tbox, seeds,
+                    strip_imports=abox is not None)
+                result = [] if consistent else explanation
+                definitive = True
+        except Exception as e:  # noqa: BLE001 - garantia: o check NUNCA quebra o pipeline
+            logger.warning("Semantic check falhou (%s: %s); fallback p/ hint.",
+                           type(e).__name__, e)
+            result = None  # falha transitoria (timeout/OOM) -> NAO cacheia -> re-tenta
+
+        # So cacheia veredito definitivo (ROBOT rodou): falha transitoria e curto-circuito
+        # barato ficam de fora. Evicção defensiva: corrida benigna de cache (API/batch
+        # multi-thread) nunca deve quebrar o pipeline.
+        if cacheable and definitive:
+            # Bookkeeping de cache: sob corrida (len/next/pop entre threads) pode levantar
+            # StopIteration/RuntimeError/KeyError. Cache e otimizacao, nunca essencial ->
+            # qualquer falha aqui e engolida; jamais quebra o pipeline.
+            try:
+                if len(self._semantic_cache) >= _SEMANTIC_CACHE_MAX:
+                    self._semantic_cache.popitem()  # atomico (1 op); sem race de 2 passos
+                self._semantic_cache[key] = result
+            except Exception:  # noqa: BLE001 - cache e otimizacao, nunca derruba o pipeline
+                pass
+        return result
+
     def run(self, question: str, question_id: str = None) -> dict:
         """Pipeline completo com loop de validacao/correcao + semantic retry.
 
@@ -480,11 +603,24 @@ REGRAS:
                         f"Tentativa {attempt}: query valida mas 0 resultados, semantic retry..."
                     )
                     semantic_retry_used = True
-                    feedback = (
-                        self.verbalizer.semantic_hint(question, sparql_query)
-                        if self.verbalizer is not None
-                        else self.SEMANTIC_RETRY_FEEDBACK
-                    )
+                    # T2 F007+F008: se o checker DL (C) achar inconsistencia, o feedback
+                    # passa a ser a verbalizacao da justificativa (D.verbalize); senao cai
+                    # no hint estreito comprovado-seguro (semantic_hint). Checker
+                    # ausente/consistente/erro -> explanation vazia/None -> comportamento
+                    # byte-identico ao atual (so hint). NUNCA toca o system prompt.
+                    explanation = None
+                    if self.checker is not None and self.verbalizer is not None:
+                        explanation = self._semantic_explanation(
+                            sparql_query, result.get("results") or [])
+                    if explanation:
+                        logger.info(
+                            "T2 semantic check: inconsistente (%d axiomas) -> verbalize",
+                            len(explanation))
+                        feedback = self.verbalizer.verbalize(explanation)
+                    elif self.verbalizer is not None:
+                        feedback = self.verbalizer.semantic_hint(question, sparql_query)
+                    else:
+                        feedback = self.SEMANTIC_RETRY_FEEDBACK
                     last_result = result
                     last_query = sparql_query
                     last_validation = validation

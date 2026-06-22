@@ -112,9 +112,14 @@ class SemanticChecker:
         """
         if isinstance(abox, (list, dict)):
             raise TypeError("abox de SELECT (bindings) nao e RDF; ver check().")
+        # strip_imports so se aplica a um abox concreto. Com abox=None (check TBox-only
+        # sobre o modulo semeado) nao ha o que stripar, e _maybe_strip_imports tentaria
+        # parsear None como arquivo -> coage para False.
+        if abox is None:
+            strip_imports = False
         tmps: list = []
+        modules: list = []
         try:
-            modules = []
             for t in (tbox_paths or []):
                 with tempfile.TemporaryDirectory() as td_extract:
                     mod = self._extract_star_module(str(t), seed_terms,
@@ -127,7 +132,9 @@ class SemanticChecker:
             abox_path = self._maybe_strip_imports(abox, tmps) if strip_imports else abox
             return self.check(abox_path, modules)
         finally:
-            for m in tmps:
+            # Limpa o abox temporario (tmps) E os modulos STAR (modules):
+            # NamedTemporaryFile(delete=False) nao se auto-remove e vazaria por chamada.
+            for m in tmps + modules:
                 try:
                     Path(m).unlink()
                 except OSError:

@@ -13,9 +13,11 @@ ABLATION_CONFIGS = {
         "max_retries": 0,
     },
     # T2: comparacao controlada da camada semantica. t2_off e byte-identico ao
-    # full_pipeline (enable_t2 default False); t2_on liga urn:inferred + hint D.
+    # full_pipeline (enable_t2 default False); t2_on liga urn:inferred + hint D;
+    # t2_semantic adiciona o loop vivo C->D (HermiT no retry de 0-resultados, F007+F008).
     "t2_off": {"enable_t2": False},
     "t2_on": {"enable_t2": True},
+    "t2_semantic": {"enable_t2": True, "enable_semantic_check": True},
 }
 
 ABLATION_LABELS = {
@@ -27,4 +29,5 @@ ABLATION_LABELS = {
     "zero_shot": "Zero-shot",
     "t2_off": "T2 OFF",
     "t2_on": "T2 ON",
+    "t2_semantic": "T2 ON + Check",
 }
