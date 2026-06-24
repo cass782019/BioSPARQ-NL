@@ -61,3 +61,9 @@ lib/*.jar
 # Backups / copias pinadas regeneraveis
 *.pinned.bak
 output/relatorio/*-backup.tex
+
+# Dumps de avaliacao grandes (regeneraveis; fora do git p/ nao inflar historico)
+output/eval_z-ai_glm-5.2.json
+output/eval_z-ai_glm-5.2.contaminated.json
+output/t2ab_on.json
+output/t2ab_off.json
