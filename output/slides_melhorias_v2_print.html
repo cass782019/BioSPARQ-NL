@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioSPARQL-NL — Melhorias v2 vs v1</title>
+<style>
+  :root{
+    --bg:#0c1018; --bg2:#121826; --fg:#e8edf6; --muted:#9aa7bd;
+    --acc:#4cc9f0; --acc2:#80ffea; --good:#52e08a; --bad:#ff6b6b; --warn:#ffd166;
+    --card:#161e2e; --line:#26324a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;overflow:hidden}
+  #deck{height:100vh;width:100vw}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    justify-content:center;padding:6vh 8vw;animation:fade .35s ease}
+  .slide.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  h1{font-size:3.4rem;line-height:1.08;margin:0 0 .4em;
+    background:linear-gradient(90deg,var(--acc),var(--acc2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:2.2rem;margin:0 0 .6em;color:#fff}
+  h2 .k{color:var(--acc);font-weight:700}
+  p,li{font-size:1.3rem;line-height:1.55;color:var(--fg)}
+  .sub{color:var(--muted);font-size:1.35rem;max-width:60ch}
+  ul{margin:.3em 0 0;padding-left:1.2em}
+  li{margin:.45em 0}
+  .meta{color:var(--muted);font-size:1.05rem;margin-top:2.2em;line-height:1.7}
+  .pill{display:inline-block;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:.25em .9em;font-size:1rem;color:var(--acc2);margin:.2em .3em .2em 0}
+  table{border-collapse:collapse;margin-top:.4em;font-size:1.15rem;width:100%}
+  th,td{border:1px solid var(--line);padding:.5em .8em;text-align:center}
+  th{background:var(--bg2);color:var(--acc);font-weight:600}
+  td.l,th.l{text-align:left}
+  tr.hi td{background:rgba(82,224,138,.08);font-weight:600}
+  .good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+  .warn{color:var(--warn);font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;margin-top:.5em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1em 1.3em}
+  .card h3{margin:0 0 .35em;font-size:1.25rem;color:var(--acc2)}
+  .card p{font-size:1.08rem;color:var(--muted);margin:0}
+  .big{font-size:5rem;font-weight:800;color:var(--good);line-height:1}
+  .flow{font-size:1.25rem;color:var(--acc2);background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:.8em 1em;display:inline-block;margin-top:.6em}
+  code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.1em .45em;
+    color:var(--acc2);font-size:.95em}
+  .note{border-left:3px solid var(--warn);background:rgba(255,209,102,.07);
+    padding:.7em 1em;border-radius:0 10px 10px 0;margin-top:1em;font-size:1.1rem;color:var(--fg)}
+  footer{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;
+    align-items:center;padding:0 8vw;color:var(--muted);font-size:.95rem;pointer-events:none}
+  #bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--acc),var(--acc2));
+    width:0;transition:width .3s}
+  .hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.9rem}
+  .kbd{border:1px solid var(--line);border-radius:5px;padding:.05em .4em;background:var(--bg2)}
+</style>
+
+<style id="print-override">
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html, body { height: auto !important; overflow: visible !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #deck { height: auto !important; width: auto !important; }
+  #bar, footer, .hint { display: none !important; }
+  .slide { position: relative !important; inset: auto !important;
+    display: flex !important; width: 1280px; height: 720px;
+    page-break-after: always; break-after: page; animation: none !important; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+}
+</style>
+
+</head>
+<body>
+<div id="bar"></div>
+<div id="deck">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <h1>BioSPARQL-NL</h1>
+    <p class="sub">Roteiro de melhorias — <b>versão 2</b> em relação à versão 1</p>
+    <div class="meta">
+      Pipeline NL→SPARQL sobre ontologias biomédicas (DOID + HPO + HPOA)<br>
+      Cassiano R. N. Moralles · orient. Sandro J. Rigo · PPGCA — UNISINOS
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <h2>O que o sistema faz</h2>
+    <p class="sub">Pergunta em linguagem natural → consulta SPARQL validada → resposta explicada (XAI).</p>
+    <div class="flow">Pergunta NL → NER (scispaCy) → few-shot (FAISS) → LLM → [T1: valida + autocorrige] → Fuseki → XAI</div>
+    <div class="meta">Stack: FastAPI + React/Vite · Apache Jena Fuseki (TDB2) · LLMs locais (LM Studio) + Claude.</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <h2>v1 <span class="k">→</span> v2: o salto</h2>
+    <div class="grid">
+      <div class="card"><h3>Versão 1 — <code>src/</code></h3>
+        <p>LM Studio + Anthropic API. Gold de 30 questões. Avaliação só na pipeline.</p></div>
+      <div class="card"><h3>Versão 2 — <code>src2/</code> + T2</h3>
+        <p>Backend Claude via CLI OAuth, teste E2E real, gold 52q, correções, camada semântica neurosimbólica.</p></div>
+    </div>
+    <div class="meta">Dois eixos de evolução: <b>engenharia de avaliação</b> (src2) e <b>validação semântica</b> (T2).</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <h2>1 · Gold standard <span class="k">30 → 52</span> questões</h2>
+    <ul>
+      <li>v1: 10 easy / 10 medium / 10 hard</li>
+      <li>v2: <b>13 easy / 18 medium / 21 hard</b></li>
+      <li>Peso maior no <b>hard</b> → benchmark mais exigente e discriminante</li>
+    </ul>
+    <div class="meta">Cada questão com SPARQL de referência (gold) para scoring automático.</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <h2>2 · Novo backend: <span class="k">ClaudeCLIBackend</span></h2>
+    <ul>
+      <li>Roda Claude Sonnet via <code>claude</code> CLI em modo subprocesso (OAuth)</li>
+      <li><b>Sem <code>ANTHROPIC_API_KEY</code></b> — usa a sessão já autenticada</li>
+      <li>Isolado em diretório temporário (não vaza o CLAUDE.md do projeto)</li>
+    </ul>
+    <div class="meta">Dá acesso ao teto comercial sem custo de API para o benchmark.</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <h2>3 · Avaliação <span class="k">E2E via Playwright</span></h2>
+    <ul>
+      <li>v1 testava só a pipeline em Python</li>
+      <li>v2 testa pelo <b>frontend real</b> (porta 5666), intercepta <code>/api/ask</code></li>
+      <li>Salva entidades + SPARQL + validação + timing por questão</li>
+    </ul>
+    <div class="meta">Prova que a interface XAI funciona ponta-a-ponta, não só o core.</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <h2>4 · Correções no gemma-3-4b: <span class="good">+11,5 pp</span></h2>
+    <table>
+      <tr><th class="l">Cenário</th><th>Overall</th><th>Easy</th><th>Medium</th><th>Hard</th><th>Tempo</th></tr>
+      <tr><td class="l">baseline (sem correção)</td><td>46,2%</td><td>69%</td><td>50%</td><td>29%</td><td>18,9s</td></tr>
+      <tr class="hi"><td class="l">corrigido</td><td class="good">57,7%</td><td>77%</td><td class="good">72%</td><td>33%</td><td class="good">12,4s</td></tr>
+    </table>
+    <div class="note">Prompt engineering + filtro NER + pós-processamento. Maior ganho no <b>medium (+22pp)</b> e ficou <b>mais rápido</b>. Saldo +6 questões (11 recuperadas, 5 regrediram).</div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <h2>5 · Comparativo 4-way + <span class="k">upper bound</span></h2>
+    <table>
+      <tr><th class="l">Modelo</th><th>Overall</th><th>Hard</th><th>Sintaxe</th><th>Tempo</th></tr>
+      <tr><td class="l">baseline gemma-3-4b</td><td>46,2%</td><td>29%</td><td>92%</td><td>18,9s</td></tr>
+      <tr><td class="l">gemma-3-4b corrigido</td><td>57,7%</td><td>33%</td><td>90%</td><td>12,4s</td></tr>
+      <tr><td class="l">nemotron-3-nano-4b</td><td>36,5%</td><td>24%</td><td>54%</td><td>37,4s</td></tr>
+      <tr class="hi"><td class="l">Claude Sonnet (CLI)</td><td class="good">86,5%</td><td class="good">81%</td><td>100%</td><td>11,5s</td></tr>
+    </table>
+    <div class="meta">Claude ganha em 15 questões, <b>não perde nenhuma</b> vs gemma corrigido. Teto comercial 28pp acima do melhor local.</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <h2>6 · Camada <span class="k">T2</span> neurosimbólica</h2>
+    <p class="sub">Validação semântica (DL reasoning) ortogonal ao T1 sintático.</p>
+    <ul>
+      <li><b>Bridge <code>owl:sameAs</code></b> — resolve incompat. MIM/OMIM e ORPHA/ORDO → <code>data/bridge.ttl</code> citável</li>
+      <li><b>Materialização ELK</b> via ROBOT → named graph <code>urn:inferred</code> no Fuseki</li>
+      <li>A/B implementados; C/D em roadmap (F005–F009)</li>
+    </ul>
+    <div class="note">⚠️ O <b>loop semântico ao vivo</b> (C→D) dispara raro e acha 0 inconsistências — determinístico, ruído de throttling. Vender <b>bridge + materialização</b> (essas funcionam), não o loop.</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <h2>Como o sistema <span class="k">sobe</span></h2>
+    <p class="sub">4 serviços (startup manual, sem orquestrador único):</p>
+    <ul>
+      <li><b>Fuseki</b> :3030 — <code>java -jar fuseki-server.jar --tdb2 --loc=fuseki-db --update /biomedical</code></li>
+      <li><b>LM Studio</b> :1234 — app GUI, carregar modelo</li>
+      <li><b>Backend FastAPI</b> :9990 — <code>uvicorn src.api.server:app</code></li>
+      <li><b>Frontend Vite</b> :5666 — <code>npx vite dev</code></li>
+    </ul>
+    <div class="meta">Interface XAI em <code>http://localhost:5666</code>.</div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <h2>Resumo</h2>
+    <span class="pill">Gold 30 → 52</span>
+    <span class="pill">Claude via CLI OAuth</span>
+    <span class="pill">Teste E2E Playwright</span>
+    <span class="pill">+11,5pp correções</span>
+    <span class="pill">4-way + upper bound 86,5%</span>
+    <span class="pill">Camada T2 (bridge + ELK)</span>
+    <div class="meta" style="margin-top:1.6em">
+      v2 = avaliação mais rigorosa <b>+</b> validação semântica.<br>
+      Próximo: testes do branch timeout, fechar C/D do T2 (roadmap F005–F009).
+    </div>
+  </section>
+
+</div>
+
+<footer><span id="title">BioSPARQL-NL · Melhorias v2</span><span id="count"></span></footer>
+<div class="hint">← → ou <span class="kbd">Espaço</span> para navegar · <span class="kbd">F</span> tela cheia</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  const bar=document.getElementById('bar'), count=document.getElementById('count');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    bar.style.width=((i)/(slides.length-1)*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+  }
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){show(i+1);e.preventDefault();}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){show(i-1);e.preventDefault();}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  });
+  document.addEventListener('click',e=>{if(e.target.closest('.hint,footer'))return;show(i+1);});
+  show(0);
+</script>
+</body>
+</html>

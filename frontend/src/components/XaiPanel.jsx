@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import EntityBadges from './EntityBadges.jsx'
+import ImprovementsBar from './ImprovementsBar.jsx'
 import SparqlBlock from './SparqlBlock.jsx'
 import ValidationStatus from './ValidationStatus.jsx'
 import ResultsTable from './ResultsTable.jsx'
@@ -74,10 +75,14 @@ export default function XaiPanel({ data }) {
   }
 
   const entities = data.entities || data.ner_entities || []
-  const examples = data.examples || data.similar_examples || data.retrieved_examples || []
+  const examples = data.examples_used || data.examples || data.similar_examples || data.retrieved_examples || []
   const sparql = data.sparql || data.generated_sparql || data.query || ''
   const validation = data.validation || null
-  const retries = data.retries ?? data.retry_count ?? null
+  // backend: attempts = total tentativas (inicial inclusa) -> correcoes = attempts - 1
+  const retries =
+    data.attempts != null
+      ? Math.max(0, data.attempts - 1)
+      : (data.retries ?? data.retry_count ?? null)
   const retryErrors = data.retry_errors || data.correction_log || []
   const results = data.results_raw || data.results || []
   const timing = data.timing || data.timings || null
@@ -90,6 +95,9 @@ export default function XaiPanel({ data }) {
           {collapsed ? 'Expandir' : 'Recolher'}
         </button>
       </div>
+
+      {/* Resumo das melhorias v2 acionadas (sempre visivel) */}
+      <ImprovementsBar data={data} />
 
       {collapsed ? null : (
         <>
@@ -107,7 +115,12 @@ export default function XaiPanel({ data }) {
               <div style={styles.sectionTitle}>Exemplos similares (few-shot)</div>
               {examples.map((ex, i) => (
                 <div key={i} style={styles.exampleItem}>
-                  <strong>Q:</strong> {ex.question || ex.nl || ex.text || String(ex)}
+                  <strong>Q:</strong> {ex.question_en || ex.question || ex.nl || ex.text || String(ex)}
+                  {(ex.id || ex.difficulty) && (
+                    <div style={{ marginTop: '3px', opacity: 0.7, fontSize: '11px' }}>
+                      {[ex.id, ex.difficulty].filter(Boolean).join(' · ')}
+                    </div>
+                  )}
                   {(ex.sparql || ex.query) && (
                     <div style={{ marginTop: '3px', opacity: 0.7, fontFamily: 'monospace', fontSize: '11px' }}>
                       {(ex.sparql || ex.query).slice(0, 120)}...

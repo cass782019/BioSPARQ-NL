@@ -1,0 +1,84 @@
+=== Slide 1 ===
+BioSPARQL-NL
+Roteiro de melhorias — versão 2 em relação à versão 1
+Pipeline NL→SPARQL sobre ontologias biomédicas (DOID + HPO + HPOA)
+Cassiano R. N. Moralles · orient. Sandro J. Rigo · PPGCA — UNISINOS
+
+=== Slide 2 ===
+O que o sistema faz
+Pergunta em linguagem natural → consulta SPARQL validada → resposta explicada (XAI).
+Pergunta NL → NER (scispaCy) → few-shot (FAISS) → LLM → [T1: valida + autocorrige] → Fuseki → XAI
+Stack: FastAPI + React/Vite · Apache Jena Fuseki (TDB2) · LLMs locais (LM Studio) + Claude.
+
+=== Slide 3 ===
+v1 → v2: o salto
+Versão 1 — src/
+LM Studio + Anthropic API. Gold de 30 questões. Avaliação só na pipeline.
+Versão 2 — src2/ + T2
+Backend Claude via CLI OAuth, teste E2E real, gold 52q, correções, camada semântica neurosimbólica.
+Dois eixos de evolução: engenharia de avaliação (src2) e validação semântica (T2).
+
+=== Slide 4 ===
+1 · Gold standard 30 → 52 questões
+v1: 10 easy / 10 medium / 10 hard
+v2: 13 easy / 18 medium / 21 hard
+Peso maior no hard → benchmark mais exigente e discriminante
+Cada questão com SPARQL de referência (gold) para scoring automático.
+
+=== Slide 5 ===
+2 · Novo backend: ClaudeCLIBackend
+Roda Claude Sonnet via claude CLI em modo subprocesso (OAuth)
+Sem ANTHROPIC_API_KEY — usa a sessão já autenticada
+Isolado em diretório temporário (não vaza o CLAUDE.md do projeto)
+Dá acesso ao teto comercial sem custo de API para o benchmark.
+
+=== Slide 6 ===
+3 · Avaliação E2E via Playwright
+v1 testava só a pipeline em Python
+v2 testa pelo frontend real (porta 5666), intercepta /api/ask
+Salva entidades + SPARQL + validação + timing por questão
+Prova que a interface XAI funciona ponta-a-ponta, não só o core.
+
+=== Slide 7 ===
+4 · Correções no gemma-3-4b: +11,5 pp
+Cenário Overall Easy Medium Hard Tempo
+baseline (sem correção) 46,2% 69% 50% 29% 18,9s
+corrigido 57,7% 77% 72% 33% 12,4s
+Prompt engineering + filtro NER + pós-processamento. Maior ganho no medium (+22pp) e ficou mais rápido. Saldo +6 questões (11 recuperadas, 5 regrediram).
+
+=== Slide 8 ===
+5 · Comparativo 4-way + upper bound
+Modelo Overall Hard Sintaxe Tempo
+baseline gemma-3-4b 46,2% 29% 92% 18,9s
+gemma-3-4b corrigido 57,7% 33% 90% 12,4s
+nemotron-3-nano-4b 36,5% 24% 54% 37,4s
+Claude Sonnet (CLI) 86,5% 81% 100% 11,5s
+Claude ganha em 15 questões, não perde nenhuma vs gemma corrigido. Teto comercial 28pp acima do melhor local.
+
+=== Slide 9 ===
+6 · Camada T2 neurosimbólica
+Validação semântica (DL reasoning) ortogonal ao T1 sintático.
+Bridge owl:sameAs — resolve incompat. MIM/OMIM e ORPHA/ORDO → data/bridge.ttl citável
+Materialização ELK via ROBOT → named graph urn:inferred no Fuseki
+A/B implementados; C/D em roadmap (F005–F009)
+⚠️ O loop semântico ao vivo (C→D) dispara raro e acha 0 inconsistências — determinístico, ruído de throttling. Vender bridge + materialização (essas funcionam), não o loop.
+
+=== Slide 10 ===
+Como o sistema sobe
+4 serviços (startup manual, sem orquestrador único):
+Fuseki :3030 — java -jar fuseki-server.jar --tdb2 --loc=fuseki-db --update /biomedical
+LM Studio :1234 — app GUI, carregar modelo
+Backend FastAPI :9990 — uvicorn src.api.server:app
+Frontend Vite :5666 — npx vite dev
+Interface XAI em http://localhost:5666.
+
+=== Slide 11 ===
+Resumo
+Gold 30 → 52
+Claude via CLI OAuth
+Teste E2E Playwright
++11,5pp correções
+4-way + upper bound 86,5%
+Camada T2 (bridge + ELK)
+v2 = avaliação mais rigorosa + validação semântica.
+Próximo: testes do branch timeout, fechar C/D do T2 (roadmap F005–F009).
