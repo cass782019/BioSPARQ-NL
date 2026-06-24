@@ -113,6 +113,9 @@ class BioSPARQLPipeline:
         self.checker = None
         self._semantic_cache = {}
         self._semantic_tbox = []
+        # Telemetria auditavel do checker no laco (substancia o claim "0 inconsistencias"):
+        # quantas checagens DL efetivamente rodaram e quantas acusaram inconsistencia.
+        self._semantic_stats = {"ran": 0, "inconsistent": 0}
         if self.config.get("enable_t2") and self.config.get("enable_semantic_check"):
             self._init_semantic_checker()
 
@@ -401,24 +404,80 @@ REGRAS:
             raise LLMConnectionError(f"LLM backend error: {e}")
 
     def execute_sparql(self, query: str) -> dict:
-        """Executa query no Fuseki com timeout e retry."""
-        sparql = SPARQLWrapper(self.config["endpoint"])
-        sparql.setReturnFormat(JSON)
-        sparql.setTimeout(self.config["fuseki_timeout"])
+        """Executa query no Fuseki com timeout SERVER-SIDE real e retry.
+
+        Manda `timeout=<ms>` no POST: o Fuseki ABORTA a query server-side ao estourar.
+        Sem isso, o timeout do SPARQLWrapper desistia no cliente mas o Fuseki seguia
+        executando, contendendo as queries seguintes -> cascata de timeouts espurios
+        (numeros de execucao instaveis; ver memoria fuseki-client-timeout-cascade).
+        No timeout o Fuseki devolve resultado PARCIAL com HTTP 200 e SEM flag
+        distinguivel (nem header nem campo JSON); detectamos via wall-time >= ~budget
+        e classificamos como FALHA de execucao (parcial nao conta).
+        """
+        import requests
+
+        endpoint = self.config["endpoint"]
+        timeout_s = float(self.config["fuseki_timeout"])
+        params = {"query": query, "timeout": str(int(timeout_s * 1000))}
+        headers = {"Accept": "application/sparql-results+json"}
+        client_timeout = timeout_s + 20  # rede de seguranca; cobre flush do parcial
+        # Coeficiente de deteccao de timeout (override via config se o perfil do
+        # Fuseki mudar). Default 0.9: ver comentario no branch de deteccao abaixo.
+        ratio = float(self.config.get("fuseki_timeout_ratio", 0.9))
 
         for attempt in range(2):
+            start = time.time()
             try:
-                sparql.setQuery(query)
-                results = sparql.query().convert()
-                bindings = results["results"]["bindings"]
+                resp = requests.post(
+                    endpoint, data=params, headers=headers, timeout=client_timeout
+                )
+                elapsed = time.time() - start
+                resp.raise_for_status()
+                # Fuseki aborta no budget e devolve parcial+200 SEM flag distinguivel
+                # -> wall-time ~= budget e o unico sinal de timeout. O coeficiente 0.9
+                # e margem p/ jitter de rede/serializacao: um timeout real retorna em
+                # ~budget+flush, entao 0.9 garante que ele NUNCA escape (sem falso
+                # negativo). A banda de falso-positivo (0.9-1.0xbudget) fica vazia dado
+                # que os tempos de execucao Fuseki sao bimodais (verificado no run
+                # glm-5.2 52q: <10s vs >=budget, sem zona cinzenta). O score
+                # "timeout=falha" e conservador por escolha (subestima, nunca
+                # superestima, a correcao). Logamos p/ auditabilidade (nao silencioso) e
+                # expomos timed_out/elapsed_s para o relatorio contar.
+                if elapsed >= timeout_s * ratio:
+                    logger.warning(
+                        "Fuseki timeout: query rodou %.1fs (budget %.0fs); parcial "
+                        "descartado, classificado como falha de execucao.",
+                        elapsed, timeout_s,
+                    )
+                    return {
+                        "success": False,
+                        "error": f"fuseki server-side timeout (~{timeout_s:.0f}s; parcial descartado)",
+                        "results": [],
+                        "count": 0,
+                        "timed_out": True,
+                        "elapsed_s": round(elapsed, 1),
+                    }
+                bindings = resp.json()["results"]["bindings"]
                 return {"success": True, "results": bindings, "count": len(bindings)}
-            except Exception as e:
+            except requests.exceptions.RequestException as e:
                 if attempt == 0 and "connection" in str(e).lower():
                     time.sleep(2)
                     continue
+                return {"success": False, "error": str(e), "results": [], "count": 0}
+            except (ValueError, KeyError) as e:
                 return {
                     "success": False,
-                    "error": str(e),
+                    "error": f"resposta invalida do Fuseki: {e}",
+                    "results": [],
+                    "count": 0,
+                }
+            except Exception as e:  # noqa: BLE001 - rede de seguranca: qualquer erro
+                # inesperado (TypeError de JSON nao-dict, AttributeError, etc.) vira
+                # dict de erro em vez de derrubar a avaliacao inteira (contrato do
+                # codigo antigo com SPARQLWrapper, preservado).
+                return {
+                    "success": False,
+                    "error": f"{type(e).__name__}: {e}",
                     "results": [],
                     "count": 0,
                 }
@@ -523,6 +582,12 @@ REGRAS:
                     strip_imports=abox is not None)
                 result = [] if consistent else explanation
                 definitive = True
+                self._semantic_stats["ran"] += 1
+                # Inconsistencia e sinalizada por `not consistent` -- NAO por explanation
+                # nao-vazia: o checker pode achar inconsistente mas falhar em extrair os
+                # axiomas (False, []), e isso ainda conta como inconsistencia.
+                if not consistent:
+                    self._semantic_stats["inconsistent"] += 1
         except Exception as e:  # noqa: BLE001 - garantia: o check NUNCA quebra o pipeline
             logger.warning("Semantic check falhou (%s: %s); fallback p/ hint.",
                            type(e).__name__, e)

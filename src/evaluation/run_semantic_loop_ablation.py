@@ -68,16 +68,20 @@ def main():
         out["configs"][name] = {
             "overrides": overrides,
             "checker_active": checker_active,
+            # Telemetria do checker DL (auditabilidade do "0 inconsistencias"):
+            # quantas checagens rodaram e quantas acusaram inconsistencia.
+            "semantic_check": dict(pipeline._semantic_stats),
             "metrics": metrics,
         }
 
-    print(f"\n{'Config':<16}{'Correcao':>10}{'Tempo':>10}{'Checker':>10}")
-    print("-" * 46)
+    print(f"\n{'Config':<16}{'Correcao':>10}{'Tempo':>10}{'Checks':>8}{'Inconsist':>10}")
+    print("-" * 54)
     for name, d in out["configs"].items():
         m = d["metrics"]
+        sc = d["semantic_check"]
         print(f"{name:<16}{m.get('correctness_rate', 0):>9.1%} "
               f"{m.get('avg_time_seconds', 0):>8.1f}s "
-              f"{str(d['checker_active']):>9}")
+              f"{sc['ran']:>7} {sc['inconsistent']:>9}")
 
     os.makedirs("output", exist_ok=True)
     out_path = "output/eval_semantic_loop.json"

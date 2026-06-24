@@ -286,6 +286,31 @@ def test_ablation_config_t2_semantic_flows_to_pipeline():
     assert pipe.config.get("enable_semantic_check") is True
 
 
+def test_semantic_stats_counts_runs_and_inconsistencies():
+    """Contadores auditaveis: ran incrementa por checagem executada; inconsistent so
+    quando o checker acusa inconsistencia."""
+    pipe = _make(enable_t2=True)
+    pipe._semantic_tbox = ["data/doid.owl"]
+    qs = ["PREFIX obo: <http://purl.obolibrary.org/obo/> SELECT ?s WHERE { ?s a obo:DOID_%d }" % i
+          for i in range(3)]
+
+    class _MixedChecker:
+        def __init__(self):
+            self.n = 0
+
+        def check_scoped(self, *a, **k):
+            self.n += 1
+            # 1a: inconsistente com axiomas; 2a: inconsistente SEM axiomas (False, []);
+            # 3a: consistente. As duas primeiras devem contar como inconsistencia.
+            return {1: (False, ["X SubClassOf owl:Nothing"]),
+                    2: (False, [])}.get(self.n, (True, []))
+
+    pipe.checker = _MixedChecker()
+    for q in qs:
+        pipe._semantic_explanation(q, [])
+    assert pipe._semantic_stats == {"ran": 3, "inconsistent": 2}
+
+
 def test_short_circuit_when_no_seeds():
     """Query sem classe obo nem rdf:type -> nenhuma chamada ROBOT."""
     pipe = _make(enable_t2=True)

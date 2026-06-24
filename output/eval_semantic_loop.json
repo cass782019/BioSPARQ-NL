@@ -1,0 +1,117 @@
+{
+  "model": "nvidia/nemotron-3-nano-4b",
+  "n_questions": 52,
+  "configs": {
+    "t2_on": {
+      "overrides": {
+        "enable_t2": true
+      },
+      "checker_active": false,
+      "semantic_check": {
+        "ran": 0,
+        "inconsistent": 0
+      },
+      "metrics": {
+        "total": 52,
+        "syntactically_valid": 20,
+        "syntactic_rate": 0.38461538461538464,
+        "execution_success": 16,
+        "execution_rate": 0.3076923076923077,
+        "has_results": 11,
+        "results_rate": 0.21153846153846154,
+        "meets_expected": 11,
+        "correctness_rate": 0.21153846153846154,
+        "spot_check_total": 2,
+        "spot_check_pass": 2,
+        "spot_check_rate": 1.0,
+        "avg_attempts": 2.3076923076923075,
+        "avg_time_seconds": 66.87293910521727,
+        "by_difficulty": {
+          "easy": {
+            "total": 13,
+            "valid": 6,
+            "executed": 6,
+            "correct": 5,
+            "valid_rate": 0.46153846153846156,
+            "exec_rate": 0.46153846153846156,
+            "correct_rate": 0.38461538461538464
+          },
+          "medium": {
+            "total": 18,
+            "valid": 6,
+            "executed": 5,
+            "correct": 4,
+            "valid_rate": 0.3333333333333333,
+            "exec_rate": 0.2777777777777778,
+            "correct_rate": 0.2222222222222222
+          },
+          "hard": {
+            "total": 21,
+            "valid": 8,
+            "executed": 5,
+            "correct": 2,
+            "valid_rate": 0.38095238095238093,
+            "exec_rate": 0.23809523809523808,
+            "correct_rate": 0.09523809523809523
+          }
+        }
+      }
+    },
+    "t2_semantic": {
+      "overrides": {
+        "enable_t2": true,
+        "enable_semantic_check": true
+      },
+      "checker_active": true,
+      "semantic_check": {
+        "ran": 1,
+        "inconsistent": 0
+      },
+      "metrics": {
+        "total": 52,
+        "syntactically_valid": 19,
+        "syntactic_rate": 0.36538461538461536,
+        "execution_success": 8,
+        "execution_rate": 0.15384615384615385,
+        "has_results": 5,
+        "results_rate": 0.09615384615384616,
+        "meets_expected": 5,
+        "correctness_rate": 0.09615384615384616,
+        "spot_check_total": 0,
+        "spot_check_pass": 0,
+        "spot_check_rate": null,
+        "avg_attempts": 2.0576923076923075,
+        "avg_time_seconds": 89.42613361432002,
+        "by_difficulty": {
+          "easy": {
+            "total": 13,
+            "valid": 5,
+            "executed": 1,
+            "correct": 1,
+            "valid_rate": 0.38461538461538464,
+            "exec_rate": 0.07692307692307693,
+            "correct_rate": 0.07692307692307693
+          },
+          "medium": {
+            "total": 18,
+            "valid": 7,
+            "executed": 3,
+            "correct": 1,
+            "valid_rate": 0.3888888888888889,
+            "exec_rate": 0.16666666666666666,
+            "correct_rate": 0.05555555555555555
+          },
+          "hard": {
+            "total": 21,
+            "valid": 7,
+            "executed": 4,
+            "correct": 3,
+            "valid_rate": 0.3333333333333333,
+            "exec_rate": 0.19047619047619047,
+            "correct_rate": 0.14285714285714285
+          }
+        }
+      }
+    }
+  }
+}
