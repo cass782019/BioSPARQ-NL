@@ -1,0 +1,5197 @@
+{
+  "Q01": {
+    "count": 71,
+    "rows": [
+      [
+        "Tricuspid regurgitation"
+      ],
+      [
+        "Narrow face"
+      ],
+      [
+        "Narrow foot"
+      ],
+      [
+        "Bicuspid aortic valve"
+      ],
+      [
+        "Myopia"
+      ],
+      [
+        "Spondylolisthesis"
+      ],
+      [
+        "Microspherophakia"
+      ],
+      [
+        "Cataract"
+      ],
+      [
+        "Strabismus"
+      ],
+      [
+        "Hypoplasia of the iris"
+      ],
+      [
+        "Pulmonary artery dilatation"
+      ],
+      [
+        "Disproportionate tall stature"
+      ],
+      [
+        "Incisional hernia"
+      ],
+      [
+        "Esotropia"
+      ],
+      [
+        "Reduced upper to lower segment ratio"
+      ],
+      [
+        "Mitral annular calcification"
+      ],
+      [
+        "Mitral regurgitation"
+      ],
+      [
+        "Dental crowding"
+      ],
+      [
+        "Retinal detachment"
+      ],
+      [
+        "Dural ectasia"
+      ],
+      [
+        "Pes cavus"
+      ],
+      [
+        "Flexion contracture"
+      ],
+      [
+        "Long face"
+      ],
+      [
+        "Glaucoma"
+      ],
+      [
+        "Congestive heart failure"
+      ],
+      [
+        "Decreased muscle mass"
+      ],
+      [
+        "Kyphoscoliosis"
+      ],
+      [
+        "Scoliosis"
+      ],
+      [
+        "Metatarsus adductus"
+      ],
+      [
+        "Emphysema"
+      ],
+      [
+        "Inferior oblique muscle overaction"
+      ],
+      [
+        "Dolichocephaly"
+      ],
+      [
+        "Premature osteoarthritis"
+      ],
+      [
+        "Exotropia"
+      ],
+      [
+        "Camptodactyly"
+      ],
+      [
+        "Hammertoe"
+      ],
+      [
+        "Aortic dissection"
+      ],
+      [
+        "Narrow palate"
+      ],
+      [
+        "Genu recurvatum"
+      ],
+      [
+        "Aortic regurgitation"
+      ],
+      [
+        "Ascending tubular aorta aneurysm"
+      ],
+      [
+        "Striae distensae"
+      ],
+      [
+        "Pectus excavatum"
+      ],
+      [
+        "Limited elbow extension"
+      ],
+      [
+        "High palate"
+      ],
+      [
+        "Increased axial length of the globe"
+      ],
+      [
+        "Micrognathia"
+      ],
+      [
+        "Joint hypermobility"
+      ],
+      [
+        "Ectopia lentis"
+      ],
+      [
+        "Malar flattening"
+      ],
+      [
+        "Tricuspid valve prolapse"
+      ],
+      [
+        "Pectus carinatum"
+      ],
+      [
+        "Talipes"
+      ],
+      [
+        "Arachnodactyly"
+      ],
+      [
+        "Retrognathia"
+      ],
+      [
+        "Hypertropia"
+      ],
+      [
+        "Downslanted palpebral fissures"
+      ],
+      [
+        "Tall stature"
+      ],
+      [
+        "Astigmatism"
+      ],
+      [
+        "Protrusio acetabuli"
+      ],
+      [
+        "Autosomal dominant inheritance"
+      ],
+      [
+        "Spontaneous cerebrospinal fluid leak"
+      ],
+      [
+        "Aortic root aneurysm"
+      ],
+      [
+        "Equinus calcaneus"
+      ],
+      [
+        "Thoracic lordosis"
+      ],
+      [
+        "Pneumothorax"
+      ],
+      [
+        "Pes planus"
+      ],
+      [
+        "Reduced subcutaneous adipose tissue"
+      ],
+      [
+        "Deeply set eye"
+      ],
+      [
+        "Mitral valve prolapse"
+      ],
+      [
+        "Medial rotation of the medial malleolus"
+      ]
+    ]
+  },
+  "Q02": {
+    "count": 1,
+    "rows": [
+      [
+        "626"
+      ]
+    ]
+  },
+  "Q03": {
+    "count": 1,
+    "rows": [
+      [
+        "A tauopathy that is characterized by memory lapses, confusion, emotional instability and progressive loss of mental ability and results in progressive memory loss, impaired thinking, disorientation, and changes in personality and mood starting and leads in advanced cases to a profound decline in cognitive and physical functioning and is marked histologically by the degeneration of brain neurons especially in the cerebral cortex and by the presence of neurofibrillary tangles and plaques containing beta-amyloid."
+      ]
+    ]
+  },
+  "Q04": {
+    "count": 1,
+    "rows": [
+      [
+        "disease"
+      ]
+    ]
+  },
+  "Q05": {
+    "count": 1,
+    "rows": [
+      [
+        "diabetes"
+      ]
+    ]
+  },
+  "Q06": {
+    "count": 3,
+    "rows": [
+      [
+        "cancer",
+        "http://purl.obolibrary.org/obo/DOID_162"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0060071",
+        "pre-malignant neoplasm"
+      ],
+      [
+        "benign neoplasm",
+        "http://purl.obolibrary.org/obo/DOID_0060072"
+      ]
+    ]
+  },
+  "Q07": {
+    "count": 1,
+    "rows": [
+      [
+        "Abnormally long and slender fingers (spider fingers)."
+      ]
+    ]
+  },
+  "Q08": {
+    "count": 1,
+    "rows": [
+      [
+        "47721"
+      ]
+    ]
+  },
+  "Q09": {
+    "count": 1,
+    "rows": [
+      [
+        "MIM:143100"
+      ]
+    ]
+  },
+  "Q10": {
+    "count": 20,
+    "rows": [
+      [
+        "Angelman syndrome due to maternal 15q11q13 deletion"
+      ],
+      [
+        "Guillouet-Gordon syndrome"
+      ],
+      [
+        "Variegate porphyria, childhood-onset"
+      ],
+      [
+        "Methylmalonic aciduria, cblD type"
+      ],
+      [
+        "Dworschak-Punetha neurodevelopmental syndrome"
+      ],
+      [
+        "Epilepsy-microcephaly-skeletal dysplasia syndrome"
+      ],
+      [
+        "Rolandic epilepsy-speech dyspraxia syndrome"
+      ],
+      [
+        "Urbach-Wiethe disease"
+      ],
+      [
+        "Leukoencephalopathy with brain stem and spinal cord involvement-high lactate syndrome"
+      ],
+      [
+        "Intellectual disability-cataracts-calcified pinnae-myopathy syndrome"
+      ],
+      [
+        "GM1 gangliosidosis type 1"
+      ],
+      [
+        "Pontocerebellar hypoplasia, type 1B"
+      ],
+      [
+        "Hernández-Aguirre Negrete syndrome"
+      ],
+      [
+        "Morimoto-Ryu-Malicdan neuromuscular syndrome"
+      ],
+      [
+        "Oculocerebrorenal syndrome of Lowe"
+      ],
+      [
+        "Cerebral creatine deficiency syndrome 2"
+      ],
+      [
+        "Mandibulofacial dysostosis, Guion-Almeida type"
+      ],
+      [
+        "Trisomy 8p syndrome"
+      ],
+      [
+        "Pyruvate dehydrogenase e1-alpha deficiency"
+      ],
+      [
+        "Dihydropyrimidine dehydrogenase deficiency"
+      ]
+    ]
+  },
+  "Q11": {
+    "count": 172,
+    "rows": [
+      [
+        "Myopathy, epilepsy, and progressive cerebral atrophy"
+      ],
+      [
+        "Cutis laxa, autosomal recessive, type IA"
+      ],
+      [
+        "Aneurysm-osteoarthritis syndrome"
+      ],
+      [
+        "Escobar syndrome"
+      ],
+      [
+        "Bainbridge-Ropers syndrome"
+      ],
+      [
+        "Alpha-2-deficient collagen disease"
+      ],
+      [
+        "22q11.2 deletion syndrome"
+      ],
+      [
+        "RECON progeroid syndrome"
+      ],
+      [
+        "Intellectual developmental disorder, X-linked syndromic, Siderius type"
+      ],
+      [
+        "Mowat-Wilson syndrome due to monosomy 2q22"
+      ],
+      [
+        "Ehlers-Danlos syndrome, spondylodysplastic type, 1"
+      ],
+      [
+        "Osteogenesis imperfecta, type XIII"
+      ],
+      [
+        "Arterial tortuosity-bone fragility syndrome"
+      ],
+      [
+        "Contractures-developmental delay-Pierre Robin syndrome"
+      ],
+      [
+        "Marden-Walker syndrome"
+      ],
+      [
+        "Familial thoracic aortic aneurysm and aortic dissection"
+      ],
+      [
+        "16p13.11 microduplication syndrome"
+      ],
+      [
+        "Marfan lipodystrophy syndrome"
+      ],
+      [
+        "Intellectual developmental disorder 62"
+      ],
+      [
+        "Haim-Munk syndrome"
+      ],
+      [
+        "Distal duplication 17q syndrome"
+      ],
+      [
+        "Distal duplication 15q syndrome"
+      ],
+      [
+        "Chromosome 17p13.1 deletion syndrome"
+      ],
+      [
+        "Autosomal recessive cerebellar ataxia due to STUB1 deficiency"
+      ],
+      [
+        "Galloway-Mowat syndrome 3"
+      ],
+      [
+        "Non-distal duplication 13q syndrome"
+      ],
+      [
+        "Paraplegia-intellectual disability-hyperkeratosis syndrome"
+      ],
+      [
+        "Leukodystrophy, hypomyelinating, 10"
+      ],
+      [
+        "Cutis laxa, autosomal recessive, type ID"
+      ],
+      [
+        "Distal 17p13.1 microdeletion syndrome"
+      ],
+      [
+        "Arterial tortuosity syndrome"
+      ],
+      [
+        "Agammaglobulinemia-microcephaly-craniosynostosis-severe dermatitis syndrome"
+      ],
+      [
+        "Tetrasomy 15q26"
+      ],
+      [
+        "Arthrogryposis-oculomotor limitation-electroretinal anomalies syndrome"
+      ],
+      [
+        "Brittle cornea syndrome"
+      ],
+      [
+        "Glass syndrome"
+      ],
+      [
+        "B4GALT7-related spondylodysplastic Ehlers-Danlos syndrome"
+      ],
+      [
+        "PYCR2-related microcephaly-progressive leukoencephalopathy"
+      ],
+      [
+        "Loeys-Dietz syndrome 6"
+      ],
+      [
+        "Arachnodactyly-abnormal ossification-intellectual disability syndrome"
+      ],
+      [
+        "Oculocerebral hypopigmentation syndrome, Preus type"
+      ],
+      [
+        "Stickler syndrome"
+      ],
+      [
+        "Boudin-Mortier syndrome"
+      ],
+      [
+        "Van den Ende-Gupta syndrome"
+      ],
+      [
+        "Intellectual developmental disorder, autosomal dominant 45"
+      ],
+      [
+        "Papillon-Lefèvre syndrome"
+      ],
+      [
+        "Meester-Loeys syndrome"
+      ],
+      [
+        "Mass syndrome"
+      ],
+      [
+        "Monosomy 18q syndrome"
+      ],
+      [
+        "Galloway-Mowat syndrome 2, X-linked"
+      ],
+      [
+        "Short stature, Dauber-Argente type"
+      ],
+      [
+        "Galloway-Mowat syndrome 7"
+      ],
+      [
+        "Antley-Bixler syndrome without genital anomalies or disordered steroidogenesis"
+      ],
+      [
+        "Intellectual developmental disorder, X-linked, syndromic, Hackman-Di Donato type"
+      ],
+      [
+        "B3GALT6-related spondylodysplastic Ehlers-Danlos syndrome"
+      ],
+      [
+        "Neurodevelopmental disorder with microcephaly, impaired language, epilepsy, and gait abnormalities, autosomal dominant"
+      ],
+      [
+        "Microcephaly-glomerulonephritis-marfanoid habitus syndrome"
+      ],
+      [
+        "Aortic aneurysm, familial thoracic 9"
+      ],
+      [
+        "Koolen-De Vries syndrome"
+      ],
+      [
+        "Osteopathia striata with cranial sclerosis"
+      ],
+      [
+        "Oculocerebral hypopigmentation syndrome, Cross type"
+      ],
+      [
+        "Shprintzen-Goldberg syndrome"
+      ],
+      [
+        "Congenital limbs-face contractures-hypotonia-developmental delay syndrome"
+      ],
+      [
+        "Ehlers-Danlos syndrome, musculocontractural type 1"
+      ],
+      [
+        "Homocystinuria due to cystathionine beta-synthase deficiency"
+      ],
+      [
+        "Homocystinuria, B6-responsive and nonresponsive types"
+      ],
+      [
+        "Spondyloocular syndrome"
+      ],
+      [
+        "Intellectual developmental disorder, X-linked syndromic, Raymond type"
+      ],
+      [
+        "Neuhauser syndrome"
+      ],
+      [
+        "Ectopia lentis, familial"
+      ],
+      [
+        "Marfan syndrome"
+      ],
+      [
+        "Oculocerebrofacial syndrome, Kaufman type"
+      ],
+      [
+        "Stickler syndrome, type I"
+      ],
+      [
+        "Mowat-Wilson syndrome due to a ZEB2 point mutation"
+      ],
+      [
+        "Visceral neuropathy-brain anomalies-facial dysmorphism-developmental delay syndrome"
+      ],
+      [
+        "Distal deletion 19p syndrome"
+      ],
+      [
+        "Nephrotic syndrome, type 11"
+      ],
+      [
+        "Marfanoid habitus with situs inversus"
+      ],
+      [
+        "X-linked intellectual disability, Snyder type"
+      ],
+      [
+        "Arthrogryposis-like hand anomaly-sensorineural deafness syndrome"
+      ],
+      [
+        "Early-onset seizures-distal limb anomalies-facial dysmorphism-global developmental delay syndrome"
+      ],
+      [
+        "Wolf-Hirschhorn syndrome"
+      ],
+      [
+        "Ehlers-Danlos syndrome, kyphoscoliotic type, 1"
+      ],
+      [
+        "46,XX gonadal dysgenesis"
+      ],
+      [
+        "Kyphoscoliotic Ehlers-Danlos syndrome"
+      ],
+      [
+        "Distal duplication 18q syndrome"
+      ],
+      [
+        "Gorlin syndrome"
+      ],
+      [
+        "Intellectual developmental disorder, autosomal dominant 66"
+      ],
+      [
+        "Aminopterin syndrome sine aminopterin"
+      ],
+      [
+        "Cryptorchidism-arachnodactyly-intellectual disability syndrome"
+      ],
+      [
+        "Craniosynostosis with radiohumeral fusions and other skeletal and craniofacial anomalies"
+      ],
+      [
+        "Coffin-Siris syndrome 5"
+      ],
+      [
+        "Hypotonia-speech impairment-severe cognitive delay syndrome"
+      ],
+      [
+        "Epiphyseal chondrodysplasia, Miura type"
+      ],
+      [
+        "Cutis laxa-Marfanoid syndrome"
+      ],
+      [
+        "Loeys-Dietz syndrome"
+      ],
+      [
+        "Arthrogryposis, distal, with impaired proprioception and touch"
+      ],
+      [
+        "Lujan-Fryns syndrome"
+      ],
+      [
+        "Harrod syndrome"
+      ],
+      [
+        "DPAGT1-CDG"
+      ],
+      [
+        "Ehlers-Danlos syndrome, musculocontractural type, 2"
+      ],
+      [
+        "Achard syndrome"
+      ],
+      [
+        "Neurodevelopmental disorder with seizures and joint laxity"
+      ],
+      [
+        "Imperforate oropharynx-costovertebral anomalies syndrome"
+      ],
+      [
+        "Facial dysmorphism, lens dislocation, anterior segment abnormalities, and spontaneous filtering blebs"
+      ],
+      [
+        "Congenital disorder of glycosylation, type IICC"
+      ],
+      [
+        "Loeys-Dietz syndrome 5"
+      ],
+      [
+        "Myopathy, centronuclear, X-linked"
+      ],
+      [
+        "Loeys-Dietz syndrome 3"
+      ],
+      [
+        "Chromosome 15q11.2 deletion syndrome"
+      ],
+      [
+        "Chromosome 10q22.3-q23.2 deletion syndrome"
+      ],
+      [
+        "Intellectual developmental disorder, X-linked syndromic, Bain type"
+      ],
+      [
+        "Molybdenum cofactor deficiency, type B2"
+      ],
+      [
+        "15q overgrowth syndrome"
+      ],
+      [
+        "Familial visceral myopathy"
+      ],
+      [
+        "Frontometaphyseal dysplasia"
+      ],
+      [
+        "Arthrogryposis, distal, type 5"
+      ],
+      [
+        "Shprintzen-Goldberg craniosynostosis syndrome"
+      ],
+      [
+        "Neurodevelopmental disorder with dysmorphic facies and behavioral abnormalities"
+      ],
+      [
+        "15q26 overgrowth syndrome"
+      ],
+      [
+        "Antley-Bixler syndrome with genital anomalies and disordered steroidogenesis"
+      ],
+      [
+        "Neonatal Marfan syndrome"
+      ],
+      [
+        "Fryns-Smeets-Thiry syndrome"
+      ],
+      [
+        "Distal 16p11.2 microdeletion syndrome"
+      ],
+      [
+        "Cohen syndrome"
+      ],
+      [
+        "Ehlers-Danlos syndrome, periodontal type, 1"
+      ],
+      [
+        "10q22.3q23.3 microdeletion syndrome"
+      ],
+      [
+        "Mosaic trisomy 1 syndrome"
+      ],
+      [
+        "VISS syndrome"
+      ],
+      [
+        "Loeys-Dietz syndrome 2"
+      ],
+      [
+        "Rajab interstitial lung disease with brain calcifications 2"
+      ],
+      [
+        "Myopathy, congenital, compton-north"
+      ],
+      [
+        "Camptodactyly, tall stature, and hearing loss syndrome"
+      ],
+      [
+        "Classical-like Ehlers-Danlos syndrome type 2"
+      ],
+      [
+        "Blindness-scoliosis-arachnodactyly syndrome"
+      ],
+      [
+        "ReNU syndrome"
+      ],
+      [
+        "Cutis laxa, autosomal recessive, type IB"
+      ],
+      [
+        "Stickler syndrome, type II"
+      ],
+      [
+        "Witteveen-Kolk syndrome"
+      ],
+      [
+        "Short stature-craniofacial anomalies-genital hypoplasia syndrome"
+      ],
+      [
+        "Congenital adrenal hyperplasia due to cytochrome P450 oxidoreductase deficiency"
+      ],
+      [
+        "Chromosome 2p16.1-p15 deletion syndrome"
+      ],
+      [
+        "DYRK1A-related intellectual disability syndrome"
+      ],
+      [
+        "Hypermobile Ehlers-Danlos syndrome"
+      ],
+      [
+        "Megalencephaly-severe kyphoscoliosis-overgrowth syndrome"
+      ],
+      [
+        "Contractural arachnodactyly, congenital"
+      ],
+      [
+        "Antley-Bixler syndrome"
+      ],
+      [
+        "Galloway-Mowat syndrome 10"
+      ],
+      [
+        "Bryant-Li-Bhoj neurodevelopmental syndrome 2"
+      ],
+      [
+        "Hydrocephaly-tall stature-joint laxity syndrome"
+      ],
+      [
+        "Congenital heart defects and skeletal malformations syndrome"
+      ],
+      [
+        "Proximal 16p11.2 microduplication syndrome"
+      ],
+      [
+        "Marfanoid habitus-autosomal recessive intellectual disability syndrome"
+      ],
+      [
+        "Loeys-Dietz syndrome 4"
+      ],
+      [
+        "Beta-mercaptolactate cysteine disulfiduria"
+      ],
+      [
+        "Hamel cerebro-palato-cardiac syndrome"
+      ],
+      [
+        "Ectodermal dysplasia-sensorineural deafness syndrome"
+      ],
+      [
+        "Neurodevelopmental disorder with craniofacial dysmorphism and skeletal defects"
+      ],
+      [
+        "2q32q33 deletion syndrome"
+      ],
+      [
+        "Prolidase deficiency"
+      ],
+      [
+        "Trisomy 1q syndrome"
+      ],
+      [
+        "Congenital contractural arachnodactyly"
+      ],
+      [
+        "Tolchin-Le Caignec syndrome"
+      ],
+      [
+        "Loeys-Dietz syndrome 1"
+      ],
+      [
+        "Distal 22q11.2 microdeletion syndrome"
+      ],
+      [
+        "Macrocephaly, dysmorphic facies, and psychomotor retardation"
+      ],
+      [
+        "Multiple pterygium-malignant hyperthermia syndrome"
+      ],
+      [
+        "Cutis laxa, neonatal, with marfanoid phenotype"
+      ],
+      [
+        "Distal triplication 15q syndrome"
+      ],
+      [
+        "ZTTK syndrome"
+      ],
+      [
+        "Cornelia de Lange syndrome 6"
+      ],
+      [
+        "Intellectual developmental disorder with dysmorphic facies and behavioral abnormalities"
+      ]
+    ]
+  },
+  "Q12": {
+    "count": 8,
+    "rows": [
+      [
+        "Myopia"
+      ],
+      [
+        "Pectus excavatum"
+      ],
+      [
+        "Joint hypermobility"
+      ],
+      [
+        "Ectopia lentis"
+      ],
+      [
+        "Autosomal dominant inheritance"
+      ],
+      [
+        "Aortic root aneurysm"
+      ],
+      [
+        "Pes planus"
+      ],
+      [
+        "Mitral valve prolapse"
+      ]
+    ]
+  },
+  "Q13": {
+    "count": 20,
+    "rows": [
+      [
+        "Guillouet-Gordon syndrome",
+        "MIM:621220"
+      ],
+      [
+        "MIM:620483",
+        "Variegate porphyria, childhood-onset"
+      ],
+      [
+        "MIM:620776",
+        "Thrombocytopenia 13, syndromic"
+      ],
+      [
+        "Elsahy-Waters syndrome",
+        "MIM:211380"
+      ],
+      [
+        "MIM:618371",
+        "Turnpenny-Fry syndrome"
+      ],
+      [
+        "Intellectual developmental disorder, X-linked 46",
+        "MIM:300436"
+      ],
+      [
+        "Cerebral creatine deficiency syndrome 2",
+        "MIM:612736"
+      ],
+      [
+        "MIM:312170",
+        "Pyruvate dehydrogenase e1-alpha deficiency"
+      ],
+      [
+        "MIM:619971",
+        "Neurodevelopmental disorder with epilepsy and brain atrophy"
+      ],
+      [
+        "Coffin-Siris syndrome 8",
+        "MIM:618362"
+      ],
+      [
+        "MIM:617914",
+        "Microcephaly 20, primary, autosomal recessive"
+      ],
+      [
+        "MIM:618056",
+        "Neurodevelopmental disorder with cerebellar atrophy and with or without seizures"
+      ],
+      [
+        "Ghosal hematodiaphyseal syndrome",
+        "MIM:231095"
+      ],
+      [
+        "MIM:107480",
+        "Townes-Brocks syndrome 1"
+      ],
+      [
+        "Intellectual developmental disorder, autosomal dominant 68",
+        "MIM:619934"
+      ],
+      [
+        "MIM:250900",
+        "Methionine malabsorption syndrome"
+      ],
+      [
+        "CODAS syndrome",
+        "MIM:600373"
+      ],
+      [
+        "Lysine malabsorption syndrome",
+        "MIM:247950"
+      ],
+      [
+        "Heimler syndrome 1",
+        "MIM:234580"
+      ],
+      [
+        "Joint laxity, short stature, and myopia",
+        "MIM:617662"
+      ]
+    ]
+  },
+  "Q14": {
+    "count": 71,
+    "rows": [
+      [
+        "Marfan syndrome",
+        "Tricuspid regurgitation"
+      ],
+      [
+        "Marfan syndrome",
+        "Narrow face"
+      ],
+      [
+        "Marfan syndrome",
+        "Narrow foot"
+      ],
+      [
+        "Bicuspid aortic valve",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Myopia"
+      ],
+      [
+        "Marfan syndrome",
+        "Spondylolisthesis"
+      ],
+      [
+        "Marfan syndrome",
+        "Microspherophakia"
+      ],
+      [
+        "Cataract",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Strabismus"
+      ],
+      [
+        "Hypoplasia of the iris",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Pulmonary artery dilatation"
+      ],
+      [
+        "Disproportionate tall stature",
+        "Marfan syndrome"
+      ],
+      [
+        "Incisional hernia",
+        "Marfan syndrome"
+      ],
+      [
+        "Esotropia",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Reduced upper to lower segment ratio"
+      ],
+      [
+        "Marfan syndrome",
+        "Mitral annular calcification"
+      ],
+      [
+        "Marfan syndrome",
+        "Mitral regurgitation"
+      ],
+      [
+        "Dental crowding",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Retinal detachment"
+      ],
+      [
+        "Dural ectasia",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Pes cavus"
+      ],
+      [
+        "Flexion contracture",
+        "Marfan syndrome"
+      ],
+      [
+        "Long face",
+        "Marfan syndrome"
+      ],
+      [
+        "Glaucoma",
+        "Marfan syndrome"
+      ],
+      [
+        "Congestive heart failure",
+        "Marfan syndrome"
+      ],
+      [
+        "Decreased muscle mass",
+        "Marfan syndrome"
+      ],
+      [
+        "Kyphoscoliosis",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Scoliosis"
+      ],
+      [
+        "Marfan syndrome",
+        "Metatarsus adductus"
+      ],
+      [
+        "Emphysema",
+        "Marfan syndrome"
+      ],
+      [
+        "Inferior oblique muscle overaction",
+        "Marfan syndrome"
+      ],
+      [
+        "Dolichocephaly",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Premature osteoarthritis"
+      ],
+      [
+        "Exotropia",
+        "Marfan syndrome"
+      ],
+      [
+        "Camptodactyly",
+        "Marfan syndrome"
+      ],
+      [
+        "Hammertoe",
+        "Marfan syndrome"
+      ],
+      [
+        "Aortic dissection",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Narrow palate"
+      ],
+      [
+        "Genu recurvatum",
+        "Marfan syndrome"
+      ],
+      [
+        "Aortic regurgitation",
+        "Marfan syndrome"
+      ],
+      [
+        "Ascending tubular aorta aneurysm",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Striae distensae"
+      ],
+      [
+        "Marfan syndrome",
+        "Pectus excavatum"
+      ],
+      [
+        "Limited elbow extension",
+        "Marfan syndrome"
+      ],
+      [
+        "High palate",
+        "Marfan syndrome"
+      ],
+      [
+        "Increased axial length of the globe",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Micrognathia"
+      ],
+      [
+        "Joint hypermobility",
+        "Marfan syndrome"
+      ],
+      [
+        "Ectopia lentis",
+        "Marfan syndrome"
+      ],
+      [
+        "Malar flattening",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Tricuspid valve prolapse"
+      ],
+      [
+        "Marfan syndrome",
+        "Pectus carinatum"
+      ],
+      [
+        "Marfan syndrome",
+        "Talipes"
+      ],
+      [
+        "Arachnodactyly",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Retrognathia"
+      ],
+      [
+        "Hypertropia",
+        "Marfan syndrome"
+      ],
+      [
+        "Downslanted palpebral fissures",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Tall stature"
+      ],
+      [
+        "Astigmatism",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Protrusio acetabuli"
+      ],
+      [
+        "Autosomal dominant inheritance",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Spontaneous cerebrospinal fluid leak"
+      ],
+      [
+        "Aortic root aneurysm",
+        "Marfan syndrome"
+      ],
+      [
+        "Equinus calcaneus",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Thoracic lordosis"
+      ],
+      [
+        "Marfan syndrome",
+        "Pneumothorax"
+      ],
+      [
+        "Marfan syndrome",
+        "Pes planus"
+      ],
+      [
+        "Marfan syndrome",
+        "Reduced subcutaneous adipose tissue"
+      ],
+      [
+        "Deeply set eye",
+        "Marfan syndrome"
+      ],
+      [
+        "Marfan syndrome",
+        "Mitral valve prolapse"
+      ],
+      [
+        "Marfan syndrome",
+        "Medial rotation of the medial malleolus"
+      ]
+    ]
+  },
+  "Q15": {
+    "count": 5,
+    "rows": [
+      [
+        "A disease by infectious agent that is carried out by a parasite which by definition is a pathogen that simultaneously injures and derives sustenance from its host.",
+        "http://purl.obolibrary.org/obo/DOID_1398",
+        "parasitic infectious disease"
+      ],
+      [
+        "A disease by infectious agent that results_in infection, has_material_basis_in Bacteria.",
+        "bacterial infectious disease",
+        "http://purl.obolibrary.org/obo/DOID_104"
+      ],
+      [
+        "A brain disease that is characterized by brain damage resulting from the abnormal folding, clumping and accumulation of cellular proteins in the brain induced by prion proteins.",
+        "http://purl.obolibrary.org/obo/DOID_649",
+        "prion disease"
+      ],
+      [
+        "A disease by infectious agent that results_in infection, has_material_basis_in Fungi, which pass the resistance barriers of the human or animal body.",
+        "fungal infectious disease",
+        "http://purl.obolibrary.org/obo/DOID_1564"
+      ],
+      [
+        "A disease by infectious agent that results in infection, has_material_basis_in Viruses.",
+        "http://purl.obolibrary.org/obo/DOID_934",
+        "viral infectious disease"
+      ]
+    ]
+  },
+  "Q16": {
+    "count": 20,
+    "rows": [
+      [
+        "prostate cancer"
+      ],
+      [
+        "congenital disorder of glycosylation Id"
+      ],
+      [
+        "subcutaneous panniculitis-like T-cell lymphoma"
+      ],
+      [
+        "mulibrey nanism"
+      ],
+      [
+        "molybdenum cofactor deficiency type B"
+      ],
+      [
+        "Finnish type amyloidosis"
+      ],
+      [
+        "congenital disorder of glycosylation Ip"
+      ],
+      [
+        "cerebellar ataxia type 43"
+      ],
+      [
+        "Wolman disease"
+      ],
+      [
+        "rhabdoid tumor predisposition syndrome"
+      ],
+      [
+        "familial cold autoinflammatory syndrome 1"
+      ],
+      [
+        "parastremmatic dwarfism"
+      ],
+      [
+        "Fleck corneal dystrophy"
+      ],
+      [
+        "CEDNIK syndrome"
+      ],
+      [
+        "severe congenital neutropenia 5"
+      ],
+      [
+        "nephronophthisis"
+      ],
+      [
+        "familial partial lipodystrophy type 3"
+      ],
+      [
+        "orofaciodigital syndrome XVIII"
+      ],
+      [
+        "pontocerebellar hypoplasia type 2B"
+      ],
+      [
+        "peeling skin syndrome 2"
+      ]
+    ]
+  },
+  "Q17": {
+    "count": 34,
+    "rows": [
+      [
+        "Recurrent bronchopulmonary infections"
+      ],
+      [
+        "Clubbing of fingers"
+      ],
+      [
+        "Hyperpolarized transepithelial nasal potential difference"
+      ],
+      [
+        "Hepatomegaly"
+      ],
+      [
+        "Autosomal recessive inheritance"
+      ],
+      [
+        "Failure to thrive"
+      ],
+      [
+        "Pancreatitis"
+      ],
+      [
+        "Hepatosplenomegaly"
+      ],
+      [
+        "Reduced forced expiratory volume in one second"
+      ],
+      [
+        "Cor pulmonale"
+      ],
+      [
+        "Recurrent pneumonia"
+      ],
+      [
+        "Rectal prolapse"
+      ],
+      [
+        "Male infertility"
+      ],
+      [
+        "Elevated sweat chloride"
+      ],
+      [
+        "Hemoptysis"
+      ],
+      [
+        "Reduced forced vital capacity"
+      ],
+      [
+        "Decreased forced expiratory flow 25-75%"
+      ],
+      [
+        "Steatorrhea"
+      ],
+      [
+        "Nasal polyposis"
+      ],
+      [
+        "Infantile onset"
+      ],
+      [
+        "Diarrhea"
+      ],
+      [
+        "Ileus"
+      ],
+      [
+        "Chronic sinusitis"
+      ],
+      [
+        "Meconium ileus"
+      ],
+      [
+        "Asthma"
+      ],
+      [
+        "Chronic lung disease"
+      ],
+      [
+        "Dehydration"
+      ],
+      [
+        "Bronchiectasis"
+      ],
+      [
+        "Hypercalciuria"
+      ],
+      [
+        "Biliary cirrhosis"
+      ],
+      [
+        "Cirrhosis"
+      ],
+      [
+        "Salty tasting skin"
+      ],
+      [
+        "Childhood onset"
+      ],
+      [
+        "Exocrine pancreatic insufficiency"
+      ]
+    ]
+  },
+  "Q18": {
+    "count": 20,
+    "rows": [
+      [
+        "HELLP syndrome"
+      ],
+      [
+        "Angelman syndrome due to maternal 15q11q13 deletion"
+      ],
+      [
+        "Guillouet-Gordon syndrome"
+      ],
+      [
+        "Muggenthaler-Chowdhury-Chioza syndrome"
+      ],
+      [
+        "2q23.1 microduplication syndrome"
+      ],
+      [
+        "Ehlers-Danlos syndrome, classic-like"
+      ],
+      [
+        "3p25.3 microdeletion syndrome"
+      ],
+      [
+        "Dworschak-Punetha neurodevelopmental syndrome"
+      ],
+      [
+        "Hypoplastic left heart syndrome"
+      ],
+      [
+        "Elsahy-Waters syndrome"
+      ],
+      [
+        "Epilepsy-microcephaly-skeletal dysplasia syndrome"
+      ],
+      [
+        "Rolandic epilepsy-speech dyspraxia syndrome"
+      ],
+      [
+        "Paine syndrome"
+      ],
+      [
+        "3q13 microdeletion syndrome"
+      ],
+      [
+        "Absence of fingerprints-congenital milia syndrome"
+      ],
+      [
+        "Leukoencephalopathy with brain stem and spinal cord involvement-high lactate syndrome"
+      ],
+      [
+        "Sweeney-Cox syndrome"
+      ],
+      [
+        "Intellectual disability-cataracts-calcified pinnae-myopathy syndrome"
+      ],
+      [
+        "Turner syndrome due to structural X chromosome anomalies"
+      ],
+      [
+        "Chromosome 16q12 duplication syndrome"
+      ]
+    ]
+  },
+  "Q19": {
+    "count": 20,
+    "rows": [
+      [
+        "corneal disease",
+        "http://purl.obolibrary.org/obo/DOID_10124"
+      ],
+      [
+        "Finnish type amyloidosis",
+        "http://purl.obolibrary.org/obo/DOID_0050637"
+      ],
+      [
+        "Axenfeld-Rieger syndrome",
+        "http://purl.obolibrary.org/obo/DOID_14686"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0070356",
+        "visual impairment and progressive phthisis bulbi"
+      ],
+      [
+        "cysticercosis",
+        "http://purl.obolibrary.org/obo/DOID_10079"
+      ],
+      [
+        "ancylostomiasis",
+        "http://purl.obolibrary.org/obo/DOID_12841"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_1393",
+        "visual pathway disease"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0050250",
+        "philophthalmiasis"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_9335",
+        "scotoma"
+      ],
+      [
+        "amblyopia",
+        "http://purl.obolibrary.org/obo/DOID_10376"
+      ],
+      [
+        "eye carcinoma in situ",
+        "http://purl.obolibrary.org/obo/DOID_8792"
+      ],
+      [
+        "chorioretinitis",
+        "http://purl.obolibrary.org/obo/DOID_8886"
+      ],
+      [
+        "dipetalonemiasis",
+        "http://purl.obolibrary.org/obo/DOID_14422"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_238",
+        "pupil disease"
+      ],
+      [
+        "globe disease",
+        "http://purl.obolibrary.org/obo/DOID_1242"
+      ],
+      [
+        "eye degenerative disease",
+        "http://purl.obolibrary.org/obo/DOID_9799"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_1400",
+        "lacrimal apparatus disease"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0060680",
+        "pigment dispersion syndrome"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0050268",
+        "ophthalmomyiasis"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0070344",
+        "ocular tuberculosis"
+      ]
+    ]
+  },
+  "Q20": {
+    "count": 10,
+    "rows": [
+      [
+        "58",
+        "Kaposi's sarcoma"
+      ],
+      [
+        "35",
+        "tongue cancer"
+      ],
+      [
+        "33",
+        "skin carcinoma in situ"
+      ],
+      [
+        "30",
+        "nasopharynx carcinoma"
+      ],
+      [
+        "29",
+        "osteonecrosis"
+      ],
+      [
+        "29",
+        "myopia"
+      ],
+      [
+        "29",
+        "coronary artery disease"
+      ],
+      [
+        "28",
+        "prostate cancer"
+      ],
+      [
+        "28",
+        "esophageal cancer"
+      ],
+      [
+        "26",
+        "stomach cancer"
+      ]
+    ]
+  },
+  "Q21": {
+    "count": 20,
+    "rows": [
+      [
+        "211",
+        "ReNU syndrome"
+      ],
+      [
+        "202",
+        "Multiple congenital anomalies-hypotonia-seizures syndrome 2"
+      ],
+      [
+        "198",
+        "Multiple mitochondrial dysfunctions syndrome 9B"
+      ],
+      [
+        "192",
+        "Xia-Gibbs syndrome"
+      ],
+      [
+        "190",
+        "Mitochondrial DNA depletion syndrome 6 (hepatocerebral type)"
+      ],
+      [
+        "183",
+        "Developmental and epileptic encephalopathy 119"
+      ],
+      [
+        "156",
+        "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1"
+      ],
+      [
+        "151",
+        "Netherton syndrome"
+      ],
+      [
+        "151",
+        "Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy"
+      ],
+      [
+        "146",
+        "STAD syndrome"
+      ],
+      [
+        "141",
+        "Spinocerebellar ataxia 29, congenital nonprogressive"
+      ],
+      [
+        "141",
+        "Rubinstein-Taybi syndrome 1"
+      ],
+      [
+        "138",
+        "White-Sutton syndrome"
+      ],
+      [
+        "136",
+        "Neurodevelopmental disorder with congenital cardiac defects and variable renal and ocular abnormalities"
+      ],
+      [
+        "134",
+        "Ogden syndrome"
+      ],
+      [
+        "130",
+        "Mitochondrial complex IV deficiency, nuclear type 2"
+      ],
+      [
+        "129",
+        "Cornelia de Lange syndrome 1"
+      ],
+      [
+        "129",
+        "Witteveen-Kolk syndrome"
+      ],
+      [
+        "123",
+        "Intellectual developmental disorder with dysmorphic facies and behavioral abnormalities"
+      ],
+      [
+        "122",
+        "Intellectual developmental disorder, autosomal dominant 43"
+      ]
+    ]
+  },
+  "Q22": {
+    "count": 10,
+    "rows": [
+      [
+        "4316",
+        "Autosomal recessive inheritance"
+      ],
+      [
+        "3658",
+        "Autosomal dominant inheritance"
+      ],
+      [
+        "2573",
+        "Global developmental delay"
+      ],
+      [
+        "2533",
+        "Seizure"
+      ],
+      [
+        "2474",
+        "Intellectual disability"
+      ],
+      [
+        "1873",
+        "Short stature"
+      ],
+      [
+        "1847",
+        "Hypotonia"
+      ],
+      [
+        "1722",
+        "Microcephaly"
+      ],
+      [
+        "1609",
+        "Infantile onset"
+      ],
+      [
+        "1403",
+        "Scoliosis"
+      ]
+    ]
+  },
+  "Q23": {
+    "count": 20,
+    "rows": [
+      [
+        "33",
+        "Marfan syndrome"
+      ],
+      [
+        "26",
+        "Loeys-Dietz syndrome 3"
+      ],
+      [
+        "24",
+        "Loeys-Dietz syndrome 4"
+      ],
+      [
+        "23",
+        "Intellectual developmental disorder, X-linked syndromic 37"
+      ],
+      [
+        "23",
+        "Loeys-Dietz syndrome 1"
+      ],
+      [
+        "23",
+        "Arterial tortuosity-bone fragility syndrome"
+      ],
+      [
+        "22",
+        "Loeys-Dietz syndrome 2"
+      ],
+      [
+        "20",
+        "STAD syndrome"
+      ],
+      [
+        "19",
+        "Contractural arachnodactyly, congenital"
+      ],
+      [
+        "19",
+        "Stolerman neurodevelopmental syndrome"
+      ],
+      [
+        "18",
+        "Ectopia lentis, familial"
+      ],
+      [
+        "18",
+        "Shprintzen-Goldberg craniosynostosis syndrome"
+      ],
+      [
+        "18",
+        "Ehlers-Danlos syndrome, musculocontractural type 1"
+      ],
+      [
+        "18",
+        "Loeys-Dietz syndrome 5"
+      ],
+      [
+        "18",
+        "Aneurysm-osteoarthritis syndrome"
+      ],
+      [
+        "17",
+        "Rubinstein-Taybi syndrome 1"
+      ],
+      [
+        "17",
+        "VISS syndrome"
+      ],
+      [
+        "17",
+        "Neurodevelopmental disorder with seizures and joint laxity"
+      ],
+      [
+        "17",
+        "Stickler syndrome"
+      ],
+      [
+        "16",
+        "Chromosome 1q21.1 deletion syndrome, 1.35-mb"
+      ]
+    ]
+  },
+  "Q24": {
+    "count": 30,
+    "rows": [
+      [
+        "cardiomyopathy",
+        "http://purl.obolibrary.org/obo/DOID_0050700",
+        "http://purl.obolibrary.org/obo/DOID_0060036",
+        "intrinsic cardiomyopathy"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0060036",
+        "http://purl.obolibrary.org/obo/DOID_397",
+        "intrinsic cardiomyopathy",
+        "restrictive cardiomyopathy"
+      ],
+      [
+        "familial restrictive cardiomyopathy 3",
+        "http://purl.obolibrary.org/obo/DOID_0111427",
+        "http://purl.obolibrary.org/obo/DOID_397",
+        "restrictive cardiomyopathy"
+      ],
+      [
+        "familial restrictive cardiomyopathy 6",
+        "http://purl.obolibrary.org/obo/DOID_0061025",
+        "http://purl.obolibrary.org/obo/DOID_397",
+        "restrictive cardiomyopathy"
+      ],
+      [
+        "autosomal recessive disease",
+        "familial restrictive cardiomyopathy 6",
+        "http://purl.obolibrary.org/obo/DOID_0050737",
+        "http://purl.obolibrary.org/obo/DOID_0061025"
+      ],
+      [
+        "Loeffler endocarditis",
+        "http://purl.obolibrary.org/obo/DOID_396",
+        "http://purl.obolibrary.org/obo/DOID_397",
+        "restrictive cardiomyopathy"
+      ],
+      [
+        "familial restrictive cardiomyopathy 1",
+        "http://purl.obolibrary.org/obo/DOID_0111425",
+        "http://purl.obolibrary.org/obo/DOID_397",
+        "restrictive cardiomyopathy"
+      ],
+      [
+        "endomyocardial fibrosis",
+        "http://purl.obolibrary.org/obo/DOID_12932",
+        "http://purl.obolibrary.org/obo/DOID_397",
+        "restrictive cardiomyopathy"
+      ],
+      [
+        "familial restrictive cardiomyopathy 2",
+        "http://purl.obolibrary.org/obo/DOID_0111426",
+        "http://purl.obolibrary.org/obo/DOID_397",
+        "restrictive cardiomyopathy"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "http://purl.obolibrary.org/obo/DOID_0060036",
+        "http://purl.obolibrary.org/obo/DOID_12930",
+        "intrinsic cardiomyopathy"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1CC",
+        "http://purl.obolibrary.org/obo/DOID_0110424",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "autosomal dominant disease",
+        "dilated cardiomyopathy 1CC",
+        "http://purl.obolibrary.org/obo/DOID_0050736",
+        "http://purl.obolibrary.org/obo/DOID_0110424"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1M",
+        "http://purl.obolibrary.org/obo/DOID_0110449",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "dilated cardiomyopathy 1M",
+        "http://purl.obolibrary.org/obo/DOID_0050177",
+        "http://purl.obolibrary.org/obo/DOID_0110449",
+        "monogenic disease"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1T",
+        "http://purl.obolibrary.org/obo/DOID_0110452",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "dilated cardiomyopathy 1T",
+        "http://purl.obolibrary.org/obo/DOID_0050177",
+        "http://purl.obolibrary.org/obo/DOID_0110452",
+        "monogenic disease"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1LL",
+        "http://purl.obolibrary.org/obo/DOID_0081157",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "autosomal dominant disease",
+        "dilated cardiomyopathy 1LL",
+        "http://purl.obolibrary.org/obo/DOID_0050736",
+        "http://purl.obolibrary.org/obo/DOID_0081157"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1U",
+        "http://purl.obolibrary.org/obo/DOID_0110455",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "autosomal dominant disease",
+        "dilated cardiomyopathy 1U",
+        "http://purl.obolibrary.org/obo/DOID_0050736",
+        "http://purl.obolibrary.org/obo/DOID_0110455"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1C",
+        "http://purl.obolibrary.org/obo/DOID_0110423",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "autosomal dominant disease",
+        "dilated cardiomyopathy 1C",
+        "http://purl.obolibrary.org/obo/DOID_0050736",
+        "http://purl.obolibrary.org/obo/DOID_0110423"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1KK",
+        "http://purl.obolibrary.org/obo/DOID_0110445",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "autosomal dominant disease",
+        "dilated cardiomyopathy 1KK",
+        "http://purl.obolibrary.org/obo/DOID_0050736",
+        "http://purl.obolibrary.org/obo/DOID_0110445"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1AA",
+        "http://purl.obolibrary.org/obo/DOID_0110428",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "autosomal dominant disease",
+        "dilated cardiomyopathy 1AA",
+        "http://purl.obolibrary.org/obo/DOID_0050736",
+        "http://purl.obolibrary.org/obo/DOID_0110428"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1J",
+        "http://purl.obolibrary.org/obo/DOID_0110440",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "dilated cardiomyopathy 1J",
+        "http://purl.obolibrary.org/obo/DOID_0050177",
+        "http://purl.obolibrary.org/obo/DOID_0110440",
+        "monogenic disease"
+      ],
+      [
+        "dilated cardiomyopathy",
+        "dilated cardiomyopathy 1P",
+        "http://purl.obolibrary.org/obo/DOID_0110439",
+        "http://purl.obolibrary.org/obo/DOID_12930"
+      ],
+      [
+        "dilated cardiomyopathy 1P",
+        "http://purl.obolibrary.org/obo/DOID_0050177",
+        "http://purl.obolibrary.org/obo/DOID_0110439",
+        "monogenic disease"
+      ]
+    ]
+  },
+  "Q25": {
+    "count": 63,
+    "rows": [
+      [
+        "Tricuspid regurgitation"
+      ],
+      [
+        "Narrow face"
+      ],
+      [
+        "Narrow foot"
+      ],
+      [
+        "Bicuspid aortic valve"
+      ],
+      [
+        "Spondylolisthesis"
+      ],
+      [
+        "Microspherophakia"
+      ],
+      [
+        "Cataract"
+      ],
+      [
+        "Strabismus"
+      ],
+      [
+        "Hypoplasia of the iris"
+      ],
+      [
+        "Pulmonary artery dilatation"
+      ],
+      [
+        "Disproportionate tall stature"
+      ],
+      [
+        "Incisional hernia"
+      ],
+      [
+        "Esotropia"
+      ],
+      [
+        "Reduced upper to lower segment ratio"
+      ],
+      [
+        "Mitral annular calcification"
+      ],
+      [
+        "Mitral regurgitation"
+      ],
+      [
+        "Dental crowding"
+      ],
+      [
+        "Retinal detachment"
+      ],
+      [
+        "Dural ectasia"
+      ],
+      [
+        "Pes cavus"
+      ],
+      [
+        "Flexion contracture"
+      ],
+      [
+        "Long face"
+      ],
+      [
+        "Glaucoma"
+      ],
+      [
+        "Congestive heart failure"
+      ],
+      [
+        "Decreased muscle mass"
+      ],
+      [
+        "Kyphoscoliosis"
+      ],
+      [
+        "Scoliosis"
+      ],
+      [
+        "Metatarsus adductus"
+      ],
+      [
+        "Emphysema"
+      ],
+      [
+        "Inferior oblique muscle overaction"
+      ],
+      [
+        "Dolichocephaly"
+      ],
+      [
+        "Premature osteoarthritis"
+      ],
+      [
+        "Exotropia"
+      ],
+      [
+        "Camptodactyly"
+      ],
+      [
+        "Hammertoe"
+      ],
+      [
+        "Aortic dissection"
+      ],
+      [
+        "Narrow palate"
+      ],
+      [
+        "Genu recurvatum"
+      ],
+      [
+        "Aortic regurgitation"
+      ],
+      [
+        "Ascending tubular aorta aneurysm"
+      ],
+      [
+        "Striae distensae"
+      ],
+      [
+        "Limited elbow extension"
+      ],
+      [
+        "High palate"
+      ],
+      [
+        "Increased axial length of the globe"
+      ],
+      [
+        "Micrognathia"
+      ],
+      [
+        "Malar flattening"
+      ],
+      [
+        "Tricuspid valve prolapse"
+      ],
+      [
+        "Pectus carinatum"
+      ],
+      [
+        "Talipes"
+      ],
+      [
+        "Arachnodactyly"
+      ],
+      [
+        "Retrognathia"
+      ],
+      [
+        "Hypertropia"
+      ],
+      [
+        "Downslanted palpebral fissures"
+      ],
+      [
+        "Tall stature"
+      ],
+      [
+        "Astigmatism"
+      ],
+      [
+        "Protrusio acetabuli"
+      ],
+      [
+        "Spontaneous cerebrospinal fluid leak"
+      ],
+      [
+        "Equinus calcaneus"
+      ],
+      [
+        "Thoracic lordosis"
+      ],
+      [
+        "Pneumothorax"
+      ],
+      [
+        "Reduced subcutaneous adipose tissue"
+      ],
+      [
+        "Deeply set eye"
+      ],
+      [
+        "Medial rotation of the medial malleolus"
+      ]
+    ]
+  },
+  "Q26": {
+    "count": 0,
+    "rows": []
+  },
+  "Q27": {
+    "count": 20,
+    "rows": [
+      [
+        "Abnormal cardiac ventricular function",
+        "Myopathy with myalgia, increased serum creatine kinase, and with or without episodic rhabdomyolysis 2"
+      ],
+      [
+        "AApoAIV amyloidosis",
+        "Abnormal cardiac ventricular function"
+      ],
+      [
+        "Abnormal cardiac ventricular function",
+        "Pyruvate dehydrogenase E3 deficiency"
+      ],
+      [
+        "Abnormal cardiac ventricular function",
+        "Myelodysplastic neoplasm with low blasts"
+      ],
+      [
+        "Abnormal cardiac ventricular function",
+        "Autosomal recessive cutis laxa type 1"
+      ],
+      [
+        "Abnormal cardiac ventricular function",
+        "Sarcoidosis"
+      ],
+      [
+        "Abnormal cardiac ventricular function",
+        "Macrocephaly-intellectual disability-left ventricular non compaction syndrome"
+      ],
+      [
+        "Abnormal cardiac ventricular function",
+        "Familial idiopathic dilatation of the right atrium"
+      ],
+      [
+        "Abnormal cardiac ventricular function",
+        "Sensorineural deafness with dilated cardiomyopathy"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Chromosome 15q25 deletion syndrome"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Distal deletion 13q syndrome"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Tetraamelia-multiple malformations syndrome"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Thrombocytopenia-absent radius syndrome"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Eng-Strom syndrome"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Meckel syndrome 1"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Myhre syndrome"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Fanconi anemia"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Congenital hemidysplasia with ichthyosiform erythroderma and limb defects"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Fixed subaortic stenosis"
+      ],
+      [
+        "Abnormal cardiac septum morphology",
+        "Toriello-Carey syndrome"
+      ]
+    ]
+  },
+  "Q28": {
+    "count": 4,
+    "rows": [
+      [
+        "lower respiratory tract disease"
+      ],
+      [
+        "respiratory system disease"
+      ],
+      [
+        "disease of anatomical entity"
+      ],
+      [
+        "disease"
+      ]
+    ]
+  },
+  "Q29": {
+    "count": 23,
+    "rows": [
+      [
+        "2664",
+        "Abnormality of the musculoskeletal system"
+      ],
+      [
+        "1731",
+        "Abnormality of the nervous system"
+      ],
+      [
+        "1356",
+        "Abnormality of limbs"
+      ],
+      [
+        "1334",
+        "Abnormality of metabolism/homeostasis"
+      ],
+      [
+        "1106",
+        "Abnormality of head or neck"
+      ],
+      [
+        "940",
+        "Abnormality of the genitourinary system"
+      ],
+      [
+        "930",
+        "Abnormality of the cardiovascular system"
+      ],
+      [
+        "884",
+        "Abnormality of the immune system"
+      ],
+      [
+        "873",
+        "Abnormality of the integument"
+      ],
+      [
+        "788",
+        "Abnormality of the eye"
+      ],
+      [
+        "605",
+        "Abnormality of the digestive system"
+      ],
+      [
+        "603",
+        "Abnormality of blood and blood-forming tissues"
+      ],
+      [
+        "474",
+        "Neoplasm"
+      ],
+      [
+        "400",
+        "Abnormality of the respiratory system"
+      ],
+      [
+        "364",
+        "Abnormality of the endocrine system"
+      ],
+      [
+        "220",
+        "Abnormality of the ear"
+      ],
+      [
+        "167",
+        "Abnormal cellular phenotype"
+      ],
+      [
+        "117",
+        "Abnormality of prenatal development or birth"
+      ],
+      [
+        "93",
+        "Constitutional symptom"
+      ],
+      [
+        "87",
+        "Growth abnormality"
+      ],
+      [
+        "28",
+        "Abnormality of the breast"
+      ],
+      [
+        "22",
+        "Abnormality of the voice"
+      ],
+      [
+        "4",
+        "Abnormality of the thoracic cavity"
+      ]
+    ]
+  },
+  "Q30": {
+    "count": 20,
+    "rows": [
+      [
+        "ORDO:230",
+        "dopamine beta-hydroxylase deficiency"
+      ],
+      [
+        "Crigler-Najjar syndrome",
+        "ORDO:205"
+      ],
+      [
+        "ORDO:353220",
+        "primary cutaneous amyloidosis"
+      ],
+      [
+        "ORDO:137807",
+        "primary cutaneous amyloidosis"
+      ],
+      [
+        "Finnish type amyloidosis",
+        "ORDO:85448"
+      ],
+      [
+        "ORDO:468726",
+        "trimethylaminuria"
+      ],
+      [
+        "ORDO:3222",
+        "phosphoribosylpyrophosphate synthetase superactivity"
+      ],
+      [
+        "ORDO:447795",
+        "neonatal severe encephalopathy with lactic acidosis and brain abnormalities"
+      ],
+      [
+        "ORDO:289573",
+        "multiple mitochondrial dysfunctions syndrome"
+      ],
+      [
+        "ORDO:363424",
+        "multiple mitochondrial dysfunctions syndrome 3"
+      ],
+      [
+        "ORDO:543470",
+        "multiple mitochondrial dysfunctions syndrome 9B"
+      ],
+      [
+        "ORDO:542585",
+        "auditory neuropathy and optic atrophy"
+      ],
+      [
+        "ORDO:457406",
+        "multiple mitochondrial dysfunctions syndrome 4"
+      ],
+      [
+        "ORDO:401874",
+        "multiple mitochondrial dysfunctions syndrome 2"
+      ],
+      [
+        "ORDO:727296",
+        "multiple mitochondrial dysfunctions syndrome 10"
+      ],
+      [
+        "ORDO:401869",
+        "multiple mitochondrial dysfunctions syndrome 1"
+      ],
+      [
+        "ORDO:51188",
+        "ethylmalonic encephalopathy"
+      ],
+      [
+        "ORDO:3213",
+        "deafness-dystonia-optic neuronopathy syndrome"
+      ],
+      [
+        "ORDO:70595",
+        "sensory ataxic neuropathy, dysarthria, and ophthalmoparesis"
+      ],
+      [
+        "ORDO:254913",
+        "mitochondrial complex V (ATP synthase) deficiency"
+      ]
+    ]
+  },
+  "Q31": {
+    "count": 20,
+    "rows": [
+      [
+        "obsolete teratoma of CNS with malignant transformation"
+      ],
+      [
+        "adult brainstem gliosarcoma"
+      ],
+      [
+        "cerebellar vermis medulloblastoma"
+      ],
+      [
+        "obsolete embryonal childhood rhabdomyosarcoma"
+      ],
+      [
+        "hereditary retinal dystrophy"
+      ],
+      [
+        "obsolete latent schizophrenia"
+      ],
+      [
+        "obsolete primary Erysipelotrichaceae infectious disease"
+      ],
+      [
+        "obsolete reactive confusion"
+      ],
+      [
+        "obsolete wasting syndrome"
+      ],
+      [
+        "obsolete pigmented spindle cell nevus"
+      ],
+      [
+        "obsolete intermittent monocular exotropia"
+      ],
+      [
+        "obsolete fascia disease"
+      ],
+      [
+        "obsolete adult rhabdomyosarcoma"
+      ],
+      [
+        "obsolete specific bursitis often of occupational origin"
+      ],
+      [
+        "obsolete dysplasia of prostate"
+      ],
+      [
+        "adult central nervous system mature teratoma"
+      ],
+      [
+        "obsolete immune hydrops fetalis"
+      ],
+      [
+        "obsolete intestinal adenocarcinoma of the stomach"
+      ],
+      [
+        "obsolete commensal Streptococcaceae infectious disease"
+      ],
+      [
+        "obsolete congenital ichthyosis"
+      ]
+    ]
+  },
+  "Q32": {
+    "count": 36,
+    "rows": [
+      [
+        "peripheral nervous system disease"
+      ],
+      [
+        "dopamine beta-hydroxylase deficiency",
+        "norepinephrine deficiency"
+      ],
+      [
+        "congenital dopamine beta-hydroxylase deficiency",
+        "dopamine beta-hydroxylase deficiency"
+      ],
+      [
+        "dopamine beta-hydroxylase deficiency",
+        "noradrenaline deficiency"
+      ],
+      [
+        "central nervous system disease"
+      ],
+      [
+        "Locked-in state",
+        "locked-in syndrome"
+      ],
+      [
+        "Locked in syndrome",
+        "locked-in syndrome"
+      ],
+      [
+        "arthrogryposis multiplex congenita"
+      ],
+      [
+        "familial startle disease",
+        "hyperekplexia"
+      ],
+      [
+        "congenital stiff man syndrome",
+        "hyperekplexia"
+      ],
+      [
+        "hyperekplexia",
+        "startle disease"
+      ],
+      [
+        "hereditary hyperekplexia",
+        "hyperekplexia"
+      ],
+      [
+        "Kok disease",
+        "hyperekplexia"
+      ],
+      [
+        "Behr syndrome",
+        "optic atrophy in early childhood, associated with ataxia, spasticity, mental retardation, and posterior column sensory loss"
+      ],
+      [
+        "BEHRS",
+        "Behr syndrome"
+      ],
+      [
+        "Abortive cerebellar ataxia (BEHRS)",
+        "Behr syndrome"
+      ],
+      [
+        "Behr syndrome",
+        "optic atrophy, infantile hereditary, Behr complicated form of"
+      ],
+      [
+        "neuroaspergillosis"
+      ],
+      [
+        "nervous system benign neoplasm"
+      ],
+      [
+        "herpes zona",
+        "herpes zoster"
+      ],
+      [
+        "Shingles",
+        "herpes zoster"
+      ],
+      [
+        "neuroleptic malignant syndrome"
+      ],
+      [
+        "nervous system cancer",
+        "neural neoplasm"
+      ],
+      [
+        "nervous system cancer",
+        "nervous system neoplasm"
+      ],
+      [
+        "nervous system cancer",
+        "tumor of the nervous system"
+      ],
+      [
+        "nervous system cancer",
+        "neural tumor"
+      ],
+      [
+        "neoplasm of nervous system",
+        "nervous system cancer"
+      ],
+      [
+        "malignant neoplasm of nervous system",
+        "nervous system cancer"
+      ],
+      [
+        "sensory system disease"
+      ],
+      [
+        "Diplegia, upper",
+        "diplegia of upper limb"
+      ],
+      [
+        "Diplegia of upper limbs",
+        "diplegia of upper limb"
+      ],
+      [
+        "autoimmune disease of the nervous system"
+      ],
+      [
+        "neurotoxicity syndrome",
+        "toxic encephalopathy"
+      ],
+      [
+        "neurotoxicity",
+        "toxic encephalopathy"
+      ],
+      [
+        "Aphasia-angular gyrus syndrome",
+        "Gerstmann syndrome"
+      ],
+      [
+        "congenital nervous system abnormality",
+        "congenital neurologic anomaly"
+      ]
+    ]
+  },
+  "Q33": {
+    "count": 20,
+    "rows": [
+      [
+        "Guillouet-Gordon syndrome",
+        "MIM:621220"
+      ],
+      [
+        "Epilepsy, idiopathic generalized, susceptibility to, 18",
+        "MIM:619521"
+      ],
+      [
+        "MIM:620483",
+        "Variegate porphyria, childhood-onset"
+      ],
+      [
+        "MIM:621063",
+        "Muggenthaler-Chowdhury-Chioza syndrome"
+      ],
+      [
+        "MIM:620776",
+        "Thrombocytopenia 13, syndromic"
+      ],
+      [
+        "MIM:620953",
+        "Methylmalonic aciduria, cblD type"
+      ],
+      [
+        "Aural atresia, congenital",
+        "MIM:607842"
+      ],
+      [
+        "Dworschak-Punetha neurodevelopmental syndrome",
+        "MIM:619955"
+      ],
+      [
+        "MIM:210750",
+        "SKIN/HAIR/EYE PIGMENTATION, VARIATION IN, 6"
+      ],
+      [
+        "Annular erythema",
+        "MIM:106500"
+      ],
+      [
+        "MIM:311400",
+        "Paine syndrome"
+      ],
+      [
+        "MIM:619036",
+        "Myopathy, epilepsy, and progressive cerebral atrophy"
+      ],
+      [
+        "MIM:614372",
+        "Mannose-Binding lectin deficiency"
+      ],
+      [
+        "MIM:621248",
+        "Pulmonary hypertension, primary, 7"
+      ],
+      [
+        "Chromosome 16q12 duplication syndrome",
+        "MIM:619649"
+      ],
+      [
+        "MIM:618371",
+        "Turnpenny-Fry syndrome"
+      ],
+      [
+        "Aniridia and absent patella",
+        "MIM:106220"
+      ],
+      [
+        "MIM:621010",
+        "Morimoto-Ryu-Malicdan neuromuscular syndrome"
+      ],
+      [
+        "MIM:155601",
+        "Melanoma, cutaneous malignant, susceptibility to, 2"
+      ],
+      [
+        "Leber hereditary optic neuropathy, autosomal recessive",
+        "MIM:619382"
+      ]
+    ]
+  },
+  "Q34": {
+    "count": 20,
+    "rows": [
+      [
+        "Ocular cystine crystal deposition"
+      ],
+      [
+        "Posterior capsule opacification"
+      ],
+      [
+        "Abnormal lens capsule morphology"
+      ],
+      [
+        "Posterior crocodile shagreen of the cornea"
+      ],
+      [
+        "Mosaic central corneal dystrophy"
+      ],
+      [
+        "Filamentary keratitis"
+      ],
+      [
+        "Corneal keloid"
+      ],
+      [
+        "Nummular keratitis"
+      ],
+      [
+        "Corneal iron line"
+      ],
+      [
+        "Haab striae"
+      ],
+      [
+        "Thickened Descemet membrane"
+      ],
+      [
+        "Abnormal corneal stroma morphology"
+      ],
+      [
+        "Vogt striae"
+      ],
+      [
+        "Abnormality of the curvature of the cornea"
+      ],
+      [
+        "Oblique astigmatism"
+      ],
+      [
+        "With the rule astigmatism"
+      ],
+      [
+        "Lenticular astigmatism"
+      ],
+      [
+        "Against the rule astigmatism"
+      ],
+      [
+        "Corneal stromal vascularisation"
+      ],
+      [
+        "Ribbonlike corneal degeneration"
+      ]
+    ]
+  },
+  "Q35": {
+    "count": 2,
+    "rows": [
+      [
+        "DOID",
+        "asthma"
+      ],
+      [
+        "Asthma",
+        "HPO"
+      ]
+    ]
+  },
+  "Q36": {
+    "count": 30,
+    "rows": [
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0111322",
+        "obsolete idiopathic generalized epilepsy 8"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0111452",
+        "progressive myoclonus epilepsy 1A"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_4890",
+        "juvenile myoclonic epilepsy"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0111319",
+        "obsolete idiopathic generalized epilepsy 4"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_7724",
+        "obsolete generalized convulsive epilepsy"
+      ],
+      [
+        "DOID",
+        "familial temporal lobe epilepsy 2",
+        "http://purl.obolibrary.org/obo/DOID_0060755"
+      ],
+      [
+        "DOID",
+        "early-onset epilepsy 2",
+        "http://purl.obolibrary.org/obo/DOID_0070471"
+      ],
+      [
+        "DOID",
+        "hot water epilepsy 1",
+        "http://purl.obolibrary.org/obo/DOID_0081106"
+      ],
+      [
+        "DOID",
+        "familial adult myoclonic epilepsy 5",
+        "http://purl.obolibrary.org/obo/DOID_0111691"
+      ],
+      [
+        "DOID",
+        "early onset absence epilepsy",
+        "http://purl.obolibrary.org/obo/DOID_0050708"
+      ],
+      [
+        "DOID",
+        "childhood absence epilepsy",
+        "http://purl.obolibrary.org/obo/DOID_1825"
+      ],
+      [
+        "DOID",
+        "familial focal epilepsy with variable foci 3",
+        "http://purl.obolibrary.org/obo/DOID_0081423"
+      ],
+      [
+        "DOID",
+        "autosomal dominant nocturnal frontal lobe epilepsy 2",
+        "http://purl.obolibrary.org/obo/DOID_0060683"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_891",
+        "progressive myoclonus epilepsy"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_2546",
+        "obsolete atonic epilepsy"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0050707",
+        "obsolete nonsyndromic epilepsy"
+      ],
+      [
+        "DOID",
+        "generalized epilepsy with febrile seizures plus 9",
+        "http://purl.obolibrary.org/obo/DOID_0111301"
+      ],
+      [
+        "DOID",
+        "benign epilepsy with centrotemporal spikes",
+        "http://purl.obolibrary.org/obo/DOID_3329"
+      ],
+      [
+        "DOID",
+        "familial adult myoclonic epilepsy 3",
+        "http://purl.obolibrary.org/obo/DOID_0111695"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_2550",
+        "tactile epilepsy"
+      ],
+      [
+        "DOID",
+        "early-onset vitamin B6-dependent epilepsy 4",
+        "http://purl.obolibrary.org/obo/DOID_0070519"
+      ],
+      [
+        "DOID",
+        "familial temporal lobe epilepsy 5",
+        "http://purl.obolibrary.org/obo/DOID_0060752"
+      ],
+      [
+        "DOID",
+        "cortical dysplasia-focal epilepsy syndrome",
+        "http://purl.obolibrary.org/obo/DOID_0090130"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0111312",
+        "obsolete idiopathic generalized epilepsy 11"
+      ],
+      [
+        "DOID",
+        "familial focal epilepsy with variable foci 2",
+        "http://purl.obolibrary.org/obo/DOID_0081422"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0111315",
+        "obsolete idiopathic generalized epilepsy 14"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_2549",
+        "obsolete aggravated epilepsy"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0111327",
+        "juvenile myoclonic epilepsy 4"
+      ],
+      [
+        "DOID",
+        "http://purl.obolibrary.org/obo/DOID_0111446",
+        "progressive myoclonus epilepsy 3"
+      ],
+      [
+        "DOID",
+        "familial adult myoclonic epilepsy 2",
+        "http://purl.obolibrary.org/obo/DOID_0111692"
+      ]
+    ]
+  },
+  "Q37": {
+    "count": 3,
+    "rows": [
+      [
+        "A synucleinopathy that has_material_basis_in degeneration of the central nervous system that often impairs motor skills, speech, and other functions.",
+        "definition"
+      ],
+      [
+        "paralysis agitans",
+        "synonym"
+      ],
+      [
+        "Parkinson disease",
+        "synonym"
+      ]
+    ]
+  },
+  "Q38": {
+    "count": 30,
+    "rows": [
+      [
+        "Cone-rod dystrophy 13",
+        "nervous system"
+      ],
+      [
+        "Cone-rod dystrophy 13",
+        "cardiovascular"
+      ],
+      [
+        "HELLP syndrome",
+        "cardiovascular"
+      ],
+      [
+        "HELLP syndrome",
+        "nervous system"
+      ],
+      [
+        "Angelman syndrome due to maternal 15q11q13 deletion",
+        "nervous system"
+      ],
+      [
+        "Guillouet-Gordon syndrome",
+        "nervous system"
+      ],
+      [
+        "Guillouet-Gordon syndrome",
+        "cardiovascular"
+      ],
+      [
+        "Epilepsy, idiopathic generalized, susceptibility to, 18",
+        "nervous system"
+      ],
+      [
+        "Epilepsy, idiopathic generalized, susceptibility to, 18",
+        "cardiovascular"
+      ],
+      [
+        "Variegate porphyria, childhood-onset",
+        "nervous system"
+      ],
+      [
+        "Apolipoprotein C-II deficiency",
+        "cardiovascular"
+      ],
+      [
+        "Mitral valve prolapse, myxomatous 3",
+        "cardiovascular"
+      ],
+      [
+        "Muggenthaler-Chowdhury-Chioza syndrome",
+        "cardiovascular"
+      ],
+      [
+        "Muggenthaler-Chowdhury-Chioza syndrome",
+        "nervous system"
+      ],
+      [
+        "Thrombocytopenia 13, syndromic",
+        "cardiovascular"
+      ],
+      [
+        "Thrombocytopenia 13, syndromic",
+        "nervous system"
+      ],
+      [
+        "2q23.1 microduplication syndrome",
+        "nervous system"
+      ],
+      [
+        "Methylmalonic aciduria, cblD type",
+        "nervous system"
+      ],
+      [
+        "Methylmalonic aciduria, cblD type",
+        "cardiovascular"
+      ],
+      [
+        "Short-limb skeletal dysplasia with severe combined immunodeficiency",
+        "nervous system"
+      ],
+      [
+        "Ehlers-Danlos syndrome, classic-like",
+        "cardiovascular"
+      ],
+      [
+        "Acrofacial dysostosis, Rodríguez type",
+        "cardiovascular"
+      ],
+      [
+        "Acrofacial dysostosis, Rodríguez type",
+        "nervous system"
+      ],
+      [
+        "3p25.3 microdeletion syndrome",
+        "nervous system"
+      ],
+      [
+        "3p25.3 microdeletion syndrome",
+        "cardiovascular"
+      ],
+      [
+        "Aural atresia, congenital",
+        "nervous system"
+      ],
+      [
+        "POMGNT2-related limb-girdle muscular dystrophy R24",
+        "nervous system"
+      ],
+      [
+        "Dworschak-Punetha neurodevelopmental syndrome",
+        "nervous system"
+      ],
+      [
+        "Dworschak-Punetha neurodevelopmental syndrome",
+        "cardiovascular"
+      ],
+      [
+        "Hypoplastic left heart syndrome",
+        "cardiovascular"
+      ]
+    ]
+  },
+  "Q39": {
+    "count": 20,
+    "rows": [
+      [
+        "233",
+        "Stolerman neurodevelopmental syndrome"
+      ],
+      [
+        "211",
+        "ReNU syndrome"
+      ],
+      [
+        "202",
+        "Multiple congenital anomalies-hypotonia-seizures syndrome 2"
+      ],
+      [
+        "201",
+        "Intellectual developmental disorder, X-linked syndromic 37"
+      ],
+      [
+        "198",
+        "Multiple mitochondrial dysfunctions syndrome 9B"
+      ],
+      [
+        "196",
+        "Guillouet-Gordon syndrome"
+      ],
+      [
+        "192",
+        "Xia-Gibbs syndrome"
+      ],
+      [
+        "190",
+        "Mitochondrial DNA depletion syndrome 6 (hepatocerebral type)"
+      ],
+      [
+        "188",
+        "Developmental delay, impaired speech, and behavioral abnormalities"
+      ],
+      [
+        "186",
+        "Williams syndrome"
+      ],
+      [
+        "183",
+        "Kabuki Syndrome 1"
+      ],
+      [
+        "183",
+        "Kabuki syndrome 1"
+      ],
+      [
+        "183",
+        "Developmental and epileptic encephalopathy 119"
+      ],
+      [
+        "160",
+        "Intellectual developmental disorder, autosomal dominant 77"
+      ],
+      [
+        "156",
+        "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1"
+      ],
+      [
+        "154",
+        "Neurodevelopmental disorder with hypotonia and dysmorphic facies"
+      ],
+      [
+        "153",
+        "Neurodevelopmental disorder with seizures and joint laxity"
+      ],
+      [
+        "151",
+        "Netherton syndrome"
+      ],
+      [
+        "151",
+        "Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy"
+      ],
+      [
+        "147",
+        "Mowat-Wilson syndrome due to a ZEB2 point mutation"
+      ]
+    ]
+  },
+  "Q40": {
+    "count": 10,
+    "rows": [
+      [
+        "18",
+        "Autosomal dominant inheritance"
+      ],
+      [
+        "12",
+        "Autosomal recessive inheritance"
+      ],
+      [
+        "10",
+        "Infantile onset"
+      ],
+      [
+        "9",
+        "Childhood onset"
+      ],
+      [
+        "7",
+        "Hypothyroidism"
+      ],
+      [
+        "7",
+        "Arthritis"
+      ],
+      [
+        "6",
+        "Seizure"
+      ],
+      [
+        "6",
+        "Autoimmunity"
+      ],
+      [
+        "6",
+        "Antinuclear antibody positivity"
+      ],
+      [
+        "6",
+        "Type I diabetes mellitus"
+      ]
+    ]
+  },
+  "Q41": {
+    "count": 36,
+    "rows": [
+      [
+        "88",
+        "Abnormality of the nervous system",
+        "Developmental and epileptic encephalopathy 119"
+      ],
+      [
+        "70",
+        "Abnormality of head or neck",
+        "ReNU syndrome"
+      ],
+      [
+        "62",
+        "Abnormality of the immune system",
+        "Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy"
+      ],
+      [
+        "60",
+        "Abnormality of the integument",
+        "Netherton syndrome"
+      ],
+      [
+        "60",
+        "Abnormality of the musculoskeletal system",
+        "Holt-Oram syndrome"
+      ],
+      [
+        "48",
+        "Abnormality of limbs",
+        "Holt-Oram syndrome"
+      ],
+      [
+        "46",
+        "Abnormality of the eye",
+        "Multiple mitochondrial dysfunctions syndrome 9B"
+      ],
+      [
+        "45",
+        "Abnormality of the cardiovascular system",
+        "Congenitally corrected transposition of the great arteries"
+      ],
+      [
+        "39",
+        "Abnormality of blood and blood-forming tissues",
+        "Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy"
+      ],
+      [
+        "39",
+        "Abnormality of blood and blood-forming tissues",
+        "Wiskott-Aldrich syndrome"
+      ],
+      [
+        "35",
+        "Abnormality of metabolism/homeostasis",
+        "Mitochondrial DNA depletion syndrome 6 (hepatocerebral type)"
+      ],
+      [
+        "34",
+        "Li-Fraumeni syndrome",
+        "Neoplasm"
+      ],
+      [
+        "32",
+        "Abnormality of the digestive system",
+        "Mitochondrial DNA depletion syndrome 6 (hepatocerebral type)"
+      ],
+      [
+        "29",
+        "Abnormality of the endocrine system",
+        "Multiple endocrine neoplasia type 1"
+      ],
+      [
+        "28",
+        "46,XY partial gonadal dysgenesis",
+        "Abnormality of the genitourinary system"
+      ],
+      [
+        "26",
+        "Abnormality of the respiratory system",
+        "Congenital tracheomalacia"
+      ],
+      [
+        "18",
+        "Abnormality of the ear",
+        "BOR syndrome"
+      ],
+      [
+        "11",
+        "Abnormal cellular phenotype",
+        "Immunodysregulation with variable immunodeficiency and autoimmunity"
+      ],
+      [
+        "11",
+        "Abnormal cellular phenotype",
+        "Wiskott-Aldrich syndrome"
+      ],
+      [
+        "9",
+        "Growth abnormality",
+        "Silver-Russell syndrome"
+      ],
+      [
+        "8",
+        "Abnormality of prenatal development or birth",
+        "Arthrogryposis multiplex congenita 7, X-linked"
+      ],
+      [
+        "8",
+        "Abnormality of prenatal development or birth",
+        "Cardiomyopathy, dilated, 2M, autosomal recessive"
+      ],
+      [
+        "8",
+        "Abnormality of prenatal development or birth",
+        "Fetal akinesia deformation sequence"
+      ],
+      [
+        "8",
+        "Abnormality of prenatal development or birth",
+        "Restrictive dermopathy 1"
+      ],
+      [
+        "8",
+        "Constitutional symptom",
+        "Pudendal nerve entrapment syndrome"
+      ],
+      [
+        "8",
+        "Constitutional symptom",
+        "Takayasu arteritis"
+      ],
+      [
+        "5",
+        "Abnormality of the voice",
+        "Farber disease"
+      ],
+      [
+        "5",
+        "Abnormality of the voice",
+        "Vocal cord and pharyngeal distal myopathy"
+      ],
+      [
+        "4",
+        "Abnormality of the breast",
+        "Adult syndrome"
+      ],
+      [
+        "4",
+        "Abnormality of the breast",
+        "Breasts and/or nipples, aplasia or hypoplasia of, 1"
+      ],
+      [
+        "4",
+        "Abnormality of the breast",
+        "Carney complex"
+      ],
+      [
+        "4",
+        "Abnormality of the breast",
+        "Ectodermal dysplasia 17 with or without limb malformations"
+      ],
+      [
+        "4",
+        "Abnormality of the breast",
+        "Incontinentia pigmenti"
+      ],
+      [
+        "4",
+        "Abnormality of the breast",
+        "Limb-mammary syndrome"
+      ],
+      [
+        "2",
+        "Abnormality of the thoracic cavity",
+        "Thymic neuroendocrine tumor"
+      ],
+      [
+        "2",
+        "Abnormality of the thoracic cavity",
+        "Zygomycosis"
+      ]
+    ]
+  },
+  "Q42": {
+    "count": 247,
+    "rows": [
+      [
+        "2573",
+        "Global developmental delay"
+      ],
+      [
+        "2533",
+        "Seizure"
+      ],
+      [
+        "2474",
+        "Intellectual disability"
+      ],
+      [
+        "1722",
+        "Microcephaly"
+      ],
+      [
+        "1105",
+        "Delayed speech and language development"
+      ],
+      [
+        "1041",
+        "Ataxia"
+      ],
+      [
+        "848",
+        "Motor delay"
+      ],
+      [
+        "769",
+        "Dysarthria"
+      ],
+      [
+        "732",
+        "Spasticity"
+      ],
+      [
+        "700",
+        "Hyperreflexia"
+      ],
+      [
+        "688",
+        "Gait disturbance"
+      ],
+      [
+        "675",
+        "Ventriculomegaly"
+      ],
+      [
+        "657",
+        "Dysphagia"
+      ],
+      [
+        "591",
+        "Hypoplasia of the corpus callosum"
+      ],
+      [
+        "562",
+        "Cerebellar atrophy"
+      ],
+      [
+        "550",
+        "Absent speech"
+      ],
+      [
+        "546",
+        "Dystonia"
+      ],
+      [
+        "492",
+        "Autistic behavior"
+      ],
+      [
+        "483",
+        "Mild intellectual disability"
+      ],
+      [
+        "470",
+        "Severe intellectual disability"
+      ],
+      [
+        "457",
+        "Hydrocephalus"
+      ],
+      [
+        "457",
+        "Babinski sign"
+      ],
+      [
+        "428",
+        "Cerebral atrophy"
+      ],
+      [
+        "418",
+        "Tremor"
+      ],
+      [
+        "404",
+        "Hyporeflexia"
+      ],
+      [
+        "403",
+        "Bilateral tonic-clonic seizure"
+      ],
+      [
+        "392",
+        "Attention deficit hyperactivity disorder"
+      ],
+      [
+        "381",
+        "Anxiety"
+      ],
+      [
+        "379",
+        "Developmental regression"
+      ],
+      [
+        "373",
+        "Aggressive behavior"
+      ],
+      [
+        "373",
+        "Delayed ability to walk"
+      ],
+      [
+        "363",
+        "Agenesis of corpus callosum"
+      ],
+      [
+        "358",
+        "Cerebellar hypoplasia"
+      ],
+      [
+        "357",
+        "Cognitive impairment"
+      ],
+      [
+        "353",
+        "Atypical behavior"
+      ],
+      [
+        "343",
+        "Areflexia"
+      ],
+      [
+        "343",
+        "Myoclonus"
+      ],
+      [
+        "332",
+        "Depression"
+      ],
+      [
+        "321",
+        "Gait ataxia"
+      ],
+      [
+        "318",
+        "Headache"
+      ],
+      [
+        "311",
+        "Sleep disturbance"
+      ],
+      [
+        "300",
+        "Peripheral neuropathy"
+      ],
+      [
+        "299",
+        "Inability to walk"
+      ],
+      [
+        "288",
+        "Photophobia"
+      ],
+      [
+        "288",
+        "Cerebral cortical atrophy"
+      ],
+      [
+        "277",
+        "EEG abnormality"
+      ],
+      [
+        "273",
+        "Severe global developmental delay"
+      ],
+      [
+        "269",
+        "Moderate intellectual disability"
+      ],
+      [
+        "267",
+        "Irritability"
+      ],
+      [
+        "261",
+        "Hyperactivity"
+      ],
+      [
+        "246",
+        "Specific learning disability"
+      ],
+      [
+        "246",
+        "Delayed CNS myelination"
+      ],
+      [
+        "241",
+        "Dementia"
+      ],
+      [
+        "225",
+        "Motor stereotypy"
+      ],
+      [
+        "218",
+        "Dysmetria"
+      ],
+      [
+        "216",
+        "Lethargy"
+      ],
+      [
+        "214",
+        "Autism"
+      ],
+      [
+        "207",
+        "Abnormal pyramidal sign"
+      ],
+      [
+        "202",
+        "Cerebellar vermis hypoplasia"
+      ],
+      [
+        "199",
+        "Lower limb spasticity"
+      ],
+      [
+        "199",
+        "Delayed gross motor development"
+      ],
+      [
+        "193",
+        "Focal-onset seizure"
+      ],
+      [
+        "186",
+        "Unsteady gait"
+      ],
+      [
+        "185",
+        "Thin corpus callosum"
+      ],
+      [
+        "182",
+        "Poor speech"
+      ],
+      [
+        "180",
+        "Chorea"
+      ],
+      [
+        "177",
+        "Status epilepticus"
+      ],
+      [
+        "175",
+        "Encephalopathy"
+      ],
+      [
+        "174",
+        "Facial palsy"
+      ],
+      [
+        "173",
+        "Mental deterioration"
+      ],
+      [
+        "172",
+        "Secondary microcephaly"
+      ],
+      [
+        "170",
+        "Hypsarrhythmia"
+      ],
+      [
+        "166",
+        "Distal sensory impairment"
+      ],
+      [
+        "163",
+        "Spastic paraplegia"
+      ],
+      [
+        "162",
+        "Abnormal speech pattern"
+      ],
+      [
+        "160",
+        "Infantile spasms"
+      ],
+      [
+        "159",
+        "Polymicrogyria"
+      ],
+      [
+        "157",
+        "Parkinsonism"
+      ],
+      [
+        "156",
+        "Febrile seizure (within the age range of 3 months to 6 years)"
+      ],
+      [
+        "153",
+        "Dandy-Walker malformation"
+      ],
+      [
+        "151",
+        "Broad-based gait"
+      ],
+      [
+        "151",
+        "Myoclonic seizure"
+      ],
+      [
+        "151",
+        "Self-injurious behavior"
+      ],
+      [
+        "149",
+        "Loss of ambulation"
+      ],
+      [
+        "148",
+        "Bradykinesia"
+      ],
+      [
+        "148",
+        "Waddling gait"
+      ],
+      [
+        "143",
+        "Focal impaired awareness seizure"
+      ],
+      [
+        "142",
+        "Memory impairment"
+      ],
+      [
+        "142",
+        "Abnormal cerebral white matter morphology"
+      ],
+      [
+        "141",
+        "Coma"
+      ],
+      [
+        "141",
+        "Paresthesia"
+      ],
+      [
+        "140",
+        "Generalized non-motor (absence) seizure"
+      ],
+      [
+        "137",
+        "Choreoathetosis"
+      ],
+      [
+        "137",
+        "Peripheral axonal neuropathy"
+      ],
+      [
+        "135",
+        "Intention tremor"
+      ],
+      [
+        "135",
+        "Epileptic encephalopathy"
+      ],
+      [
+        "134",
+        "Psychosis"
+      ],
+      [
+        "134",
+        "Spastic tetraplegia"
+      ],
+      [
+        "134",
+        "Brain atrophy"
+      ],
+      [
+        "133",
+        "Pachygyria"
+      ],
+      [
+        "133",
+        "Migraine"
+      ],
+      [
+        "133",
+        "Generalized myoclonic seizure"
+      ],
+      [
+        "131",
+        "Profound intellectual disability"
+      ],
+      [
+        "130",
+        "Decreased response to growth hormone stimulation test"
+      ],
+      [
+        "130",
+        "Stroke"
+      ],
+      [
+        "128",
+        "Emotional lability"
+      ],
+      [
+        "122",
+        "Brisk reflexes"
+      ],
+      [
+        "121",
+        "Primary microcephaly"
+      ],
+      [
+        "120",
+        "Oculomotor apraxia"
+      ],
+      [
+        "120",
+        "Spastic gait"
+      ],
+      [
+        "119",
+        "Torticollis"
+      ],
+      [
+        "119",
+        "Syncope"
+      ],
+      [
+        "118",
+        "Incoordination"
+      ],
+      [
+        "118",
+        "Neurodevelopmental delay"
+      ],
+      [
+        "117",
+        "Postural instability"
+      ],
+      [
+        "116",
+        "Reduced eye contact"
+      ],
+      [
+        "116",
+        "Generalized-onset seizure"
+      ],
+      [
+        "116",
+        "Cerebral calcification"
+      ],
+      [
+        "114",
+        "Lateral ventricle dilatation"
+      ],
+      [
+        "113",
+        "Optic nerve hypoplasia"
+      ],
+      [
+        "113",
+        "Delayed ability to sit"
+      ],
+      [
+        "111",
+        "Limb ataxia"
+      ],
+      [
+        "111",
+        "Dyskinesia"
+      ],
+      [
+        "110",
+        "Obstructive sleep apnea"
+      ],
+      [
+        "109",
+        "Sensorimotor neuropathy"
+      ],
+      [
+        "108",
+        "Abnormality of extrapyramidal motor function"
+      ],
+      [
+        "106",
+        "Truncal ataxia"
+      ],
+      [
+        "106",
+        "Delayed myelination"
+      ],
+      [
+        "105",
+        "Clumsiness"
+      ],
+      [
+        "104",
+        "Short attention span"
+      ],
+      [
+        "102",
+        "Compulsive behaviors"
+      ],
+      [
+        "102",
+        "Hypoplasia of the brainstem"
+      ],
+      [
+        "102",
+        "Mild global developmental delay"
+      ],
+      [
+        "101",
+        "Increased CSF lactate"
+      ],
+      [
+        "101",
+        "Abnormality of movement"
+      ],
+      [
+        "100",
+        "Hemiparesis"
+      ],
+      [
+        "100",
+        "Aganglionic megacolon"
+      ],
+      [
+        "99",
+        "Diminished deep tendon reflex"
+      ],
+      [
+        "98",
+        "Progressive microcephaly"
+      ],
+      [
+        "98",
+        "Confusion"
+      ],
+      [
+        "98",
+        "Simplified gyral pattern"
+      ],
+      [
+        "97",
+        "Clonus"
+      ],
+      [
+        "97",
+        "Lower limb hyperreflexia"
+      ],
+      [
+        "97",
+        "Tip-toe gait"
+      ],
+      [
+        "97",
+        "Tonic seizure"
+      ],
+      [
+        "96",
+        "Cranial nerve paralysis"
+      ],
+      [
+        "95",
+        "Fasciculations"
+      ],
+      [
+        "91",
+        "Dysdiadochokinesis"
+      ],
+      [
+        "91",
+        "Somatic sensory dysfunction"
+      ],
+      [
+        "90",
+        "Spastic tetraparesis"
+      ],
+      [
+        "90",
+        "Steppage gait"
+      ],
+      [
+        "90",
+        "CNS hypomyelination"
+      ],
+      [
+        "90",
+        "Abnormal autonomic nervous system physiology"
+      ],
+      [
+        "89",
+        "Meningitis"
+      ],
+      [
+        "89",
+        "Impulsivity"
+      ],
+      [
+        "88",
+        "Aphasia"
+      ],
+      [
+        "88",
+        "Polyphagia"
+      ],
+      [
+        "88",
+        "Decreased motor nerve conduction velocity"
+      ],
+      [
+        "88",
+        "Atonic seizure"
+      ],
+      [
+        "87",
+        "Hallucinations"
+      ],
+      [
+        "87",
+        "Progressive cerebellar ataxia"
+      ],
+      [
+        "87",
+        "Gliosis"
+      ],
+      [
+        "87",
+        "Sleep apnea"
+      ],
+      [
+        "87",
+        "Ankle clonus"
+      ],
+      [
+        "86",
+        "Increased CSF protein concentration"
+      ],
+      [
+        "83",
+        "Leukodystrophy"
+      ],
+      [
+        "83",
+        "Easy fatigability"
+      ],
+      [
+        "83",
+        "Aplasia/Hypoplasia of the corpus callosum"
+      ],
+      [
+        "82",
+        "Hypoplasia of the pons"
+      ],
+      [
+        "81",
+        "Gray matter heterotopia"
+      ],
+      [
+        "80",
+        "Cerebellar vermis atrophy"
+      ],
+      [
+        "80",
+        "Cerebral palsy"
+      ],
+      [
+        "79",
+        "Agitation"
+      ],
+      [
+        "79",
+        "Decreased nerve conduction velocity"
+      ],
+      [
+        "79",
+        "Polyneuropathy"
+      ],
+      [
+        "79",
+        "Leukoencephalopathy"
+      ],
+      [
+        "79",
+        "Spina bifida occulta"
+      ],
+      [
+        "79",
+        "Epileptic spasm"
+      ],
+      [
+        "78",
+        "Sensory neuropathy"
+      ],
+      [
+        "77",
+        "Apathy"
+      ],
+      [
+        "77",
+        "Impaired vibratory sensation"
+      ],
+      [
+        "76",
+        "Global brain atrophy"
+      ],
+      [
+        "76",
+        "Impaired pain sensation"
+      ],
+      [
+        "76",
+        "Delayed fine motor development"
+      ],
+      [
+        "73",
+        "Excessive daytime somnolence"
+      ],
+      [
+        "73",
+        "Postural tremor"
+      ],
+      [
+        "72",
+        "Opisthotonus"
+      ],
+      [
+        "72",
+        "Chiari malformation"
+      ],
+      [
+        "72",
+        "Involuntary movements"
+      ],
+      [
+        "71",
+        "Abnormal cerebellum morphology"
+      ],
+      [
+        "71",
+        "Arachnoid cyst"
+      ],
+      [
+        "70",
+        "Encephalocele"
+      ],
+      [
+        "70",
+        "Profound global developmental delay"
+      ],
+      [
+        "69",
+        "Lissencephaly"
+      ],
+      [
+        "69",
+        "Holoprosencephaly"
+      ],
+      [
+        "69",
+        "Spastic paraparesis"
+      ],
+      [
+        "69",
+        "Limb dystonia"
+      ],
+      [
+        "68",
+        "Abnormally high-pitched voice"
+      ],
+      [
+        "68",
+        "Polydipsia"
+      ],
+      [
+        "68",
+        "Intracranial hemorrhage"
+      ],
+      [
+        "68",
+        "Increased intracranial pressure"
+      ],
+      [
+        "67",
+        "Tetraparesis"
+      ],
+      [
+        "66",
+        "Spina bifida"
+      ],
+      [
+        "65",
+        "Partial agenesis of the corpus callosum"
+      ],
+      [
+        "65",
+        "Athetosis"
+      ],
+      [
+        "65",
+        "Absent Achilles reflex"
+      ],
+      [
+        "65",
+        "Chiari type I malformation"
+      ],
+      [
+        "64",
+        "Self-mutilation"
+      ],
+      [
+        "64",
+        "Cerebral hemorrhage"
+      ],
+      [
+        "64",
+        "Slurred speech"
+      ],
+      [
+        "64",
+        "Elevated circulating follicle stimulating hormone level"
+      ],
+      [
+        "64",
+        "Reduced cerebral white matter volume"
+      ],
+      [
+        "62",
+        "Brain imaging abnormality"
+      ],
+      [
+        "61",
+        "Falls"
+      ],
+      [
+        "61",
+        "Bruxism"
+      ],
+      [
+        "61",
+        "Hyperintensity of cerebral white matter on MRI"
+      ],
+      [
+        "60",
+        "Basal ganglia calcification"
+      ],
+      [
+        "60",
+        "Impaired vibration sensation in the lower limbs"
+      ],
+      [
+        "60",
+        "Bilateral tonic-clonic seizure with focal onset"
+      ],
+      [
+        "59",
+        "Gait imbalance"
+      ],
+      [
+        "59",
+        "Progressive neurologic deterioration"
+      ],
+      [
+        "59",
+        "Syringomyelia"
+      ],
+      [
+        "58",
+        "Mutism"
+      ],
+      [
+        "58",
+        "Resting tremor"
+      ],
+      [
+        "58",
+        "Hyperkinetic movements"
+      ],
+      [
+        "57",
+        "Anosmia"
+      ],
+      [
+        "57",
+        "Spastic diplegia"
+      ],
+      [
+        "57",
+        "Molar tooth sign on MRI"
+      ],
+      [
+        "57",
+        "Generalized tonic seizure"
+      ],
+      [
+        "56",
+        "Language impairment"
+      ],
+      [
+        "56",
+        "Abnormal periventricular white matter morphology"
+      ],
+      [
+        "56",
+        "Reduced social responsiveness"
+      ],
+      [
+        "55",
+        "EEG with burst suppression"
+      ],
+      [
+        "55",
+        "Schizophrenia"
+      ],
+      [
+        "54",
+        "Abnormality of visual evoked potentials"
+      ],
+      [
+        "54",
+        "Hand tremor"
+      ],
+      [
+        "54",
+        "Tetraplegia"
+      ],
+      [
+        "54",
+        "Sensory axonal neuropathy"
+      ],
+      [
+        "53",
+        "Abnormal corpus callosum morphology"
+      ],
+      [
+        "53",
+        "Periventricular leukomalacia"
+      ],
+      [
+        "53",
+        "Aplasia/Hypoplasia of the cerebellum"
+      ],
+      [
+        "52",
+        "Apraxia"
+      ],
+      [
+        "52",
+        "Infectious encephalitis"
+      ],
+      [
+        "52",
+        "Insomnia"
+      ],
+      [
+        "51",
+        "Tongue fasciculations"
+      ],
+      [
+        "51",
+        "Impaired distal vibration sensation"
+      ],
+      [
+        "51",
+        "Bilateral tonic-clonic seizure with generalized onset"
+      ]
+    ]
+  },
+  "Q43": {
+    "count": 30,
+    "rows": [
+      [
+        "Abnormal odontoid tissue morphology",
+        "http://purl.obolibrary.org/obo/HP_3000050"
+      ],
+      [
+        "Dentinogenesis imperfecta",
+        "http://purl.obolibrary.org/obo/HP_0000703"
+      ],
+      [
+        "Odontodysplasia",
+        "http://purl.obolibrary.org/obo/HP_0000694"
+      ],
+      [
+        "Dentinogenesis imperfecta limited to primary teeth",
+        "http://purl.obolibrary.org/obo/HP_0011060"
+      ],
+      [
+        "Dentinogenesis imperfecta of primary and permanent teeth",
+        "http://purl.obolibrary.org/obo/HP_0011086"
+      ],
+      [
+        "Abnormal cementum morphology",
+        "http://purl.obolibrary.org/obo/HP_0100717"
+      ],
+      [
+        "Cementum overgrowth",
+        "http://purl.obolibrary.org/obo/HP_0033788"
+      ],
+      [
+        "Cementum hypoplasia",
+        "http://purl.obolibrary.org/obo/HP_0033787"
+      ],
+      [
+        "Abnormal dental enamel morphology",
+        "http://purl.obolibrary.org/obo/HP_0000682"
+      ],
+      [
+        "Dental enamel pits",
+        "http://purl.obolibrary.org/obo/HP_0009722"
+      ],
+      [
+        "Enamel agenesis",
+        "http://purl.obolibrary.org/obo/HP_0033785"
+      ],
+      [
+        "Grayish enamel",
+        "http://purl.obolibrary.org/obo/HP_0000683"
+      ],
+      [
+        "Enamel hypoplasia",
+        "http://purl.obolibrary.org/obo/HP_0006297"
+      ],
+      [
+        "Generalized hypoplasia of dental enamel",
+        "http://purl.obolibrary.org/obo/HP_0006282"
+      ],
+      [
+        "Localized hypoplasia of dental enamel",
+        "http://purl.obolibrary.org/obo/HP_0011074"
+      ],
+      [
+        "Hypomature enamel",
+        "http://purl.obolibrary.org/obo/HP_0033786"
+      ],
+      [
+        "Amelogenesis imperfecta",
+        "http://purl.obolibrary.org/obo/HP_0000705"
+      ],
+      [
+        "Enamel pearls",
+        "http://purl.obolibrary.org/obo/HP_0033776"
+      ],
+      [
+        "Enamel hypomineralization",
+        "http://purl.obolibrary.org/obo/HP_0006285"
+      ],
+      [
+        "Hypomature dental enamel",
+        "http://purl.obolibrary.org/obo/HP_0011085"
+      ],
+      [
+        "Hypocalcification of dental enamel",
+        "http://purl.obolibrary.org/obo/HP_0011084"
+      ],
+      [
+        "Abnormality of limb bone",
+        "http://purl.obolibrary.org/obo/HP_0040068"
+      ],
+      [
+        "Abnormal limb bone morphology",
+        "http://purl.obolibrary.org/obo/HP_0002813"
+      ],
+      [
+        "Abnormal digit morphology",
+        "http://purl.obolibrary.org/obo/HP_0011297"
+      ],
+      [
+        "Macrodactyly",
+        "http://purl.obolibrary.org/obo/HP_0004099"
+      ],
+      [
+        "Macrodactyly of toe",
+        "http://purl.obolibrary.org/obo/HP_0100747"
+      ],
+      [
+        "Macrodactyly of finger",
+        "http://purl.obolibrary.org/obo/HP_0100746"
+      ],
+      [
+        "Broad phalanx",
+        "http://purl.obolibrary.org/obo/HP_0006009"
+      ],
+      [
+        "Broad phalanx of the toes",
+        "http://purl.obolibrary.org/obo/HP_0010174"
+      ],
+      [
+        "Broad proximal phalanx of toe",
+        "http://purl.obolibrary.org/obo/HP_0010204"
+      ]
+    ]
+  },
+  "Q44": {
+    "count": 20,
+    "rows": [
+      [
+        "autoimmune optic neuritis"
+      ],
+      [
+        "autoimmune disease of urogenital tract"
+      ],
+      [
+        "autoimmune atherosclerosis"
+      ],
+      [
+        "Graves ophthalmopathy"
+      ],
+      [
+        "Sjogren's syndrome"
+      ],
+      [
+        "selective IgG deficiency disease"
+      ],
+      [
+        "autoimmune polyendocrine syndrome"
+      ],
+      [
+        "Behcet's disease"
+      ],
+      [
+        "sclerosing keratitis"
+      ],
+      [
+        "IgA vasculitis"
+      ],
+      [
+        "Lambert-Eaton myasthenic syndrome"
+      ],
+      [
+        "Graves' disease"
+      ],
+      [
+        "autoimmune hemolytic anemia"
+      ],
+      [
+        "autoimmune neuropathy"
+      ],
+      [
+        "STING-associated vasculopathy with onset in infancy"
+      ],
+      [
+        "pemphigus"
+      ],
+      [
+        "autoimmune disease of peripheral nervous system"
+      ],
+      [
+        "infantile onset multisystem autoimmune disease 1"
+      ],
+      [
+        "autoimmune disease of cardiovascular system"
+      ],
+      [
+        "immunodeficiency 81"
+      ]
+    ]
+  },
+  "Q45": {
+    "count": 10,
+    "rows": [
+      [
+        "http://purl.obolibrary.org/obo/DOID_1324",
+        "lung cancer"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0050615",
+        "respiratory system cancer"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_1579",
+        "respiratory system disease"
+      ],
+      [
+        "disease of anatomical entity",
+        "http://purl.obolibrary.org/obo/DOID_7"
+      ],
+      [
+        "disease",
+        "http://purl.obolibrary.org/obo/DOID_4"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0050686",
+        "organ system cancer"
+      ],
+      [
+        "cancer",
+        "http://purl.obolibrary.org/obo/DOID_162"
+      ],
+      [
+        "disease of cellular proliferation",
+        "http://purl.obolibrary.org/obo/DOID_14566"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_850",
+        "lung disease"
+      ],
+      [
+        "http://purl.obolibrary.org/obo/DOID_0050161",
+        "lower respiratory tract disease"
+      ]
+    ]
+  },
+  "Q46": {
+    "count": 30,
+    "rows": [
+      [
+        "Abnormal vascular morphology",
+        "http://purl.obolibrary.org/obo/HP_0025015"
+      ],
+      [
+        "Abnormal blood vessel morphology",
+        "http://purl.obolibrary.org/obo/HP_0033353"
+      ],
+      [
+        "Vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0002633"
+      ],
+      [
+        "Unusual infectious vasculitis",
+        "http://purl.obolibrary.org/obo/HP_5210159"
+      ],
+      [
+        "Severe infectious vasculitis",
+        "http://purl.obolibrary.org/obo/HP_5210160"
+      ],
+      [
+        "Recurrent infectious vasculitis",
+        "http://purl.obolibrary.org/obo/HP_5210161"
+      ],
+      [
+        "Vasculitis by histology",
+        "http://purl.obolibrary.org/obo/HP_0034785"
+      ],
+      [
+        "Leukocytoclastic vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0034786"
+      ],
+      [
+        "Nodular inflammatory vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0005300"
+      ],
+      [
+        "Necrotizing vasculitis",
+        "http://purl.obolibrary.org/obo/HP_6000253"
+      ],
+      [
+        "Inflammatory arteriopathy",
+        "http://purl.obolibrary.org/obo/HP_0005291"
+      ],
+      [
+        "Vasculitis by anatomical site",
+        "http://purl.obolibrary.org/obo/HP_0034784"
+      ],
+      [
+        "Vasculitis in the skin",
+        "http://purl.obolibrary.org/obo/HP_0200029"
+      ],
+      [
+        "Punctate vasculitis skin lesions",
+        "http://purl.obolibrary.org/obo/HP_0200030"
+      ],
+      [
+        "Large vessel vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0005310"
+      ],
+      [
+        "Muscular vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0034789"
+      ],
+      [
+        "Pulmonary vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0034705"
+      ],
+      [
+        "Medium vessel vasculitis",
+        "http://purl.obolibrary.org/obo/HP_6000658"
+      ],
+      [
+        "Small vessel vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0011944"
+      ],
+      [
+        "Cerebral vasculitis",
+        "http://purl.obolibrary.org/obo/HP_0005318"
+      ],
+      [
+        "Vascular dilatation",
+        "http://purl.obolibrary.org/obo/HP_0002617"
+      ],
+      [
+        "Dilatation of an abdominal artery",
+        "http://purl.obolibrary.org/obo/HP_0002636"
+      ],
+      [
+        "Dilatation of celiac artery",
+        "http://purl.obolibrary.org/obo/HP_0100858"
+      ],
+      [
+        "Dilatation of mesenteric artery",
+        "http://purl.obolibrary.org/obo/HP_0011934"
+      ],
+      [
+        "Dilatation of superior mesenteric artery",
+        "http://purl.obolibrary.org/obo/HP_0100859"
+      ],
+      [
+        "Dilatation of Inferior mesenteric artery",
+        "http://purl.obolibrary.org/obo/HP_0100860"
+      ],
+      [
+        "Dilatation of the cerebral artery",
+        "http://purl.obolibrary.org/obo/HP_0004944"
+      ],
+      [
+        "Cerebral berry aneurysm",
+        "http://purl.obolibrary.org/obo/HP_0007029"
+      ],
+      [
+        "Middle cerebral artery berry aneurysm",
+        "http://purl.obolibrary.org/obo/HP_0020316"
+      ],
+      [
+        "Fusiform cerebral aneurysm",
+        "http://purl.obolibrary.org/obo/HP_0031056"
+      ]
+    ]
+  },
+  "Q47": {
+    "count": 20,
+    "rows": [
+      [
+        "spinocerebellar ataxia 17"
+      ],
+      [
+        "acrocallosal syndrome"
+      ],
+      [
+        "proteasome-associated autoinflammatory syndrome 1"
+      ],
+      [
+        "methylmalonic aciduria and homocystinuria type cblC"
+      ],
+      [
+        "Joubert syndrome 9"
+      ],
+      [
+        "Prader-Willi syndrome"
+      ],
+      [
+        "chromosome 16p11.2 duplication syndrome"
+      ],
+      [
+        "syndromic X-linked intellectual disability Lubs type"
+      ],
+      [
+        "chromosome 1p36.33 duplication syndrome"
+      ],
+      [
+        "chromosome 5p13 duplication syndrome"
+      ],
+      [
+        "chromosome 17q12 duplication syndrome"
+      ],
+      [
+        "Potocki-Lupski syndrome"
+      ],
+      [
+        "7q11.23 duplication syndrome"
+      ],
+      [
+        "chromosome 1q21.1 duplication syndrome"
+      ],
+      [
+        "Phelan-McDermid syndrome"
+      ],
+      [
+        "chromosome 14q11-q22 deletion syndrome"
+      ],
+      [
+        "chromosome 2q37 deletion syndrome"
+      ],
+      [
+        "NFIA-related disorder"
+      ],
+      [
+        "chromosome 5q12 deletion syndrome"
+      ],
+      [
+        "DiGeorge syndrome"
+      ]
+    ]
+  },
+  "Q48": {
+    "count": 15,
+    "rows": [
+      [
+        "88",
+        "developmental and epileptic encephalopathy 119"
+      ],
+      [
+        "81",
+        "ReNU syndrome"
+      ],
+      [
+        "78",
+        "spinocerebellar ataxia 29"
+      ],
+      [
+        "78",
+        "multiple mitochondrial dysfunctions syndrome 9B"
+      ],
+      [
+        "72",
+        "autosomal recessive cerebral arteriopathy with subcortical infarcts and leukoencephalopathy 1"
+      ],
+      [
+        "65",
+        "multiple congenital anomalies-hypotonia-seizures syndrome 2"
+      ],
+      [
+        "64",
+        "Stolerman neurodevelopmental syndrome"
+      ],
+      [
+        "62",
+        "Xia-Gibbs Syndrome"
+      ],
+      [
+        "54",
+        "mitochondrial DNA depletion syndrome 6"
+      ],
+      [
+        "52",
+        "mitochondrial complex IV deficiency nuclear type 2"
+      ],
+      [
+        "47",
+        "Aicardi-Goutieres syndrome"
+      ],
+      [
+        "47",
+        "cortical dysplasia-focal epilepsy syndrome"
+      ],
+      [
+        "45",
+        "neurodevelopmental disorder with speech delay, movement abnormalities, and seizures"
+      ],
+      [
+        "45",
+        "autosomal dominant intellectual developmental disorder 43"
+      ],
+      [
+        "44",
+        "autosomal dominant intellectual developmental disorder 42"
+      ]
+    ]
+  },
+  "Q49": {
+    "count": 20,
+    "rows": [
+      [
+        "Broad femoral neck",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Lumbar hyperlordosis",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Irregular vertebral endplates",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Thoracic kyphosis",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Flat capital femoral epiphysis",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Scoliosis",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Disproportionate short-trunk short stature",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Platyspondyly",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Genu valgum",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Spondyloepiphyseal dysplasia",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Pectus carinatum",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Intervertebral space narrowing",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Genu varum",
+        "autosomal recessive spondyloepiphyseal dysplasia tarda Leroy-Spranger type"
+      ],
+      [
+        "Microcephaly",
+        "primary ciliary dyskinesia 25"
+      ],
+      [
+        "Recurrent sinusitis",
+        "primary ciliary dyskinesia 25"
+      ],
+      [
+        "Secondary microcephaly",
+        "hypomyelinating leukodystrophy 10"
+      ],
+      [
+        "Malar flattening",
+        "hypomyelinating leukodystrophy 10"
+      ],
+      [
+        "Arachnodactyly",
+        "hypomyelinating leukodystrophy 10"
+      ],
+      [
+        "Microcephaly",
+        "pontocerebellar hypoplasia type 2B"
+      ],
+      [
+        "Progressive microcephaly",
+        "pontocerebellar hypoplasia type 2B"
+      ]
+    ]
+  },
+  "Q50": {
+    "count": 18,
+    "rows": [
+      [
+        "2664",
+        "Abnormality of the musculoskeletal system"
+      ],
+      [
+        "1731",
+        "Abnormality of the nervous system"
+      ],
+      [
+        "1356",
+        "Abnormality of limbs"
+      ],
+      [
+        "1334",
+        "Abnormality of metabolism/homeostasis"
+      ],
+      [
+        "1106",
+        "Abnormality of head or neck"
+      ],
+      [
+        "940",
+        "Abnormality of the genitourinary system"
+      ],
+      [
+        "930",
+        "Abnormality of the cardiovascular system"
+      ],
+      [
+        "884",
+        "Abnormality of the immune system"
+      ],
+      [
+        "873",
+        "Abnormality of the integument"
+      ],
+      [
+        "788",
+        "Abnormality of the eye"
+      ],
+      [
+        "605",
+        "Abnormality of the digestive system"
+      ],
+      [
+        "603",
+        "Abnormality of blood and blood-forming tissues"
+      ],
+      [
+        "474",
+        "Neoplasm"
+      ],
+      [
+        "400",
+        "Abnormality of the respiratory system"
+      ],
+      [
+        "364",
+        "Abnormality of the endocrine system"
+      ],
+      [
+        "220",
+        "Abnormality of the ear"
+      ],
+      [
+        "167",
+        "Abnormal cellular phenotype"
+      ],
+      [
+        "117",
+        "Abnormality of prenatal development or birth"
+      ]
+    ]
+  },
+  "Q51": {
+    "count": 0,
+    "rows": [],
+    "error": "HTTPConnectionPool(host='localhost', port=3030): Read timed out. (read timeout=60)"
+  },
+  "Q52": {
+    "count": 0,
+    "rows": [],
+    "error": "HTTPConnectionPool(host='localhost', port=3030): Read timed out. (read timeout=60)"
+  }
+}

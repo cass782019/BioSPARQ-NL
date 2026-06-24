@@ -76,6 +76,17 @@ def evaluate(pipeline, questions, use_validation=True):
             f"time={elapsed:.1f}s"
         )
 
+        # Pacing opcional entre questoes (default 0 = sem efeito). Util para backends
+        # cloud que sofrem rate-limit/throttle sob carga sustentada (ex: OpenRouter).
+        try:
+            pace = float(os.getenv("EVAL_PACING_S", "0"))
+        except ValueError:
+            logger.warning("EVAL_PACING_S invalido (%r); usando 0.",
+                           os.getenv("EVAL_PACING_S"))
+            pace = 0.0
+        if pace > 0:
+            time.sleep(pace)
+
     return results
 
 
@@ -166,8 +177,8 @@ def main():
     parser.add_argument(
         "--backend",
         default="lm_studio",
-        choices=["lm_studio", "anthropic", "claude_cli", "huggingface"],
-        help="Backend LLM: lm_studio (local), anthropic (Claude API), claude_cli (OAuth) ou huggingface (transformers)",
+        choices=["lm_studio", "anthropic", "openrouter", "claude_cli", "huggingface", "codex_cli", "gemini_cli"],
+        help="Backend LLM: lm_studio (local), anthropic (Claude API), openrouter (cloud OpenAI-compatible), claude_cli (OAuth), huggingface (transformers), codex_cli ou gemini_cli",
     )
     parser.add_argument(
         "--hf-instruct",

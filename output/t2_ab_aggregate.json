@@ -1,0 +1,26 @@
+{
+  "n_repeats": 3,
+  "reports": [
+    "t2_ab_recovery_r1.json",
+    "t2_ab_recovery_r2.json",
+    "t2_ab_recovery_r3.json"
+  ],
+  "off_rate_mean_pct": 91.03,
+  "off_rate_sd": 3.27,
+  "on_rate_mean_pct": 92.31,
+  "on_rate_sd": 1.57,
+  "delta_pp_mean": 1.27,
+  "delta_pp_sd": 1.79,
+  "delta_pp_per_repeat": [
+    0.0,
+    0.0,
+    3.8
+  ],
+  "unstable_on_ids": [
+    "Q13",
+    "Q46",
+    "Q50",
+    "Q51"
+  ],
+  "verdict": "delta dentro do ruido (|media| <= desvio): sem efeito T2 significativo"
+}

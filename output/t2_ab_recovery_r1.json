@@ -1,0 +1,544 @@
+{
+  "summary": {
+    "generated_at": "2026-06-17T19:00:24.430972+00:00",
+    "backend": "claude_cli",
+    "model": "claude-sonnet-4-5",
+    "n_questions": 52,
+    "off_correct": 49,
+    "on_correct": 49,
+    "off_rate": 0.9423,
+    "on_rate": 0.9423,
+    "delta_pp": 0.0,
+    "recovered_ids": [
+      "Q37",
+      "Q41"
+    ],
+    "regressed_ids": [
+      "Q13",
+      "Q49"
+    ],
+    "note": "t2_off byte-identico ao pipeline atual; delta atribuivel so a T2. Claude CLI e nao-deterministico; acompanhar com run_t2_eval.py (LLM-independente)."
+  },
+  "per_question": [
+    {
+      "question_id": "Q01",
+      "difficulty": "easy",
+      "off_count": 71,
+      "on_count": 71,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q02",
+      "difficulty": "easy",
+      "off_count": 1,
+      "on_count": 1,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q03",
+      "difficulty": "easy",
+      "off_count": 20,
+      "on_count": 20,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q04",
+      "difficulty": "easy",
+      "off_count": 1,
+      "on_count": 1,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q05",
+      "difficulty": "easy",
+      "off_count": 80,
+      "on_count": 80,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q06",
+      "difficulty": "easy",
+      "off_count": 550,
+      "on_count": 550,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q07",
+      "difficulty": "easy",
+      "off_count": 1,
+      "on_count": 1,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q08",
+      "difficulty": "easy",
+      "off_count": 1,
+      "on_count": 1,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q09",
+      "difficulty": "easy",
+      "off_count": 3,
+      "on_count": 3,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q10",
+      "difficulty": "easy",
+      "off_count": 20,
+      "on_count": 20,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q11",
+      "difficulty": "medium",
+      "off_count": 20,
+      "on_count": 20,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q12",
+      "difficulty": "medium",
+      "off_count": 8,
+      "on_count": 8,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q13",
+      "difficulty": "medium",
+      "off_count": 20,
+      "on_count": 0,
+      "off_meets": true,
+      "on_meets": false,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q14",
+      "difficulty": "medium",
+      "off_count": 20,
+      "on_count": 71,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q15",
+      "difficulty": "medium",
+      "off_count": 253,
+      "on_count": 50,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q16",
+      "difficulty": "medium",
+      "off_count": 20,
+      "on_count": 20,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q17",
+      "difficulty": "medium",
+      "off_count": 34,
+      "on_count": 34,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q18",
+      "difficulty": "medium",
+      "off_count": 3276,
+      "on_count": 3521,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q19",
+      "difficulty": "medium",
+      "off_count": 830,
+      "on_count": 830,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q20",
+      "difficulty": "medium",
+      "off_count": 10,
+      "on_count": 20,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q21",
+      "difficulty": "hard",
+      "off_count": 100,
+      "on_count": 50,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q22",
+      "difficulty": "hard",
+      "off_count": 10,
+      "on_count": 10,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q23",
+      "difficulty": "hard",
+      "off_count": 2214,
+      "on_count": 2273,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q24",
+      "difficulty": "hard",
+      "off_count": 125,
+      "on_count": 1447603,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q25",
+      "difficulty": "hard",
+      "off_count": 63,
+      "on_count": 63,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q26",
+      "difficulty": "hard",
+      "off_count": 100,
+      "on_count": 20,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q27",
+      "difficulty": "hard",
+      "off_count": 316,
+      "on_count": 50,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q28",
+      "difficulty": "hard",
+      "off_count": 4,
+      "on_count": 4,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q29",
+      "difficulty": "hard",
+      "off_count": 23,
+      "on_count": 23,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q30",
+      "difficulty": "hard",
+      "off_count": 7,
+      "on_count": 7,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q31",
+      "difficulty": "easy",
+      "off_count": 50,
+      "on_count": 50,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q32",
+      "difficulty": "medium",
+      "off_count": 18,
+      "on_count": 18,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q33",
+      "difficulty": "medium",
+      "off_count": 50,
+      "on_count": 20,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q34",
+      "difficulty": "hard",
+      "off_count": 50,
+      "on_count": 50,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q35",
+      "difficulty": "easy",
+      "off_count": 41,
+      "on_count": 30,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q36",
+      "difficulty": "medium",
+      "off_count": 118,
+      "on_count": 118,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q37",
+      "difficulty": "medium",
+      "off_count": 0,
+      "on_count": 69,
+      "off_meets": false,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q38",
+      "difficulty": "hard",
+      "off_count": 79315,
+      "on_count": 9483,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q39",
+      "difficulty": "medium",
+      "off_count": 5062,
+      "on_count": 5062,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q40",
+      "difficulty": "hard",
+      "off_count": 1,
+      "on_count": 1,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q41",
+      "difficulty": "hard",
+      "off_count": 0,
+      "on_count": 36,
+      "off_meets": false,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q42",
+      "difficulty": "medium",
+      "off_count": 247,
+      "on_count": 247,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q43",
+      "difficulty": "easy",
+      "off_count": 100,
+      "on_count": 3934,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q44",
+      "difficulty": "medium",
+      "off_count": 50,
+      "on_count": 109,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q45",
+      "difficulty": "hard",
+      "off_count": 10,
+      "on_count": 10,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q46",
+      "difficulty": "hard",
+      "off_count": 100,
+      "on_count": 100,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q47",
+      "difficulty": "hard",
+      "off_count": 50,
+      "on_count": 976,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q48",
+      "difficulty": "hard",
+      "off_count": 3555,
+      "on_count": 3519,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q49",
+      "difficulty": "hard",
+      "off_count": 20,
+      "on_count": 0,
+      "off_meets": true,
+      "on_meets": false,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q50",
+      "difficulty": "medium",
+      "off_count": 18,
+      "on_count": 18,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q51",
+      "difficulty": "hard",
+      "off_count": 1210,
+      "on_count": 1206,
+      "off_meets": true,
+      "on_meets": true,
+      "off_attempts": 1,
+      "on_attempts": 1
+    },
+    {
+      "question_id": "Q52",
+      "difficulty": "hard",
+      "off_count": 0,
+      "on_count": 0,
+      "off_meets": false,
+      "on_meets": false,
+      "off_attempts": 1,
+      "on_attempts": 1
+    }
+  ]
+}

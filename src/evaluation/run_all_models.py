@@ -21,6 +21,14 @@ ANTHROPIC_MODELS = [
     "claude-sonnet-4-20250514",
 ]
 
+# Modelos cloud via OpenRouter (OpenAI-compatible). Confira o id EXATO no
+# catalogo https://openrouter.ai/models antes de rodar (um id errado falha).
+# Registre id + data no paper: endpoint cloud nao fixa snapshot.
+OPENROUTER_MODELS = [
+    "deepseek/deepseek-chat",   # V3, nao-reasoning, rapido (~2-8s/chamada)
+    # "z-ai/glm-5.2",           # reasoning: throttla sob carga sustentada (B/C confundidos)
+]
+
 LM_STUDIO_URL = "http://localhost:1234/v1"
 
 
@@ -90,7 +98,9 @@ def main():
     print("AVALIACAO MULTI-MODELO")
     print("=" * 60)
 
-    # Verificar LM Studio
+    # Verificar LM Studio (necessario SO para os modelos locais; backends cloud
+    # — Anthropic/OpenRouter — rodam mesmo com LM Studio offline).
+    lm_studio_up = True
     try:
         r = requests.get(f"{LM_STUDIO_URL}/models", timeout=5)
         available = [m["id"] for m in r.json().get("data", []) if m["id"] != "text-embedding-nomic-embed-text-v1.5"]
@@ -98,28 +108,33 @@ def main():
         for m in available:
             print(f"  - {m}")
     except Exception:
-        print("ERRO: LM Studio nao acessivel em localhost:1234")
-        sys.exit(1)
+        lm_studio_up = False
+        print("[WARN] LM Studio inacessivel em localhost:1234; AVALIACAO LOCAL INCOMPLETA "
+              "- modelos locais marcados 'skipped'. Backends cloud (se houver key) seguem.")
 
     print()
     results = {}
 
     # Modelos locais via LM Studio
-    for model in LOCAL_MODELS:
-        print(f"\n--- {model} ---")
-        if not check_model_available(model):
-            print(f"  [SKIP] Nao disponivel no LM Studio")
-            results[model] = "unavailable"
-            continue
+    if not lm_studio_up:
+        for model in LOCAL_MODELS:
+            results[model] = "skipped (no LM Studio)"
+    else:
+        for model in LOCAL_MODELS:
+            print(f"\n--- {model} ---")
+            if not check_model_available(model):
+                print(f"  [SKIP] Nao disponivel no LM Studio")
+                results[model] = "unavailable"
+                continue
 
-        # Health check
-        if not check_model_responds(model):
-            print(f"  [SKIP] Modelo nao respondeu (OOM?)")
-            results[model] = "oom"
-            continue
+            # Health check
+            if not check_model_responds(model):
+                print(f"  [SKIP] Modelo nao respondeu (OOM?)")
+                results[model] = "oom"
+                continue
 
-        ok = run_evaluation(model, backend="lm_studio")
-        results[model] = "ok" if ok else "failed"
+            ok = run_evaluation(model, backend="lm_studio")
+            results[model] = "ok" if ok else "failed"
 
     # Modelos Anthropic (upper bound comercial)
     if os.getenv("ANTHROPIC_API_KEY"):
@@ -129,6 +144,15 @@ def main():
             results[model] = "ok" if ok else "failed"
     else:
         print("\n[INFO] ANTHROPIC_API_KEY nao definida, pulando modelos Anthropic")
+
+    # Modelos cloud via OpenRouter (z-ai/glm-5.2 etc.)
+    if os.getenv("OPENROUTER_API_KEY"):
+        for model in OPENROUTER_MODELS:
+            print(f"\n--- {model} (OpenRouter) ---")
+            ok = run_evaluation(model, backend="openrouter")
+            results[model] = "ok" if ok else "failed"
+    else:
+        print("\n[INFO] OPENROUTER_API_KEY nao definida, pulando modelos OpenRouter")
 
     # Resumo
     print(f"\n{'=' * 60}")

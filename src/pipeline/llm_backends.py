@@ -1,8 +1,9 @@
 """Backends de LLM: registry unificado pos-Feature 004.
 
-Contem o Protocol LLMBackend (formaliza contrato comum) + 6 backends concretos:
+Contem o Protocol LLMBackend (formaliza contrato comum) + 7 backends concretos:
 LM Studio, Anthropic, Claude CLI, HuggingFace (originais de src/), Codex CLI, Gemini CLI
-(movidos de src2/ pela F004). A factory `create_backend(config, name=None)` consolida
+(movidos de src2/ pela F004) e OpenRouter (cloud OpenAI-compatible).
+A factory `create_backend(config, name=None)` consolida
 o acesso e levanta ValueError para backends desconhecidos (contrato D1 da F003).
 """
 import logging
@@ -13,6 +14,26 @@ import time
 from typing import Protocol, runtime_checkable
 
 logger = logging.getLogger(__name__)
+
+
+def _env_max_tokens(default=3000):
+    """Le LLM_MAX_TOKENS do ambiente com fallback se malformado.
+
+    Env var nao-numerica OU nao-positiva nao deve derrubar uma avaliacao inteira:
+    loga e usa o default (int literal, nunca re-parseado). Centraliza o parse
+    usado por LMStudio/OpenRouter/HuggingFace.
+    """
+    raw = os.getenv("LLM_MAX_TOKENS")
+    if raw is None:
+        return default
+    try:
+        val = int(raw)
+        if val <= 0:
+            raise ValueError("nao-positivo")
+        return val
+    except (ValueError, TypeError):
+        logger.warning("LLM_MAX_TOKENS invalido (%r); usando %s.", raw, default)
+        return default
 
 
 @runtime_checkable
@@ -71,7 +92,7 @@ class LMStudioBackend:
 
         # Modelos de raciocinio (Nemotron, o1-like) consomem tokens em reasoning_content
         # antes de emitir content. Permite override via env var.
-        max_tokens = int(os.getenv("LLM_MAX_TOKENS", "3000"))
+        max_tokens = _env_max_tokens()
 
         for attempt in range(3):
             try:
@@ -93,7 +114,7 @@ class LMStudioBackend:
                 if not content.strip():
                     reasoning = (
                         getattr(msg, "reasoning_content", None)
-                        or (msg.model_extra or {}).get("reasoning_content", "")
+                        or (getattr(msg, "model_extra", None) or {}).get("reasoning_content", "")
                     ) or ""
                     if reasoning:
                         content = reasoning
@@ -106,6 +127,97 @@ class LMStudioBackend:
             except APITimeoutError:
                 if attempt < 2:
                     time.sleep(2 ** (attempt + 1))
+                    continue
+                raise
+
+
+class OpenRouterBackend:
+    """Backend para modelos via OpenRouter (endpoint OpenAI-compatible).
+
+    OpenRouter (https://openrouter.ai) expoe um unico endpoint OpenAI-compatible
+    para centenas de modelos hospedados (Qwen, Llama, Mistral, etc.). Difere do
+    LMStudioBackend (local, api_key fixo 'lm-studio'): exige chave real em
+    OPENROUTER_API_KEY. A chave de OpenRouter tem prefixo 'sk-or-v1-'.
+
+    ATENCAO REPRODUTIBILIDADE: modelo servido pela OpenRouter pode trocar de
+    versao/provider sem aviso (nao ha snapshot fixo como nas ontologias). Para o
+    paper, registrar o id exato (ex. 'z-ai/glm-5.2') + data da rodada em
+    env_capture. Modelo cloud = custo por chamada + dependencia de rede.
+    """
+
+    def __init__(self, config):
+        from openai import OpenAI
+
+        api_key = os.getenv("OPENROUTER_API_KEY")
+        if not api_key:
+            raise ValueError(
+                "OPENROUTER_API_KEY not set. Export it or add to .env file. "
+                "Nunca commitar a chave."
+            )
+        base_url = config.get("openrouter_url", "https://openrouter.ai/api/v1")
+        # Headers de atribuicao opcionais recomendados pela OpenRouter (rankings).
+        default_headers = {
+            "HTTP-Referer": config.get(
+                "openrouter_referer", "https://github.com/biosparql-nl"
+            ),
+            "X-Title": config.get("openrouter_title", "BioSPARQL-NL"),
+        }
+        self.client = OpenAI(
+            base_url=base_url,
+            api_key=api_key,
+            timeout=config.get("llm_timeout", 120.0),
+            default_headers=default_headers,
+        )
+        self.model = config["llm_model"]
+
+    def generate(self, system: str, user_msg: str) -> str:
+        from openai import APITimeoutError, APIConnectionError, RateLimitError
+
+        max_tokens = _env_max_tokens()
+
+        for attempt in range(3):
+            try:
+                response = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=[
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": user_msg},
+                    ],
+                    temperature=0.1,
+                    max_tokens=max_tokens,
+                )
+                msg = response.choices[0].message
+                content = msg.content or ""
+                # Modelos de raciocinio (qwen3/glm 'thinking') podem emitir o output
+                # em reasoning/reasoning_content quando content vem vazio.
+                if not content.strip():
+                    extra = getattr(msg, "model_extra", None) or {}
+                    reasoning = (
+                        getattr(msg, "reasoning_content", None)
+                        or getattr(msg, "reasoning", None)
+                        or extra.get("reasoning_content", "")
+                        or extra.get("reasoning", "")
+                    ) or ""
+                    if reasoning:
+                        content = reasoning
+                # Sinaliza payload vazio: senao o parser SPARQL falha com erro opaco,
+                # mascarando que a chamada cloud devolveu nada (cota/filtro/erro do provedor).
+                if not content.strip():
+                    logger.warning(
+                        "OpenRouter (%s) devolveu content E reasoning vazios "
+                        "(finish_reason=%s); downstream vai falhar no parse.",
+                        self.model,
+                        getattr(response.choices[0], "finish_reason", "?"),
+                    )
+                return content
+            # RateLimitError (429): OpenRouter limita sob carga sustentada (visto no
+            # eval). Backoff maior que erros de conexao/timeout. Erros estruturais
+            # (Authentication/BadRequest por id de modelo errado) propagam crus de
+            # proposito -> nao mascarar como connection error com retry inutil.
+            except (APIConnectionError, APITimeoutError, RateLimitError) as e:
+                if attempt < 2:
+                    base = 5 if isinstance(e, RateLimitError) else 2
+                    time.sleep(base ** (attempt + 1))
                     continue
                 raise
 
@@ -388,7 +500,7 @@ class HuggingFaceBackend:
 
         model_id = config["llm_model"]
         self.is_instruct = config.get("hf_instruct", False)
-        self.max_tokens = int(os.getenv("LLM_MAX_TOKENS", "512"))
+        self.max_tokens = _env_max_tokens(512)
         offload_folder = config.get(
             "hf_offload_folder",
             os.path.expanduser("~/.biosparql-hf-offload"),
@@ -461,7 +573,7 @@ def create_backend(config, name=None):
         3. env var BACKEND
         4. default "lm_studio"
 
-    Os 6 backends conhecidos pos-F004: lm_studio, anthropic, claude_cli,
+    Os backends conhecidos: lm_studio, anthropic, openrouter, claude_cli,
     huggingface, codex_cli, gemini_cli. Qualquer outro valor levanta ValueError
     (contrato D1 da F003, preservado).
 
@@ -483,6 +595,8 @@ def create_backend(config, name=None):
             return ClaudeCLIBackend(config)
         if bt == "anthropic":
             return AnthropicBackend(config)
+        if bt == "openrouter":
+            return OpenRouterBackend(config)
         if bt == "huggingface":
             return HuggingFaceBackend(config)
         if bt == "codex_cli":

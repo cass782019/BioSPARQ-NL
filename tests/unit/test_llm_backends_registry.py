@@ -29,11 +29,27 @@ from src.pipeline.llm_backends import (
     LLMBackend,
     LMStudioBackend,
     AnthropicBackend,
+    OpenRouterBackend,
     ClaudeCLIBackend,
     HuggingFaceBackend,
     CodexCLIBackend,
     GeminiCLIBackend,
+    _env_max_tokens,
 )
+
+
+@pytest.mark.parametrize("raw,expected", [
+    (None, 3000),        # env ausente -> default
+    ("4096", 4096),      # valido
+    ("abc", 3000),       # nao-numerico -> default
+    ("0", 3000),         # nao-positivo -> default
+    ("-5", 3000),        # negativo -> default
+])
+def test_env_max_tokens_fallback(raw, expected):
+    """_env_max_tokens nunca derruba o eval: valor invalido/<=0 cai no default."""
+    env = {} if raw is None else {"LLM_MAX_TOKENS": raw}
+    with patch.dict("os.environ", env, clear=True):
+        assert _env_max_tokens() == expected
 
 
 def _minimal_config(**overrides):
@@ -61,6 +77,96 @@ def test_lm_studio_smoke():
         out = backend.generate("system prompt", "user msg")
         assert isinstance(out, str)
         assert "SELECT" in out
+
+
+def test_openrouter_smoke():
+    """OpenRouterBackend instanciavel + generate retorna string (mock OpenAI).
+
+    Requer OPENROUTER_API_KEY (mockada via env). Valida que a key ausente
+    levanta ValueError explicito (sem fallback silencioso).
+    """
+    mock_resp = MagicMock()
+    mock_resp.choices = [MagicMock()]
+    mock_resp.choices[0].message.content = "SELECT * WHERE { ?s ?p ?o } LIMIT 1"
+    mock_resp.choices[0].message.model_extra = None
+
+    fake_client = MagicMock()
+    fake_client.chat.completions.create.return_value = mock_resp
+
+    cfg = _minimal_config(llm_model="qwen/qwen3-235b-a22b")
+    with patch("openai.OpenAI", return_value=fake_client), \
+         patch.dict("os.environ", {"OPENROUTER_API_KEY": "sk-or-v1-test"}):
+        backend = OpenRouterBackend(cfg)
+        out = backend.generate("system prompt", "user msg")
+        assert isinstance(out, str)
+        assert "SELECT" in out
+
+
+def test_openrouter_requires_api_key():
+    """OpenRouterBackend sem OPENROUTER_API_KEY levanta ValueError (sem fallback)."""
+    with patch.dict("os.environ", {}, clear=True):
+        with pytest.raises(ValueError, match="OPENROUTER_API_KEY"):
+            OpenRouterBackend(_minimal_config(llm_model="qwen/qwen3-235b-a22b"))
+
+
+def _or_message(content="", reasoning=None, reasoning_content=None):
+    """Monta um message mock controlado (MagicMock auto-cria attrs truthy; aqui
+    fixamos os campos lidos pelo fallback de reasoning)."""
+    msg = MagicMock()
+    msg.content = content
+    msg.reasoning_content = reasoning_content
+    msg.reasoning = reasoning
+    msg.model_extra = {}
+    resp = MagicMock()
+    resp.choices = [MagicMock()]
+    resp.choices[0].message = msg
+    resp.choices[0].finish_reason = "stop"
+    return resp
+
+
+def _or_backend(fake_client):
+    cfg = _minimal_config(llm_model="z-ai/glm-5.2")
+    with patch("openai.OpenAI", return_value=fake_client), \
+         patch.dict("os.environ", {"OPENROUTER_API_KEY": "sk-or-v1-test"}):
+        return OpenRouterBackend(cfg)
+
+
+def test_openrouter_reasoning_fallback():
+    """content vazio + reasoning presente -> generate devolve o reasoning (glm/qwen 'thinking')."""
+    fake_client = MagicMock()
+    fake_client.chat.completions.create.return_value = _or_message(
+        content="", reasoning="SELECT * WHERE { ?s ?p ?o }"
+    )
+    out = _or_backend(fake_client).generate("sys", "user")
+    assert "SELECT" in out
+
+
+def test_openrouter_empty_payload_returns_empty_and_warns(caplog):
+    """content E reasoning vazios -> retorna '' e LOGA warning (nao silencioso)."""
+    fake_client = MagicMock()
+    fake_client.chat.completions.create.return_value = _or_message(content="")
+    import logging
+    with caplog.at_level(logging.WARNING):
+        out = _or_backend(fake_client).generate("sys", "user")
+    assert out == ""
+    assert any("vazios" in r.message or "empty" in r.message.lower()
+               for r in caplog.records)
+
+
+def test_openrouter_retries_on_connection_error_then_succeeds():
+    """APIConnectionError no 1o attempt -> retry -> sucesso (backoff mockado)."""
+    from openai import APIConnectionError
+
+    fake_client = MagicMock()
+    good = _or_message(content="SELECT 1")
+    fake_client.chat.completions.create.side_effect = [
+        APIConnectionError(request=MagicMock()),
+        good,
+    ]
+    with patch("src.pipeline.llm_backends.time.sleep"):
+        out = _or_backend(fake_client).generate("sys", "user")
+    assert "SELECT" in out
+    assert fake_client.chat.completions.create.call_count == 2
 
 
 def test_anthropic_class_exists_and_has_generate():
@@ -148,6 +254,7 @@ def test_all_backend_classes_have_generate_method():
     classes = [
         LMStudioBackend,
         AnthropicBackend,
+        OpenRouterBackend,
         ClaudeCLIBackend,
         HuggingFaceBackend,
         CodexCLIBackend,
